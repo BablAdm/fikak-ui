@@ -18,8 +18,8 @@ import classnames from 'classnames'
 // Component Imports
 import Logo from '@components/layout/shared/Logo'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
-import FrontMenu from './FrontMenu'
 import CustomIconButton from '@core/components/mui/IconButton'
+import FrontMenu from './FrontMenu'
 
 // Util Imports
 import { frontLayoutClasses } from '@layouts/utils/layoutClasses'
