@@ -74,9 +74,9 @@ const mergedTheme = (settings, mode, direction, params) => {
       dark: {
         palette: {
           primary: {
-            main: '#00cf58',
-            light: '#00cf58',
-            dark: '#00cf58'
+            main: '#33cc66',
+            light: '#33cc66',
+            dark: '#33cc66'
           },
           secondary: {
             main: '#33CC66',

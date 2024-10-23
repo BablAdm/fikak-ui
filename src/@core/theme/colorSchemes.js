@@ -59,7 +59,7 @@ const colorSchemes = skin => {
         success: {
           main: '#72E128',
           light: '#8EE753',
-          dark: '#67CB24',
+          dark: '#33CC66',
           contrastText: '#FFF',
           lighterOpacity: 'rgb(var(--mui-palette-success-mainChannel) / 0.08)',
           lightOpacity: 'rgb(var(--mui-palette-success-mainChannel) / 0.16)',
