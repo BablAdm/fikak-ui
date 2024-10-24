@@ -9,9 +9,9 @@ import { IntersectionProvider } from '@/contexts/intersectionContext'
 
 // Component Imports
 import Providers from '@components/Providers'
-import BlankLayout from '@layouts/BlankLayout'
-import FrontLayout from '@components/layout/front-pages'
+import FrontLayout from '@components/layout/waseera-front'
 import ScrollToTop from '@core/components/scroll-to-top'
+import BlankLayout from '@layouts/BlankLayout'
 
 // Util Imports
 import { getSystemMode } from '@core/utils/serverHelpers'
