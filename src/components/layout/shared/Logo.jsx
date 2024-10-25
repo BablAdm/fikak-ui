@@ -3,6 +3,8 @@
 // React Imports
 import { useEffect, useRef } from 'react'
 
+import Image from 'next/image'
+
 // Third-party Imports
 import styled from '@emotion/styled'
 
@@ -13,8 +15,6 @@ import styled from '@emotion/styled'
 // Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 import useVerticalNav from '@menu/hooks/useVerticalNav'
-
-import Image from 'next/image'
 
 const LogoText = styled.span`
   font-size: 1.25rem;
