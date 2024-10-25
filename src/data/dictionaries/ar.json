@@ -30,9 +30,10 @@
     "identification": "التعريف",
     "confirmation": "تأكيد التعريف",
     "personalInformation": "المعلومات الشخصية",
-    "identificationSubTitle": "رقم الهوية",
+    "identificationSubTitle": "مرحبا بك عزيزي عميل/ شركة وصيرة، في خدمة النفاذ الوطني الموحد",
     "confirmSubTitle": "تأكيد التعريف",
     "personalInformationSubTitle": "ادخل المعلومات",
+    "validateMessage": "الرجاء فتح تطبيق نفاذ وتأكيد الطلب بإختيار الرقم أعلاه",
     "fields": {
       "firstName": "الاسم",
       "lastName": "اللقب",
