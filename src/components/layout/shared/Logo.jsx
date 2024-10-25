@@ -7,14 +7,14 @@ import { useEffect, useRef } from 'react'
 import styled from '@emotion/styled'
 
 // Component Imports
-import MaterializeLogo from '@core/svg/Logo'
 
 // Config Imports
-import themeConfig from '@configs/themeConfig'
 
 // Hook Imports
-import useVerticalNav from '@menu/hooks/useVerticalNav'
 import { useSettings } from '@core/hooks/useSettings'
+import useVerticalNav from '@menu/hooks/useVerticalNav'
+
+import Image from 'next/image'
 
 const LogoText = styled.span`
   font-size: 1.25rem;
@@ -61,8 +61,15 @@ const Logo = ({ color }) => {
 
   return (
     <div className='flex items-center min-bs-[24px]'>
-      <MaterializeLogo />
-      <LogoText
+      {/* <MaterializeLogo /> */}
+      <Image
+        src='/images/pages/Logo-wite.png'
+        width={168}
+        height={70}
+        className='hidden md:block'
+        alt='Screenshots of the dashboard project showing desktop version'
+      />
+      {/* <LogoText
         color={color}
         ref={logoTextRef}
         isHovered={isHovered}
@@ -71,7 +78,7 @@ const Logo = ({ color }) => {
         isBreakpointReached={isBreakpointReached}
       >
         {themeConfig.templateName}
-      </LogoText>
+      </LogoText> */}
     </div>
   )
 }
