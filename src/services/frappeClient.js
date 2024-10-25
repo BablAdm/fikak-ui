@@ -13,7 +13,9 @@ frappeClient.interceptors.request.use(
     if (config.url != '/api/method/fikak_app.api.custom_login') {
       const token = Cookies.get('token')
 
-      config.headers['Authorization'] = `Bearer ${token}`
+      if (token) {
+        config.headers['Authorization'] = `Bearer ${token}`
+      }
     }
 
     return config
