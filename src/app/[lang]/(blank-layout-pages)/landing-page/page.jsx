@@ -2,8 +2,10 @@
 import Landing from '@views/landing/Landing'
 
 // Server Action Imports
-import { getDictionary } from '@/utils/getDictionary'
 import { getServerMode } from '@core/utils/serverHelpers'
+
+import { getDictionary } from '@/utils/getDictionary'
+
 export const metadata = {
   title: 'Login',
   description: 'Login to your account'

@@ -1,15 +1,17 @@
-// Context Imports
-import { NextAuthProvider } from '@/contexts/nextAuthProvider'
+// Util Imports
+import { getMode, getSettingsFromCookie, getSystemMode } from '@core/utils/serverHelpers'
+
+import ThemeProvider from '@components/theme'
+
 import { VerticalNavProvider } from '@menu/contexts/verticalNavContext'
 import { SettingsProvider } from '@core/contexts/settingsContext'
-import ThemeProvider from '@components/theme'
+
+import { NextAuthProvider } from '@/contexts/nextAuthProvider'
+
 import ReduxProvider from '@/redux-store/ReduxProvider'
 
 // Styled Component Imports
 import AppReactToastify from '@/libs/styles/AppReactToastify'
-
-// Util Imports
-import { getMode, getSettingsFromCookie, getSystemMode } from '@core/utils/serverHelpers'
 
 const Providers = props => {
   // Props
