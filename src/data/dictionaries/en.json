@@ -1,4 +1,7 @@
 {
+  "template": {
+    "appName": "Waseera"
+  },
   "error": {
     "id_length_error": "translate this to arabic: National ID/Iqama ID must be exactly 10 digits.",
     "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2."
