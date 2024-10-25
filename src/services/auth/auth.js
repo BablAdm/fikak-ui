@@ -13,12 +13,14 @@ export const login = async (username, password) => {
 
     Cookies.set('fikak_session', response.data.message.session_id, { secure: true, path: '/' })
     Cookies.set('csrf_token', response.data.message.csrf_token, { secure: true, path: '/' })
-    Cookies.set('full_name', response.data.message.full_name, { secure: true, path: '/' })
+
+    Cookies.set('full_name', response.data.full_name, { secure: true, path: '/' })
     Cookies.set('token', response.data.message.token, { secure: true, path: '/' })
 
     return response.data
   } catch (error) {
-    throw new Error(error.response ? error.response.data.message : 'Login failed')
+    // console.log('error 1 ', error.response.data.message.message)
+    throw new Error(error.response ? error.response.data.message.message : 'Login failed')
   }
 }
 
