@@ -16,6 +16,7 @@ import useScrollTrigger from '@mui/material/useScrollTrigger'
 import classnames from 'classnames'
 
 // Component Imports
+import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
 import Logo from '@components/layout/shared/Logo'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
 import CustomIconButton from '@core/components/mui/IconButton'
@@ -73,6 +74,7 @@ const Header = ({ mode, dictionary }) => {
             </div>
           )}
           <div className='flex items-center gap-2 sm:gap-4'>
+            <LanguageDropdown />
             <ModeDropdown />
             {isBelowLgScreen ? (
               <CustomIconButton
