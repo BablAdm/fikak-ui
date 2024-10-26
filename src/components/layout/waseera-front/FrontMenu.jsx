@@ -53,7 +53,7 @@ const Wrapper = props => {
 
 const FrontMenu = props => {
   // Props
-  const { isDrawerOpen, setIsDrawerOpen, mode } = props
+  const { isDrawerOpen, setIsDrawerOpen, mode, dictionary } = props
 
   // Hooks
   const pathname = usePathname()
@@ -82,7 +82,7 @@ const FrontMenu = props => {
             pathname === '/front-pages/landing-page'
         })}
       >
-        Home
+        {dictionary.menuHome}
       </Typography>
       <Typography
         color='text.primary'
@@ -92,7 +92,7 @@ const FrontMenu = props => {
           'text-primary': intersections.features
         })}
       >
-        Services
+        {dictionary.menuServices}
       </Typography>
 
       <Typography
@@ -103,7 +103,7 @@ const FrontMenu = props => {
           'text-primary': intersections.faq
         })}
       >
-        FAQ
+        {dictionary.menuFaq}
       </Typography>
       <Typography
         color='text.primary'
@@ -113,7 +113,7 @@ const FrontMenu = props => {
           'text-primary': intersections['contact-us']
         })}
       >
-        Contact us
+        {dictionary.menuContact}
       </Typography>
     </Wrapper>
   )

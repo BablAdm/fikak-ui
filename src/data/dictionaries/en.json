@@ -163,6 +163,11 @@
     "disabledMenu": "Disabled Menu"
   },
   "landing": {
+    "menuHome": "Home",
+    "menuServices": "Services",
+    "menuFaq": "Faq",
+    "menuContact": "Contact us",
+    "login": "Login",
     "services": "Waseera Services",
     "servicesDesc": "A friendly-user platform that unlocks the value of assets and offers investments and savings services through. collateralized mortgage loans.",
     "servMortsplit": "Mortgage split",
@@ -170,6 +175,8 @@
     "servAssetloan": "Asset-Backed Loan",
     "servAssetloanDesc": "Provides funding brokerage funding services that is secured by collateral.",
     "servInvest": "Investments",
-    "servInvestDesc": "Strategic opportunity to grow customers financial inclusion capitalizing on customers untapped equities , investment options which tailored to customers financial goals and risk tolerance."
+    "servInvestDesc": "Strategic opportunity to grow customers financial inclusion capitalizing on customers untapped equities , investment options which tailored to customers financial goals and risk tolerance.",
+    "menuStartBtn": "Start Now",
+    "menuMoreBtn": "More Details"
   }
 }
