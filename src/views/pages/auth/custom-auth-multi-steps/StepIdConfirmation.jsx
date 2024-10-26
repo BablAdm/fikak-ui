@@ -57,6 +57,11 @@ const StepIdConfirmation = ({ handleNext, handlePrev, dictionary, random, transa
     }
   }
 
+  const nextStep = async e => {
+    e.preventDefault()
+    handleNext(nationalId, random, transactionId)
+  }
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -139,7 +144,7 @@ const StepIdConfirmation = ({ handleNext, handlePrev, dictionary, random, transa
           </Button>
           <Button
             variant='contained'
-            onClick={handleNext}
+            onClick={nextStep}
             disabled={!nextEnabled}
             endIcon={<DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />}
           >

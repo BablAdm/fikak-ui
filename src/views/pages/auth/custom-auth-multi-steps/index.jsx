@@ -71,7 +71,15 @@ const getStepContent = (step, handleNext, handlePrev, dictionary) => {
         />
       )
     case 2:
-      return <StepPersonalInfo handlePrev={handlePrev} dictionary={dictionary} />
+      return (
+        <StepPersonalInfo
+          handlePrev={handlePrev}
+          nationalId={nationalId}
+          random={random}
+          transactionId={transactionId}
+          dictionary={dictionary}
+        />
+      )
     default:
       return null
   }
