@@ -3,7 +3,7 @@ const primaryColorConfig = [
   {
     name: 'primary-1',
     light: '#8589FF',
-    main: '#1E392A',
+    main: '#31cd66',
     dark: '#5C61E6'
   },
   {
