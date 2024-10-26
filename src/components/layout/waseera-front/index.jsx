@@ -16,7 +16,7 @@ const FrontLayout = ({ children, dictionary }) => {
     <div className={frontLayoutClasses.root}>
       <Header mode={mode} dictionary={dictionary} />
       {children}
-      <Footer />
+      <Footer mode={mode} dictionary={dictionary} />
     </div>
   )
 }
