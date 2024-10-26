@@ -7,8 +7,8 @@ import { getServerMode } from '@core/utils/serverHelpers'
 import { getDictionary } from '@/utils/getDictionary'
 
 export const metadata = {
-  title: 'Login',
-  description: 'Login to your account'
+  title: 'Services',
+  description: 'Wellcome to our services'
 }
 
 const LandingPage = async ({ params }) => {
