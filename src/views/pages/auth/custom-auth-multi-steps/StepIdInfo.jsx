@@ -60,8 +60,6 @@ const StepIdInfo = ({ handleNext, dictionary }) => {
         <Typography variant='h4' className='mbe-1'>
           {dictionary['signup'].identificationSubTitle}
         </Typography>
-
-        <Typography>{dictionary['signup'].identificationSubTitle}</Typography>
       </div>
       <Grid container spacing={5}>
         <Grid item xs={12} sm={12}>

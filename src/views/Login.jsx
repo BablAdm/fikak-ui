@@ -198,6 +198,18 @@ const Login = ({ mode, dictionary }) => {
               {dictionary['login'].login}
             </Button>
             <div className='flex justify-center items-center flex-wrap gap-2'>
+              <h1>IAM Authentication</h1>
+              <div className='pli-6 max-lg:mbs-40'>
+                <img
+                  src='/images/illustrations/auth/nic.png'
+                  alt='character-illustration'
+                  className='max-bs-[673px] max-is-full bs-auto'
+                />
+              </div>
+              <p>
+                You can access your e-services through the unified national access portal using (IAM) login data at the
+                National Information Center
+              </p>
               <Typography>{dictionary['login'].register}</Typography>
               <Typography
                 component={Link}
