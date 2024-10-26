@@ -8,13 +8,13 @@ import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
 
 // MUI Imports
-import IconButton from '@mui/material/IconButton'
-import Popper from '@mui/material/Popper'
-import Fade from '@mui/material/Fade'
-import Paper from '@mui/material/Paper'
 import ClickAwayListener from '@mui/material/ClickAwayListener'
-import MenuList from '@mui/material/MenuList'
+import Fade from '@mui/material/Fade'
+import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
+import MenuList from '@mui/material/MenuList'
+import Paper from '@mui/material/Paper'
+import Popper from '@mui/material/Popper'
 
 // Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
@@ -32,10 +32,6 @@ const languageData = [
   {
     langCode: 'en',
     langName: 'English'
-  },
-  {
-    langCode: 'fr',
-    langName: 'French'
   },
   {
     langCode: 'ar',
@@ -66,7 +62,7 @@ const LanguageDropdown = () => {
   return (
     <>
       <IconButton ref={anchorRef} onClick={handleToggle} className='text-textPrimary'>
-        <i className='ri-translate-2' />
+        <i className='ri-translate' />
       </IconButton>
       <Popper
         open={open}
