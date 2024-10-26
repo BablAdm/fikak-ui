@@ -72,22 +72,7 @@ const FrontMenu = props => {
       <Typography
         color='text.primary'
         component={Link}
-        href='/front-pages/landing-page'
-        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
-          'text-primary':
-            !intersections.features &&
-            !intersections.team &&
-            !intersections.faq &&
-            !intersections['contact-us'] &&
-            pathname === '/front-pages/landing-page'
-        })}
-      >
-        {dictionary.menuHome}
-      </Typography>
-      <Typography
-        color='text.primary'
-        component={Link}
-        href='/front-pages/landing-page#features'
+        href='/front-pages/landing-page#services'
         className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
           'text-primary': intersections.features
         })}
@@ -114,6 +99,21 @@ const FrontMenu = props => {
         })}
       >
         {dictionary.menuContact}
+      </Typography>
+      <Typography
+        color='text.primary'
+        component={Link}
+        href='/front-pages/landing-page'
+        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
+          'text-primary':
+            !intersections.features &&
+            !intersections.team &&
+            !intersections.faq &&
+            !intersections['contact-us'] &&
+            pathname === '/front-pages/landing-page'
+        })}
+      >
+        {dictionary.menuStartBtn}
       </Typography>
     </Wrapper>
   )
