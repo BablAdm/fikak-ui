@@ -30,6 +30,7 @@ const FrontLayout = ({ mode, dictionary }) => {
     {
       title: dictionary.landing.servInvest,
       subtitle: dictionary.landing.servInvestDesc,
+      imgSrc: '/images/illustrations/objects/service3.png',
       imgHeight: 120
     }
   ]
