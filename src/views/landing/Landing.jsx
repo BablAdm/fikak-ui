@@ -16,7 +16,7 @@ const FrontLayout = ({ mode, dictionary }) => {
   // Vars
   const servicesData = [
     {
-      title: dictionary.services,
+      title: dictionary.servMortsplit,
       subtitle: dictionary.servMortsplitDesc,
       imgSrc: '/images/illustrations/objects/service1.png',
       imgHeight: 120
