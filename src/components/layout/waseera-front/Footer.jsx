@@ -61,10 +61,10 @@ const Footer = ({ mode, dictionary }) => {
                 {dictionary.pages}
               </Typography>
               <div className='flex flex-col gap-4'>
-                <Typography component={Link} href='/front-pages/pricing' color='white' className='opacity-[0.78]'>
+                <Typography component={Link} href='/login' color='white' className='opacity-[0.78]'>
                   {dictionary.login}
                 </Typography>
-                <Link href='/front-pages/payment' className='flex items-center gap-[10px]'>
+                <Link href='/login' className='flex items-center gap-[10px]'>
                   <Typography color='white' className='opacity-[0.78]'>
                     {dictionary.signUp}
                   </Typography>

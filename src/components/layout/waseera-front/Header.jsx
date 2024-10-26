@@ -77,20 +77,14 @@ const Header = ({ mode, dictionary }) => {
             <LanguageDropdown />
             <ModeDropdown />
             {isBelowLgScreen ? (
-              <CustomIconButton
-                component={Link}
-                variant='contained'
-                href='https://1.envato.market/materialize_admin'
-                color='primary'
-                target='_blank'
-              >
+              <CustomIconButton component={Link} variant='contained' href='/login' color='primary' target='_blank'>
                 <i className='ri-key-2-fill text-xl' />
               </CustomIconButton>
             ) : (
               <Button
                 component={Link}
                 variant='contained'
-                href='https://1.envato.market/materialize_admin'
+                href='/login'
                 startIcon={<i className='ri-key-2-fill text-xl' />}
                 className='whitespace-nowrap'
                 target='_blank'
