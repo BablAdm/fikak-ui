@@ -48,7 +48,7 @@ const StepIdInfo = ({ handleNext, dictionary }) => {
     try {
       const response = await generateNafathRandom(nationalIdData.nationalId)
 
-      handleNext(response.message.data.random)
+      handleNext(nationalIdData.nationalId, response.message.data.random, response.message.data.transId)
     } catch (err) {
       setErrorState(err.message)
     }

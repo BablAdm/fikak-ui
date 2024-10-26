@@ -51,7 +51,9 @@ const Stepper = styled(MuiStepper)(({ theme }) => ({
   }
 }))
 
-let nationalId = ''
+let nationalId = '',
+  random = '',
+  transactionId = ''
 
 const getStepContent = (step, handleNext, handlePrev, dictionary) => {
   switch (step) {
@@ -62,12 +64,22 @@ const getStepContent = (step, handleNext, handlePrev, dictionary) => {
         <StepIdConfirmation
           handleNext={handleNext}
           handlePrev={handlePrev}
+          transactionId={transactionId}
           nationalId={nationalId}
+          random={random}
           dictionary={dictionary}
         />
       )
     case 2:
-      return <StepPersonalInfo handlePrev={handlePrev} dictionary={dictionary} />
+      return (
+        <StepPersonalInfo
+          handlePrev={handlePrev}
+          nationalId={nationalId}
+          random={random}
+          transactionId={transactionId}
+          dictionary={dictionary}
+        />
+      )
     default:
       return null
   }
@@ -77,17 +89,15 @@ const CustomRegisterMultiSteps = ({ dictionary }) => {
   // States
   const [activeStep, setActiveStep] = useState(0)
 
-  const [nationalIdData, setNationalIdData] = useState({
-    nationalId: ''
-  })
-
   // Hooks
   const { settings } = useSettings()
   const { lang: locale } = useParams()
 
   // Handle Stepper
-  const handleNext = national_id => {
+  const handleNext = (national_id, random_code, transaction_id) => {
     setActiveStep(activeStep + 1)
+    random = random_code
+    transactionId = transaction_id
     nationalId = national_id
   }
 

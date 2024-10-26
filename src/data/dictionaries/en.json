@@ -1,9 +1,13 @@
 {
+  "welcome": {
+    "welcomeTo": "Welcome to our platform",
+    "startJourney": "Start Your Journey"
+  },
   "template": {
     "appName": "Waseera"
   },
   "error": {
-    "id_length_error": "translate this to arabic: National ID/Iqama ID must be exactly 10 digits.",
+    "id_length_error": "National ID/Iqama ID must be exactly 10 digits.",
     "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2."
   },
   "global": {
@@ -14,6 +18,7 @@
     "cancel": "Cancel"
   },
   "login": {
+    "iam_description": "You can access your e-services on waseera through the unified national access portal using (IAM) login data at the National Information Center",
     "welcomeTo": "Welcome to",
     "email": "Email",
     "password": "Password",
