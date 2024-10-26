@@ -16,20 +16,20 @@ const FrontLayout = ({ mode, dictionary }) => {
   // Vars
   const servicesData = [
     {
-      title: dictionary.landing.services,
-      subtitle: dictionary.landing.servMortsplitDesc,
+      title: dictionary.services,
+      subtitle: dictionary.servMortsplitDesc,
       imgSrc: '/images/illustrations/objects/service1.png',
       imgHeight: 120
     },
     {
-      title: dictionary.landing.servAssetloan,
-      subtitle: dictionary.landing.servAssetloanDesc,
+      title: dictionary.servAssetloan,
+      subtitle: dictionary.servAssetloanDesc,
       imgSrc: '/images/illustrations/objects/service2.png',
       imgHeight: 120
     },
     {
-      title: dictionary.landing.servInvest,
-      subtitle: dictionary.landing.servInvestDesc,
+      title: dictionary.servInvest,
+      subtitle: dictionary.servInvestDesc,
       imgSrc: '/images/illustrations/objects/service3.png',
       imgHeight: 120
     }
@@ -40,15 +40,15 @@ const FrontLayout = ({ mode, dictionary }) => {
       <div className={classnames('pbs-[50px] md:pbs-[100px]', frontCommonStyles.layoutSpacing)}>
         <div className='flex flex-col gap-6'>
           <div className='flex flex-col justify-center items-center gap-2'>
-            <Typography variant='h4'>{dictionary.landing.services}</Typography>
+            <Typography variant='h4'>{dictionary.services}</Typography>
             <div className='flex items-center text-center flex-col sm:mbe-[4rem]'>
-              <Typography>{dictionary.landing.servicesDesc}</Typography>
+              <Typography>{dictionary.servicesDesc}</Typography>
             </div>
           </div>
           <Grid container spacing={6}>
             {servicesData?.map((plan, index) => (
               <Grid item xs={12} md={4} key={index}>
-                <PlanDetails data={plan} pricingPlan={servicesData} />
+                <PlanDetails data={plan} pricingPlan={servicesData} dictionary={dictionary} />
               </Grid>
             ))}
           </Grid>

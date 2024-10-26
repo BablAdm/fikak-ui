@@ -27,7 +27,7 @@ import { frontLayoutClasses } from '@layouts/utils/layoutClasses'
 // Styles Imports
 import styles from './styles.module.css'
 
-const Header = ({ mode }) => {
+const Header = ({ mode, dictionary }) => {
   // States
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
@@ -52,14 +52,24 @@ const Header = ({ mode }) => {
               <Link href='/front-pages/landing-page'>
                 <Logo />
               </Link>
-              <FrontMenu mode={mode} isDrawerOpen={isDrawerOpen} setIsDrawerOpen={setIsDrawerOpen} />
+              <FrontMenu
+                mode={mode}
+                dictionary={dictionary}
+                isDrawerOpen={isDrawerOpen}
+                setIsDrawerOpen={setIsDrawerOpen}
+              />
             </div>
           ) : (
             <div className='flex items-center gap-10'>
               <Link href='/front-pages/landing-page'>
                 <Logo />
               </Link>
-              <FrontMenu mode={mode} isDrawerOpen={isDrawerOpen} setIsDrawerOpen={setIsDrawerOpen} />
+              <FrontMenu
+                mode={mode}
+                dictionary={dictionary}
+                isDrawerOpen={isDrawerOpen}
+                setIsDrawerOpen={setIsDrawerOpen}
+              />
             </div>
           )}
           <div className='flex items-center gap-2 sm:gap-4'>
@@ -83,7 +93,7 @@ const Header = ({ mode }) => {
                 className='whitespace-nowrap'
                 target='_blank'
               >
-                Sign In
+                {dictionary.login}
               </Button>
             )}
           </div>

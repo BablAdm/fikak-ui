@@ -17,7 +17,7 @@ const LandingPage = async ({ params }) => {
 
   const dictionary = await getDictionary(params.lang)
 
-  return <Landing mode={mode} dictionary={dictionary} />
+  return <Landing mode={mode} dictionary={dictionary.landing} />
 }
 
 export default LandingPage

@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography'
 // Third-party Imports
 import classnames from 'classnames'
 
-const PlanDetails = ({ data, pricingPlan }) => {
+const PlanDetails = ({ data, dictionary }) => {
   return (
     <CardContent
       className={classnames('relative border rounded flex flex-col gap-5 pbs-[3.75rem] ', {
@@ -26,12 +26,8 @@ const PlanDetails = ({ data, pricingPlan }) => {
         <Typography>{data?.subtitle}</Typography>
       </div>
 
-      <Button
-        fullWidth
-        color={data?.currentPlan ? 'success' : 'primary'}
-        variant={data?.popularPlan ? 'contained' : 'outlined'}
-      >
-        {data?.currentPlan ? 'Start Now' : 'Start Now'}
+      <Button fullWidth color={'success'} variant={'contained'}>
+        {dictionary.menuMoreBtn}
       </Button>
     </CardContent>
   )

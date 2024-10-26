@@ -8,6 +8,7 @@ import 'react-perfect-scrollbar/dist/css/styles.css'
 import { IntersectionProvider } from '@/contexts/intersectionContext'
 
 // Component Imports
+import { getDictionary } from '@/utils/getDictionary'
 import Providers from '@components/Providers'
 import FrontLayout from '@components/layout/waseera-front'
 import ScrollToTop from '@core/components/scroll-to-top'
@@ -27,9 +28,10 @@ export const metadata = {
   description: 'Materialize - Material Next.js Admin Template'
 }
 
-const Layout = ({ children }) => {
+const Layout = async ({ children, params }) => {
   // Vars
   const systemMode = getSystemMode()
+  const dictionary = await getDictionary(params.lang)
 
   return (
     <html id='__next'>
@@ -37,7 +39,7 @@ const Layout = ({ children }) => {
         <Providers direction='ltr'>
           <BlankLayout systemMode={systemMode}>
             <IntersectionProvider>
-              <FrontLayout>
+              <FrontLayout dictionary={dictionary.landing}>
                 {children}
                 <ScrollToTop className='mui-fixed'>
                   <Button
