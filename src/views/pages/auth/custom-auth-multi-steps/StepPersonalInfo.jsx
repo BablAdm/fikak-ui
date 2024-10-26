@@ -20,9 +20,9 @@ import { getCountryList } from '@/services/general/useGetCountries'
 
 import { getUserData } from '@/services/auth/useGetUserData'
 
-const StepPersonalInfo = ({ handlePrev, dictionary }) => {
+const StepPersonalInfo = ({ handlePrev, dictionary, nationalId, random, transactionId }) => {
   const [userData, setUserData] = useState({
-    first_name: 'TEST',
+    first_name: '',
     last_name: '',
     email: '',
     phone: '',
@@ -39,7 +39,7 @@ const StepPersonalInfo = ({ handlePrev, dictionary }) => {
   useEffect(() => {
     const fetchCountries = async () => {
       const countryData = await getCountryList()
-      const userData = await getUserData('1001304391')
+      const userData = await getUserData(nationalId, random, transactionId)
 
       setUserData(userData.message)
 
@@ -60,6 +60,10 @@ const StepPersonalInfo = ({ handlePrev, dictionary }) => {
         <Typography>{dictionary['signup'].personalInformationSubTitle}</Typography>
       </div>
       <Grid container spacing={2}>
+        <Grid item xs={12} sm={12}>
+          <TextField disabled fullWidth value={nationalId} label={dictionary['signup']['fields'].firstName} />
+        </Grid>
+
         <Grid item xs={12} sm={6}>
           <TextField disabled fullWidth value={userData.first_name} label={dictionary['signup']['fields'].firstName} />
         </Grid>
