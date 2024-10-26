@@ -20,7 +20,7 @@ import styles from './styles.module.css'
 
 const Footer = ({ mode, dictionary }) => {
   return (
-    <footer className={classnames('bg-[#1e392a]', frontCommonStyles.footer)}>
+    <footer className={classnames('bg-[#31cd66]', frontCommonStyles.footer)}>
       <div className='relative'>
         <div className={classnames('plb-12 text-white', frontCommonStyles.layoutSpacing)}>
           <Grid container rowSpacing={10} columnSpacing={12}>

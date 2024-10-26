@@ -206,10 +206,7 @@ const Login = ({ mode, dictionary }) => {
                   className='max-bs-[673px] max-is-full bs-auto'
                 />
               </div>
-              <p>
-                You can access your e-services through the unified national access portal using (IAM) login data at the
-                National Information Center
-              </p>
+              <p>{dictionary['login'].iam_description}</p>
               <Typography>{dictionary['login'].register}</Typography>
               <Typography
                 component={Link}

@@ -18,12 +18,32 @@ import AppReactDatepicker from '@/libs/styles/AppReactDatepicker'
 
 import { getCountryList } from '@/services/general/useGetCountries'
 
+import { getUserData } from '@/services/auth/useGetUserData'
+
 const StepPersonalInfo = ({ handlePrev, dictionary }) => {
+  const [userData, setUserData] = useState({
+    first_name: 'TEST',
+    last_name: '',
+    email: '',
+    phone: '',
+    martial_status: '',
+    birth_date: '',
+    country: '',
+    city: '',
+    street: '',
+    post_code: ''
+  })
+
   const [countries, setCountries] = useState([])
 
   useEffect(() => {
     const fetchCountries = async () => {
       const countryData = await getCountryList()
+      const userData = await getUserData('1001304391')
+
+      setUserData(userData.message)
+
+      console.log('userData    :  ', userData.message)
 
       setCountries(countryData.message)
     }
@@ -41,19 +61,19 @@ const StepPersonalInfo = ({ handlePrev, dictionary }) => {
       </div>
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6}>
-          <TextField fullWidth label={dictionary['signup']['fields'].firstName} />
+          <TextField disabled fullWidth value={userData.first_name} label={dictionary['signup']['fields'].firstName} />
         </Grid>
         <Grid item xs={12} sm={6}>
-          <TextField fullWidth label={dictionary['signup']['fields'].lastName} />
+          <TextField disabled value={userData.last_name} fullWidth label={dictionary['signup']['fields'].lastName} />
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <TextField fullWidth label={dictionary['signup']['fields'].email} type='email' />
+          <TextField required fullWidth label={dictionary['signup']['fields'].email} type='email' />
         </Grid>
         <Grid item xs={12} sm={6}>
           <FormControl fullWidth>
             <InputLabel>{dictionary['signup']['fields'].martialStatus}</InputLabel>
-            <Select label={dictionary['signup']['fields'].martialStatus}>
+            <Select disabled label={dictionary['signup']['fields'].martialStatus}>
               <MenuItem value='Married'>Married</MenuItem>
               <MenuItem value='Single'>Single</MenuItem>
               <MenuItem value='Divorced'>Divorced</MenuItem>
@@ -65,6 +85,8 @@ const StepPersonalInfo = ({ handlePrev, dictionary }) => {
           <AppReactDatepicker
             showYearDropdown
             showMonthDropdown
+            disabled
+            value={userData.birth_date}
             placeholderText='MM/DD/YYYY'
             customInput={
               <TextField fullWidth label={dictionary['signup']['fields'].birthDay} placeholder='MM-DD-YYYY' />
@@ -75,6 +97,7 @@ const StepPersonalInfo = ({ handlePrev, dictionary }) => {
         <Grid item xs={12} sm={6}>
           <TextField
             fullWidth
+            required
             type='number'
             label={dictionary['signup']['fields'].phoneNumber}
             placeholder='123-456-7890'
@@ -109,14 +132,30 @@ const StepPersonalInfo = ({ handlePrev, dictionary }) => {
         </Grid>
 
         <Grid item xs={12}>
-          <TextField fullWidth label={dictionary['signup']['fields'].address} placeholder='1456, Liberty Street' />
+          <TextField
+            value={userData.street}
+            fullWidth
+            label={dictionary['signup']['fields'].address}
+            placeholder='1456, Liberty Street'
+          />
         </Grid>
         <Grid item xs={12} sm={4}>
-          <TextField fullWidth type='number' label={dictionary['signup']['fields'].pinCode} placeholder='689421' />
+          <TextField
+            value={userData.post_code}
+            fullWidth
+            type='number'
+            label={dictionary['signup']['fields'].pinCode}
+            placeholder='689421'
+          />
         </Grid>
 
         <Grid item xs={12} sm={4}>
-          <TextField fullWidth label={dictionary['signup']['fields'].city} placeholder='Al Riyadh' />
+          <TextField
+            value={userData.city}
+            fullWidth
+            label={dictionary['signup']['fields'].city}
+            placeholder='Al Riyadh'
+          />
         </Grid>
         <Grid item xs={12} md={4}>
           <FormControl fullWidth>
@@ -134,6 +173,7 @@ const StepPersonalInfo = ({ handlePrev, dictionary }) => {
           <Button
             variant='outlined'
             color='secondary'
+            disabled
             onClick={handlePrev}
             startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
           >

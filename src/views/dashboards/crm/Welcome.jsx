@@ -8,7 +8,7 @@ import CardContent from '@mui/material/CardContent'
 
 // Third-party Components
 
-const Award = () => {
+const Welcome = ({ dictionary }) => {
   // Hooks
 
   return (
@@ -17,12 +17,13 @@ const Award = () => {
         <div className='flex flex-col items-start gap-2.5'>
           <div className='flex flex-col'>
             <Typography variant='h5'>
-              Welcome to waseera platform <span className='font-bold'>{cookies().get('full_name')?.value}!</span> 🎉
+              {dictionary['welcome']['welcomeTo']} {dictionary['template']['appName']}
+              <span className='font-bold'>{cookies().get('full_name')?.value}!</span> 🎉
             </Typography>
-            <Typography variant='subtitle1'>Start Your journey</Typography>
+            <Typography variant='subtitle1'>{dictionary['welcome']['startJourney']}</Typography>
           </div>
           <Button size='small' variant='contained'>
-            Start Journey
+            {dictionary['welcome']['startJourney']}
           </Button>
         </div>
       </CardContent>
@@ -30,4 +31,4 @@ const Award = () => {
   )
 }
 
-export default Award
+export default Welcome
