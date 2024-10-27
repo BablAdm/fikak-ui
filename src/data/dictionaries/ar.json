@@ -31,7 +31,15 @@
     "rememberMe": "تذكرني",
     "signUp": "إنشاء حساب جديد"
   },
+  "forgotPassword": {
+    "title": "إعادة تعيين كلمة المرور",
+    "description": "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور الخاصة بك",
+    "sendReset": "اعادة تعيين كلمة المرور",
+    "backToLogin": "رجوع لتسجيل الدخول"
+  },
   "signup": {
+    "timeLeft": "الوقت المتبقي",
+    "backToLogin": "رجوع لتسجيل الدخول",
     "identification": "التعريف",
     "confirmation": "تأكيد التعريف",
     "personalInformation": "المعلومات الشخصية",
@@ -56,7 +64,20 @@
       "incomeSource": "مصدر الدخل",
       "martialStatus": "الحالة الاجتماعية",
       "birhtDay": "تاريخ الميلاد",
-      "nationalId": "رقم الهوية"
+      "nationalId": "رقم الهوية",
+      "martialStatusDropdown": {
+        "single": "اعزب",
+        "married": "متزوج",
+        "divorced": "مطلق",
+        "widowed": "أرمل"
+      },
+      "incomeSourceDropdown": {
+        "salary": "الراتب",
+        "Other": "اخرى",
+        "freelancer": "مستقل",
+        "business": "شركة",
+        "investment": "استثمار"
+      }
     }
   },
   "navigation": {

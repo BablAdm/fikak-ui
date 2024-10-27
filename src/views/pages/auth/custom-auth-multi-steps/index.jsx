@@ -26,14 +26,15 @@ import StepperCustomDot from '@components/stepper-dot'
 
 import { useSettings } from '@core/hooks/useSettings'
 
+import DirectionalIcon from '@components/DirectionalIcon'
+
+import { getLocalizedUrl } from '@/utils/i18n'
+
 import StepIdInfo from './StepIdInfo'
 import StepIdConfirmation from './StepIdConfirmation'
 import StepPersonalInfo from './StepPersonalInfo'
 
 // Hook Imports
-
-// Util Imports
-import { getLocalizedUrl } from '@/utils/i18n'
 
 // Styled Components
 const Stepper = styled(MuiStepper)(({ theme }) => ({
@@ -151,7 +152,7 @@ const CustomRegisterMultiSteps = ({ dictionary }) => {
                     <div className='step-label'>
                       <Typography className='step-number'>{`0${index + 1}`}</Typography>
                       <div>
-                        <Typography className='step-title'>{step.title}</Typography>
+                        <h2>{step.title}</h2>
                       </div>
                     </div>
                   </StepLabel>
@@ -160,6 +161,17 @@ const CustomRegisterMultiSteps = ({ dictionary }) => {
             })}
           </Stepper>
           {getStepContent(activeStep, handleNext, handlePrev, dictionary)}
+
+          <Typography className='flex justify-center items-center' color='primary'>
+            <Link href='/login' className='flex items-center gap-1.5'>
+              <DirectionalIcon
+                ltrIconClass='ri-arrow-left-s-line'
+                rtlIconClass='ri-arrow-right-s-line'
+                className='text-xl'
+              />
+              <span>{dictionary['forgotPassword'].backToLogin}</span>
+            </Link>
+          </Typography>
         </StepperWrapper>
       </div>
     </div>

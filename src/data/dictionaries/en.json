@@ -17,6 +17,12 @@
     "submit": "Submit",
     "cancel": "Cancel"
   },
+  "forgotPassword": {
+    "title": "Forget Password",
+    "description": "Enter your email and we will send you a link to reset your password",
+    "sendReset": "Send Reset Link",
+    "backToLogin": "Back to Login"
+  },
   "login": {
     "iam_description": "You can access your e-services on waseera through the unified national access portal using (IAM) login data at the National Information Center",
     "welcomeTo": "Welcome to",
@@ -31,6 +37,8 @@
     "signUp": "Sign Up"
   },
   "signup": {
+    "timeLeft": "Remaining Time",
+    "backToLogin": "Back to Login",
     "identification": "Identification",
     "confirmation": "Nafath Confirmation",
     "personalInformation": "Personal Information",
@@ -55,7 +63,20 @@
       "incomeSource": "Income Source",
       "martialStatus": "Marital Status",
       "birhtDay": "Birth Day",
-      "nationalId": "National ID"
+      "nationalId": "National ID",
+      "martialStatusDropdown": {
+        "single": "Single",
+        "married": "Married",
+        "divorced": "Divorced",
+        "widowed": "Widowed"
+      },
+      "incomeSourceDropdown": {
+        "salary": "Salary",
+        "Other": "Other",
+        "freelancer": "Freelancer",
+        "business": "business",
+        "investment": "Investment"
+      }
     }
   },
   "navigation": {
