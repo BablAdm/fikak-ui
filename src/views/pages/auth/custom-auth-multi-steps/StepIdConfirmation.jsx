@@ -13,6 +13,8 @@ import Box from '@mui/material/Box'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
+import CustomTimer from './CustomTimer'
+
 import { checkRequestStatus } from '@/services/auth/useCheckRequestStatus'
 
 const SmallTextField = styled(TextField)({
@@ -84,7 +86,7 @@ const StepIdConfirmation = ({ handleNext, handlePrev, dictionary, random, transa
     }
 
     // Fetch data every 3 seconds
-    const intervalId = setInterval(fetchData, 3000)
+    const intervalId = setInterval(fetchData, 8000)
 
     // Initial fetch on mount
     fetchData()
@@ -130,6 +132,9 @@ const StepIdConfirmation = ({ handleNext, handlePrev, dictionary, random, transa
               <Typography variant='body1'>Status: {data}</Typography>
             </Box>
           )}
+        </Grid>
+        <Grid xs={12} item>
+          <CustomTimer dictionary={dictionary} />
         </Grid>
 
         <Grid item xs={12} className='flex justify-between'>

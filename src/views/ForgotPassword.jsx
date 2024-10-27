@@ -23,7 +23,7 @@ import { useSettings } from '@core/hooks/useSettings'
 // Util Imports
 import { getLocalizedUrl } from '@/utils/i18n'
 
-const ForgotPasswordV2 = ({ mode }) => {
+const ForgotPasswordV2 = ({ mode, dictionary }) => {
   // Vars
   const darkImg = '/images/pages/auth-v2-mask-4-dark.png'
   const lightImg = '/images/pages/auth-v2-mask-4-light.png'
@@ -73,15 +73,13 @@ const ForgotPasswordV2 = ({ mode }) => {
         </Link>
         <div className='flex flex-col gap-5 is-full sm:is-auto md:is-full sm:max-is-[400px] md:max-is-[unset] mbs-11 sm:mbs-14 md:mbs-0'>
           <div>
-            <Typography variant='h4'>Forgot Password 🔒</Typography>
-            <Typography className='mbs-1'>
-              Enter your email and we&#39;ll send you instructions to reset your password
-            </Typography>
+            <Typography variant='h4'>{dictionary['forgotPassword'].title} 🔒</Typography>
+            <Typography className='mbs-1'>{dictionary['forgotPassword'].description}</Typography>
           </div>
           <form noValidate autoComplete='off' onSubmit={e => e.preventDefault()} className='flex flex-col gap-5'>
             <TextField autoFocus fullWidth label='Email' />
             <Button fullWidth variant='contained' type='submit'>
-              Send reset link
+              {dictionary['forgotPassword'].sendReset}
             </Button>
             <Typography className='flex justify-center items-center' color='primary'>
               <Link href='/login' className='flex items-center gap-1.5'>
@@ -90,7 +88,7 @@ const ForgotPasswordV2 = ({ mode }) => {
                   rtlIconClass='ri-arrow-right-s-line'
                   className='text-xl'
                 />
-                <span>Back to Login</span>
+                <span>{dictionary['forgotPassword'].backToLogin}</span>
               </Link>
             </Typography>
           </form>
