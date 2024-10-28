@@ -142,7 +142,7 @@ const StepPersonalInfo = ({ handlePrev, dictionary, nationalId, random, transact
       const response = await updateUserInfo(nationalId, transactionId, random, userDataObject)
 
       // On success, redirect to the dashboard
-      const redirectURL = searchParams.get('redirectTo') ?? '/'
+      const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
 
       router.replace(getLocalizedUrl(redirectURL, locale))
     } catch (error) {
