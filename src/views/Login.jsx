@@ -30,6 +30,8 @@ import Logo from '@components/layout/shared/Logo'
 import { useImageVariant } from '@core/hooks/useImageVariant'
 import { useSettings } from '@core/hooks/useSettings'
 
+import Cookies from 'js-cookie'
+
 import { login } from '../services/auth/auth'
 
 // Util Imports
@@ -49,6 +51,25 @@ const Login = ({ mode, dictionary }) => {
   const [isPasswordShown, setIsPasswordShown] = useState(false)
   const [error, setErrorState] = useState(null)
 
+  // Hooks
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const { lang: locale } = useParams()
+  const { settings } = useSettings()
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+
+  const sessionId = Cookies.get('fikak_session')
+
+  // Log the frappe_session_id to the console
+  // return NextResponse.redirect(new URL('/login', request.url));
+  if (sessionId) {
+    // Redirect to login if session does not exist
+    const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
+
+    router.replace(getLocalizedUrl(redirectURL, locale))
+  }
+
   // Vars
   const darkImg = '/images/pages/auth-v2-mask-1-dark.png'
   const lightImg = '/images/pages/auth-v2-mask-1-light.png'
@@ -59,14 +80,6 @@ const Login = ({ mode, dictionary }) => {
   const borderedDarkIllustration = '/images/illustrations/auth/v2-login-dark-border.png'
 
   const borderedLightIllustration = '/images/illustrations/auth/v2-login-light-border.png'
-
-  // Hooks
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const { lang: locale } = useParams()
-  const { settings } = useSettings()
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
 
   const {
     control,
@@ -83,7 +96,7 @@ const Login = ({ mode, dictionary }) => {
       await login(username, password)
 
       // On success, redirect to the dashboard
-      const redirectURL = searchParams.get('redirectTo') ?? '/'
+      const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
 
       router.replace(getLocalizedUrl(redirectURL, locale))
     } catch (err) {
