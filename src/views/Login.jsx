@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 
 // MUI Imports
-import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
+
 import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
 import FormControlLabel from '@mui/material/FormControlLabel'
@@ -24,8 +24,8 @@ import { Controller, useForm } from 'react-hook-form'
 import { email, minLength, nonEmpty, object, pipe, string } from 'valibot'
 
 // Component Imports
+import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
 import Logo from '@components/layout/shared/Logo'
-
 // Hook Imports
 import { useImageVariant } from '@core/hooks/useImageVariant'
 import { useSettings } from '@core/hooks/useSettings'

@@ -5,17 +5,17 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 
 // MUI Imports
-import Typography from '@mui/material/Typography'
-import TextField from '@mui/material/TextField'
 import Button from '@mui/material/Button'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 
 // Third-party Imports
 import classnames from 'classnames'
 
 // Component Imports
-import Logo from '@components/layout/shared/Logo'
 import DirectionalIcon from '@components/DirectionalIcon'
-
+import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
+import Logo from '@components/layout/shared/Logo'
 // Hook Imports
 import { useImageVariant } from '@core/hooks/useImageVariant'
 import { useSettings } from '@core/hooks/useSettings'
@@ -25,12 +25,16 @@ import { getLocalizedUrl } from '@/utils/i18n'
 
 const ForgotPasswordV2 = ({ mode, dictionary }) => {
   // Vars
-  const darkImg = '/images/pages/auth-v2-mask-4-dark.png'
-  const lightImg = '/images/pages/auth-v2-mask-4-light.png'
-  const darkIllustration = '/images/illustrations/auth/v2-forgot-password-dark.png'
-  const lightIllustration = '/images/illustrations/auth/v2-forgot-password-light.png'
-  const borderedDarkIllustration = '/images/illustrations/auth/v2-forgot-password-dark-border.png'
-  const borderedLightIllustration = '/images/illustrations/auth/v2-forgot-password-light-border.png'
+  // Vars
+  const darkImg = '/images/pages/auth-v2-mask-1-dark.png'
+  const lightImg = '/images/pages/auth-v2-mask-1-light.png'
+  const darkIllustration = '/images/illustrations/auth/v2-login-dark.png'
+
+  const lightIllustration = '/images/illustrations/characters/v2-login-light.png'
+
+  const borderedDarkIllustration = '/images/illustrations/auth/v2-login-dark-border.png'
+
+  const borderedLightIllustration = '/images/illustrations/auth/v2-login-light-border.png'
 
   // Hooks
   const { settings } = useSettings()
@@ -72,6 +76,9 @@ const ForgotPasswordV2 = ({ mode, dictionary }) => {
           <Logo />
         </Link>
         <div className='flex flex-col gap-5 is-full sm:is-auto md:is-full sm:max-is-[400px] md:max-is-[unset] mbs-11 sm:mbs-14 md:mbs-0'>
+          <div>
+            <LanguageDropdown />
+          </div>
           <div>
             <Typography variant='h4'>{dictionary['forgotPassword'].title} 🔒</Typography>
             <Typography className='mbs-1'>{dictionary['forgotPassword'].description}</Typography>
