@@ -26,7 +26,7 @@
   "login": {
     "iam_description": "You can access your e-services on waseera through the unified national access portal using (IAM) login data at the National Information Center",
     "welcomeTo": "Welcome to",
-    "email": "Email",
+    "email": "Email / National ID",
     "password": "Password",
     "login": "Login",
     "loginToYourAccount": "Please sign-in to your account and start the adventure",

@@ -159,7 +159,6 @@ const Login = ({ mode, dictionary }) => {
                   {...field}
                   fullWidth
                   autoFocus
-                  type='email'
                   label={dictionary['login'].email}
                   value={username}
                   onChange={e => setUsername(e.target.value)}
