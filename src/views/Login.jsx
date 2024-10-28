@@ -8,24 +8,24 @@ import Link from 'next/link'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 
 // MUI Imports
-import Typography from '@mui/material/Typography'
-import TextField from '@mui/material/TextField'
+
+import Button from '@mui/material/Button'
+import Checkbox from '@mui/material/Checkbox'
+import FormControlLabel from '@mui/material/FormControlLabel'
 import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
-import Checkbox from '@mui/material/Checkbox'
-import Button from '@mui/material/Button'
-import FormControlLabel from '@mui/material/FormControlLabel'
-
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 // Third-party Imports
 
-import { Controller, useForm } from 'react-hook-form'
 import { valibotResolver } from '@hookform/resolvers/valibot'
-import { object, minLength, string, email, pipe, nonEmpty } from 'valibot'
 import classnames from 'classnames'
+import { Controller, useForm } from 'react-hook-form'
+import { email, minLength, nonEmpty, object, pipe, string } from 'valibot'
 
 // Component Imports
+import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
 import Logo from '@components/layout/shared/Logo'
-
 // Hook Imports
 import { useImageVariant } from '@core/hooks/useImageVariant'
 import { useSettings } from '@core/hooks/useSettings'
@@ -126,7 +126,11 @@ const Login = ({ mode, dictionary }) => {
         <div className='absolute block-start-5 sm:block-start-[38px] inline-start-6 sm:inline-start-[38px]'>
           <Logo />
         </div>
-        <div className='flex flex-col gap-5 is-full sm:is-auto md:is-full sm:max-is-[400px] md:max-is-[unset]'>
+
+        <div className='relative flex flex-col gap-5 is-full sm:is-auto md:is-full sm:max-is-[400px] md:max-is-[unset]'>
+          <div>
+            <LanguageDropdown />
+          </div>
           <div>
             <Typography variant='h4'>{`${dictionary['login'].welcomeTo}  ${dictionary['template'].appName}!👋🏻`}</Typography>
             <Typography>{dictionary['login'].loginToYourAccount}</Typography>
