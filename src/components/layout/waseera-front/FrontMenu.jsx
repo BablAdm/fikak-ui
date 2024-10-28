@@ -72,7 +72,7 @@ const FrontMenu = props => {
       <Typography
         color='text.primary'
         component={Link}
-        href='/front-pages/landing-page#services'
+        href='#services'
         className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
           'text-primary': intersections.features
         })}
@@ -83,7 +83,7 @@ const FrontMenu = props => {
       <Typography
         color='text.primary'
         component={Link}
-        href='/front-pages/landing-page#faq'
+        href='#faq'
         className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
           'text-primary': intersections.faq
         })}
@@ -93,7 +93,7 @@ const FrontMenu = props => {
       <Typography
         color='text.primary'
         component={Link}
-        href='/front-pages/landing-page#contact-us'
+        href='#contact-us'
         className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
           'text-primary': intersections['contact-us']
         })}

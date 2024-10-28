@@ -8,9 +8,9 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 
 // MUI Imports
-import MuiStepper from '@mui/material/Stepper'
 import Step from '@mui/material/Step'
 import StepLabel from '@mui/material/StepLabel'
+import MuiStepper from '@mui/material/Stepper'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
@@ -30,11 +30,12 @@ import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getLocalizedUrl } from '@/utils/i18n'
 
-import StepIdInfo from './StepIdInfo'
 import StepIdConfirmation from './StepIdConfirmation'
+import StepIdInfo from './StepIdInfo'
 import StepPersonalInfo from './StepPersonalInfo'
 
 // Hook Imports
+import { useImageVariant } from '@core/hooks/useImageVariant'
 
 // Styled Components
 const Stepper = styled(MuiStepper)(({ theme }) => ({
@@ -86,7 +87,26 @@ const getStepContent = (step, handleNext, handlePrev, dictionary) => {
   }
 }
 
-const CustomRegisterMultiSteps = ({ dictionary }) => {
+const CustomRegisterMultiSteps = ({ dictionary, mode }) => {
+  // Vars
+  // Vars
+  const darkImg = '/images/pages/auth-v2-mask-1-dark.png'
+  const lightImg = '/images/pages/auth-v2-mask-1-light.png'
+  const darkIllustration = '/images/illustrations/auth/v2-login-dark.png'
+
+  const lightIllustration = '/images/illustrations/characters/v2-login-light.png'
+
+  const borderedDarkIllustration = '/images/illustrations/auth/v2-login-dark-border.png'
+
+  const borderedLightIllustration = '/images/illustrations/auth/v2-login-light-border.png'
+  const characterIllustration = useImageVariant(
+    mode,
+    lightIllustration,
+    darkIllustration,
+    borderedLightIllustration,
+    borderedDarkIllustration
+  )
+
   // States
   const [activeStep, setActiveStep] = useState(0)
 
@@ -124,55 +144,76 @@ const CustomRegisterMultiSteps = ({ dictionary }) => {
   ]
 
   return (
-    <div className='flex bs-full justify-between items-center'>
+    <div className='flex bs-full justify-center'>
       <div
-        className={classnames('flex bs-full items-center justify-center is-[450px] max-lg:hidden', {
-          'border-ie': settings.skin === 'bordered'
-        })}
+        className={classnames(
+          'flex bs-full items-center justify-center flex-1 min-bs-[100dvh] relative p-6 max-md:hidden',
+          {
+            'border-ie': settings.skin === 'bordered'
+          }
+        )}
       >
-        <img
-          src='/images/illustrations/characters/offers.png'
-          alt='multi-steps-character'
-          className='mlb-12 bs-auto max-bs-[555px] max-is-full'
-        />
+        <div className='pli-6 max-lg:mbs-40 lg:mbe-24'>
+          <img
+            src={characterIllustration}
+            alt='character-illustration'
+            className='max-bs-[650px] max-is-full bs-auto'
+          />
+        </div>
       </div>
-      <div className='flex flex-1 justify-center items-center bs-full bg-backgroundPaper'>
+      <div className='flex justify-center items-center bg-backgroundPaper !min-is-full p-6 md:!min-is-[unset] md:p-12 '>
         <Link
           href={getLocalizedUrl('/', locale)}
-          className='absolute block-start-5 sm:block-start-[25px] inline-start-6 sm:inline-start-[25px]'
+          className='absolute block-start-5 sm:block-start-[38px] inline-start-6 sm:inline-start-[38px]'
         >
           <Logo />
         </Link>
-        <StepperWrapper className='p-6 sm:p-12 max-is-[740px] mbs-11 sm:mbs-14 lg:mbs-0'>
-          <Stepper className='mbe-6 md:mbe-12' activeStep={activeStep}>
-            {steps.map((step, index) => {
-              return (
-                <Step key={index}>
-                  <StepLabel StepIconComponent={StepperCustomDot}>
-                    <div className='step-label'>
-                      <Typography className='step-number'>{`0${index + 1}`}</Typography>
-                      <div>
-                        <h2>{step.title}</h2>
-                      </div>
-                    </div>
-                  </StepLabel>
-                </Step>
-              )
-            })}
-          </Stepper>
-          {getStepContent(activeStep, handleNext, handlePrev, dictionary)}
 
-          <Typography className='flex justify-center items-center' color='primary'>
-            <Link href='/login' className='flex items-center gap-1.5'>
-              <DirectionalIcon
-                ltrIconClass='ri-arrow-left-s-line'
-                rtlIconClass='ri-arrow-right-s-line'
-                className='text-xl'
-              />
-              <span>{dictionary['forgotPassword'].backToLogin}</span>
-            </Link>
-          </Typography>
-        </StepperWrapper>
+        <div className='flex flex-col is-full sm:is-auto md:is-full sm:max-is-[400px] md:max-is-[unset] mbs-11 sm:mbs-14 md:mbs-0'>
+          <div>
+            <StepperWrapper className='p-6 sm:p-12 max-is-[600px] mbs-11 sm:mbs-14 lg:mbs-0'>
+              <Stepper className='mbe-6 md:mbe-12' activeStep={activeStep}>
+                {steps.map((step, index) => {
+                  return (
+                    <Step key={index}>
+                      <StepLabel StepIconComponent={StepperCustomDot}>
+                        <div className='step-label'>
+                          <Typography className='step-number'>{`0${index + 1}`}</Typography>
+                          <div>
+                            <h2>{step.title}</h2>
+                          </div>
+                        </div>
+                      </StepLabel>
+                    </Step>
+                  )
+                })}
+              </Stepper>
+              {getStepContent(activeStep, handleNext, handlePrev, dictionary)}
+
+              <Typography className='flex justify-center items-center' color='primary'>
+                <Link href='/login' className='flex items-center gap-1.5'>
+                  <DirectionalIcon
+                    ltrIconClass='ri-arrow-left-s-line'
+                    rtlIconClass='ri-arrow-right-s-line'
+                    className='text-xl'
+                  />
+                  <span>{dictionary['forgotPassword'].backToLogin}</span>
+                </Link>
+              </Typography>
+            </StepperWrapper>
+            <div className='flex justify-center items-center flex-wrap gap-2 max-is-[500px]'>
+              <h1>IAM Authentication</h1>
+              <div className='pli-6 max-lg:mbs-40'>
+                <img
+                  src='/images/illustrations/auth/nic.png'
+                  alt='character-illustration'
+                  className='max-bs-[673px] max-is-full bs-auto'
+                />
+              </div>
+              <p>{dictionary['login'].iam_description}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -96,6 +96,7 @@ const Header = ({ mode, dictionary }) => {
                 href={urlLogin}
                 startIcon={<i className='ri-key-2-fill text-xl' />}
                 className='whitespace-nowrap'
+                target='_blank'
               >
                 {dictionary.login}
               </Button>
