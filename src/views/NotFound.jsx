@@ -30,14 +30,14 @@ const NotFound = ({ mode }) => {
         </div>
         <img
           alt='error-illustration'
-          src='/images/illustrations/characters/3.png'
+          src='/images/illustrations/characters/v2-login-light.png'
           className='object-cover bs-[400px] md:bs-[450px] lg:bs-[500px]'
         />
         <Button href='/' component={Link} variant='contained'>
           Back to Home
         </Button>
       </div>
-      <img src={miscBackground} className='absolute bottom-0 z-[-1] is-full max-md:hidden' />
+      {/* <img src={miscBackground} className='absolute bottom-0 z-[-1] is-full max-md:hidden' /> */}
     </div>
   )
 }
