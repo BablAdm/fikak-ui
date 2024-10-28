@@ -8,13 +8,13 @@ const nextConfig = {
     return [
       {
         source: '/',
-        destination: '/en/dashboards/main',
+        destination: '/ar/landing-page',
         permanent: true,
         locale: false
       },
       {
         source: '/:lang(en|fr|ar)',
-        destination: '/:lang/dashboards/main',
+        destination: '/:lang/landing-page',
         permanent: true,
         locale: false
       },
