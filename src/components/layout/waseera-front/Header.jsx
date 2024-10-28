@@ -21,12 +21,16 @@ import Logo from '@components/layout/shared/Logo'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
 import CustomIconButton from '@core/components/mui/IconButton'
 import FrontMenu from './FrontMenu'
-
+// Next Imports
+import { useParams } from 'next/navigation'
 // Util Imports
 import { frontLayoutClasses } from '@layouts/utils/layoutClasses'
 
 // Styles Imports
 import styles from './styles.module.css'
+
+// Util Imports
+import { getLocalizedUrl } from '@/utils/i18n'
 
 const Header = ({ mode, dictionary }) => {
   // States
@@ -41,6 +45,11 @@ const Header = ({ mode, dictionary }) => {
     disableHysteresis: true
   })
 
+  const { lang: locale } = useParams()
+
+  const urlLogin = getLocalizedUrl('login', locale)
+  const urlLanding = getLocalizedUrl('landing-page', locale)
+
   return (
     <header className={classnames(frontLayoutClasses.header, styles.header)}>
       <div className={classnames(frontLayoutClasses.navbar, styles.navbar, { [styles.headerScrolled]: trigger })}>
@@ -50,7 +59,7 @@ const Header = ({ mode, dictionary }) => {
               <IconButton onClick={() => setIsDrawerOpen(true)} className='-mis-2'>
                 <i className='ri-menu-line' />
               </IconButton>
-              <Link href='/front-pages/landing-page'>
+              <Link href={urlLanding}>
                 <Logo />
               </Link>
               <FrontMenu
@@ -62,7 +71,7 @@ const Header = ({ mode, dictionary }) => {
             </div>
           ) : (
             <div className='flex items-center gap-10'>
-              <Link href='/front-pages/landing-page'>
+              <Link href={urlLanding}>
                 <Logo />
               </Link>
               <FrontMenu
@@ -77,17 +86,16 @@ const Header = ({ mode, dictionary }) => {
             <LanguageDropdown />
             <ModeDropdown />
             {isBelowLgScreen ? (
-              <CustomIconButton component={Link} variant='contained' href='/login' color='primary' target='_blank'>
+              <CustomIconButton component={Link} variant='contained' href={urlLogin} color='primary'>
                 <i className='ri-key-2-fill text-xl' />
               </CustomIconButton>
             ) : (
               <Button
                 component={Link}
                 variant='contained'
-                href='/login'
+                href={urlLogin}
                 startIcon={<i className='ri-key-2-fill text-xl' />}
                 className='whitespace-nowrap'
-                target='_blank'
               >
                 {dictionary.login}
               </Button>
