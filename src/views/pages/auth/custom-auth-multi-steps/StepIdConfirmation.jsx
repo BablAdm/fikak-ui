@@ -18,7 +18,7 @@ import CustomTimer from './CustomTimer'
 import { checkRequestStatus } from '@/services/auth/useCheckRequestStatus'
 
 const SmallTextField = styled(TextField)({
-  width: '50px', // Small width for two characters
+  width: '70px', // Small width for two characters
   textAlign: 'center', // Center text inside
   '& .MuiInputBase-input': {
     textAlign: 'center',
