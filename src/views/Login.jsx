@@ -208,11 +208,7 @@ const Login = ({ mode, dictionary }) => {
               </div>
               <p>{dictionary['login'].iam_description}</p>
               <Typography>{dictionary['login'].register}</Typography>
-              <Typography
-                component={Link}
-                href={getLocalizedUrl('/pages/auth/register-multi-steps', locale)}
-                color='primary'
-              >
+              <Typography component={Link} href={getLocalizedUrl('/signup', locale)} color='primary'>
                 {dictionary['login'].signUp}
               </Typography>
             </div>
