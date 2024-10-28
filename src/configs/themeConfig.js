@@ -17,7 +17,7 @@
  */
 const themeConfig = {
   templateName: 'Waseera',
-  homePageUrl: '/dashboards/main',
+  homePageUrl: '/landing-page',
   settingsCookieName: 'materialize-mui-next-demo-1',
   mode: 'light', // 'system', 'light', 'dark'
   skin: 'default', // 'default', 'bordered'
