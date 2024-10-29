@@ -10,7 +10,17 @@ const frappeClient = axios.create({
 // Add a request interceptor
 frappeClient.interceptors.request.use(
   config => {
-    if ((process.env.IS_DEV = 1)) {
+    console.log('conf method   ', config.method, Cookies.get('csrf_token'))
+
+    if (config.method !== 'get') {
+      const csrf_token = Cookies.get('csrf_token')
+
+      if (csrf_token) {
+        config.headers['X-Frappe-CSRF-Token'] = csrf_token
+      }
+    }
+
+    if (process.env.IS_DEV !== 1) {
       if (config.url != '/api/method/fikak_app.api.custom_login') {
         const token = Cookies.get('token')
 
