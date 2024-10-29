@@ -10,11 +10,13 @@ const frappeClient = axios.create({
 // Add a request interceptor
 frappeClient.interceptors.request.use(
   config => {
-    if (config.url != '/api/method/fikak_app.api.custom_login') {
-      const token = Cookies.get('token')
+    if ((process.env.IS_DEV = 1)) {
+      if (config.url != '/api/method/fikak_app.api.custom_login') {
+        const token = Cookies.get('token')
 
-      if (token) {
-        config.headers['Authorization'] = `Bearer ${token}`
+        if (token) {
+          config.headers['Authorization'] = `Bearer ${token}`
+        }
       }
     }
 
