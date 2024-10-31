@@ -16,6 +16,7 @@ import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
+
 // Third-party Imports
 
 import { valibotResolver } from '@hookform/resolvers/valibot'
@@ -26,6 +27,7 @@ import { email, minLength, nonEmpty, object, pipe, string } from 'valibot'
 // Component Imports
 import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
 import Logo from '@components/layout/shared/Logo'
+
 // Hook Imports
 import { useImageVariant } from '@core/hooks/useImageVariant'
 import { useSettings } from '@core/hooks/useSettings'
@@ -61,10 +63,7 @@ const Login = ({ mode, dictionary }) => {
 
   const sessionId = Cookies.get('fikak_session')
 
-  // Log the frappe_session_id to the console
-  // return NextResponse.redirect(new URL('/login', request.url));
   if (sessionId) {
-    // Redirect to login if session does not exist
     const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
 
     router.replace(getLocalizedUrl(redirectURL, locale))

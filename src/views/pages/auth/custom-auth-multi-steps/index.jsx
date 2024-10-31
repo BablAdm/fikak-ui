@@ -28,14 +28,16 @@ import { useSettings } from '@core/hooks/useSettings'
 
 import DirectionalIcon from '@components/DirectionalIcon'
 
+import { useImageVariant } from '@core/hooks/useImageVariant'
+
 import { getLocalizedUrl } from '@/utils/i18n'
 
 import StepIdConfirmation from './StepIdConfirmation'
 import StepIdInfo from './StepIdInfo'
 import StepPersonalInfo from './StepPersonalInfo'
+import KYCStep from './KYCStep'
 
 // Hook Imports
-import { useImageVariant } from '@core/hooks/useImageVariant'
 
 // Styled Components
 const Stepper = styled(MuiStepper)(({ theme }) => ({
@@ -77,21 +79,20 @@ const getStepContent = (step, handleNext, handlePrev, dictionary) => {
         <StepPersonalInfo
           handlePrev={handlePrev}
           nationalId={nationalId}
+          handleNext={handleNext}
           random={random}
           transactionId={transactionId}
           dictionary={dictionary}
         />
       )
+    case 3:
+      return <KYCStep handleNext={handleNext} handlePrev={handlePrev} dictionary={dictionary} />
     default:
       return null
   }
 }
 
 const CustomRegisterMultiSteps = ({ dictionary, mode }) => {
-  // Vars
-  // Vars
-  const darkImg = '/images/pages/auth-v2-mask-1-dark.png'
-  const lightImg = '/images/pages/auth-v2-mask-1-light.png'
   const darkIllustration = '/images/illustrations/auth/v2-login-dark.png'
 
   const lightIllustration = '/images/illustrations/characters/v2-login-light.png'
@@ -99,6 +100,7 @@ const CustomRegisterMultiSteps = ({ dictionary, mode }) => {
   const borderedDarkIllustration = '/images/illustrations/auth/v2-login-dark-border.png'
 
   const borderedLightIllustration = '/images/illustrations/auth/v2-login-light-border.png'
+
   const characterIllustration = useImageVariant(
     mode,
     lightIllustration,
@@ -130,16 +132,16 @@ const CustomRegisterMultiSteps = ({ dictionary, mode }) => {
 
   const steps = [
     {
-      title: dictionary['signup'].identification,
-      subtitle: dictionary['signup'].identificationSubTitle
+      title: dictionary['signup'].identification
     },
     {
-      title: dictionary['signup'].confirmation,
-      subtitle: dictionary['signup'].confirmSubTitle
+      title: dictionary['signup'].confirmation
     },
     {
-      title: dictionary['signup'].personalInformation,
-      subtitle: dictionary['signup'].personalInformationSubTitle
+      title: dictionary['signup'].personalInformation
+    },
+    {
+      title: dictionary['signup'].kyc
     }
   ]
 
@@ -190,16 +192,18 @@ const CustomRegisterMultiSteps = ({ dictionary, mode }) => {
               </Stepper>
               {getStepContent(activeStep, handleNext, handlePrev, dictionary)}
 
-              <Typography className='flex justify-center items-center' color='primary'>
-                <Link href='/login' className='flex items-center gap-1.5'>
-                  <DirectionalIcon
-                    ltrIconClass='ri-arrow-left-s-line'
-                    rtlIconClass='ri-arrow-right-s-line'
-                    className='text-xl'
-                  />
-                  <span>{dictionary['forgotPassword'].backToLogin}</span>
-                </Link>
-              </Typography>
+              {activeStep !== 3 && (
+                <Typography className='flex justify-center items-center mt-6' color='primary'>
+                  <Link href='/login' className='flex items-center gap-1.5'>
+                    <DirectionalIcon
+                      ltrIconClass='ri-arrow-left-s-line'
+                      rtlIconClass='ri-arrow-right-s-line'
+                      className='text-xl'
+                    />
+                    <span>{dictionary['forgotPassword'].backToLogin}</span>
+                  </Link>
+                </Typography>
+              )}
             </StepperWrapper>
             <div className='flex justify-center items-center flex-wrap gap-2 max-is-[500px]'>
               <h1>IAM Authentication</h1>

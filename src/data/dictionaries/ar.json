@@ -47,6 +47,7 @@
     "confirmSubTitle": "تأكيد التعريف",
     "personalInformationSubTitle": "ادخل المعلومات",
     "validateMessage": "الرجاء فتح تطبيق نفاذ وتأكيد الطلب بإختيار الرقم أعلاه",
+    "kyc": "التحقق من بياناتك",
     "fields": {
       "firstName": "الاسم",
       "lastName": "اللقب",

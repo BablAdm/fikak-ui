@@ -8,6 +8,7 @@ export function middleware(request) {
 
   // Log the frappe_session_id to the console
   // return NextResponse.redirect(new URL('/login', request.url));
+
   if (!sessionId) {
     // Redirect to login if session does not exist
     return NextResponse.redirect(new URL('/login', request.url))
@@ -19,5 +20,5 @@ export function middleware(request) {
 
 // Apply the middleware to protected routes
 export const config = {
-  matcher: ['/:lang(en|fr|es)/dashboards/main', '/:lang(en|fr|es)/dashboards/crm', '/:lang(en|fr|es)/register']
+  matcher: ['/:lang(en|fr|ar)/dashboards/main', '/:lang(en|fr|ar)/dashboards/crm', '/:lang(en|fr|ar)/kyc']
 }
