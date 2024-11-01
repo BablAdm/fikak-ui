@@ -46,6 +46,7 @@
     "confirmSubTitle": "Nafath Confirmation",
     "personalInformationSubTitle": "Enter Information",
     "validateMessage": "Please open Nafath app and confirm the request by selecting the number above",
+    "kyc": "KYC",
     "fields": {
       "firstName": "First Name",
       "lastName": "Last Name",

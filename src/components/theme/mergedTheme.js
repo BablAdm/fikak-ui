@@ -65,7 +65,7 @@ const mergedTheme = (settings, mode, direction, params) => {
           },
           text: {
             primary: `#3e4d43`,
-            secondary: `#3e4d43 / 0.1`,
+            secondary: `rgb(var(--mui-mainColorChannels-light) / 0.7)`,
             disabled: `rgb(var(--mui-mainColorChannels-light) / 0.4)`,
             primaryChannel: 'var(--mui-mainColorChannels-light)',
             secondaryChannel: 'var(--mui-mainColorChannels-light)'

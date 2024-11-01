@@ -27,7 +27,9 @@ import { updateUserInfo } from '@/services/auth/useUpdateUserInfo'
 
 import { getLocalizedUrl } from '@/utils/i18n'
 
-const StepPersonalInfo = ({ handlePrev, dictionary, nationalId, random, transactionId }) => {
+import { login } from '@/services/auth/auth'
+
+const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, random, transactionId }) => {
   const [userData, setUserData] = useState({
     first_name: '',
     last_name: '',
@@ -139,12 +141,15 @@ const StepPersonalInfo = ({ handlePrev, dictionary, nationalId, random, transact
     }
 
     try {
-      const response = await updateUserInfo(nationalId, transactionId, random, userDataObject)
+      await updateUserInfo(nationalId, transactionId, random, userDataObject)
+      await login(nationalId, userData.password)
+
+      handleNext(nationalId, random, transactionId)
 
       // On success, redirect to the dashboard
-      const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
+      // const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
 
-      router.replace(getLocalizedUrl(redirectURL, locale))
+      // router.replace(getLocalizedUrl(redirectURL, locale))
     } catch (error) {
       newErrors.submit_error = error.message
       setErrors(newErrors)
@@ -372,8 +377,12 @@ const StepPersonalInfo = ({ handlePrev, dictionary, nationalId, random, transact
           >
             {dictionary['global'].previous}
           </Button>
-          <Button variant='contained' color='success' onClick={handleSubmit} endIcon={<i className='ri-check-line' />}>
-            {dictionary['global'].submit}
+          <Button
+            variant='contained'
+            onClick={handleSubmit}
+            endIcon={<DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />}
+          >
+            {dictionary['global'].next}
           </Button>
         </Grid>
       </Grid>

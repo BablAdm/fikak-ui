@@ -7,10 +7,11 @@ import 'react-perfect-scrollbar/dist/css/styles.css'
 // Component Imports
 
 // HOC Imports
+import { i18n } from '@configs/i18n'
+
 import TranslationWrapper from '@/hocs/TranslationWrapper'
 
 // Config Imports
-import { i18n } from '@configs/i18n'
 
 // Style Imports
 import '@/app/globals.css'
@@ -20,7 +21,7 @@ import '@assets/iconify-icons/generated-icons.css'
 
 export const metadata = {
   title: 'Waseera',
-  description: 'Finteck Start up'
+  description: 'Fintech Start up'
 }
 
 const RootLayout = ({ children, params }) => {

@@ -10,8 +10,6 @@ const frappeClient = axios.create({
 // Add a request interceptor
 frappeClient.interceptors.request.use(
   config => {
-    console.log('conf method   ', config.method, Cookies.get('csrf_token'))
-
     if (config.method !== 'get') {
       const csrf_token = Cookies.get('csrf_token')
 
