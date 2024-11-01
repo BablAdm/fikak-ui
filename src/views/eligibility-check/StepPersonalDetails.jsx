@@ -3,9 +3,8 @@ import { useState } from 'react'
 // MUI Imports
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
-import InputAdornment from '@mui/material/InputAdornment'
 import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 
 // Third-party Imports
 
@@ -35,7 +34,7 @@ const data = [
   }
 ]
 
-const StepPersonalDetails = async ({ activeStep, handleNext, handlePrev, steps, userData }) => {
+const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps, userData }) => {
   // Vars
   const initialSelectedOption = data.filter(item => item.isSelected)[data.filter(item => item.isSelected).length - 1]
     .value
@@ -56,51 +55,203 @@ const StepPersonalDetails = async ({ activeStep, handleNext, handlePrev, steps, 
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
+        <div className='mbe-5'>
+          <Typography variant='h4' className='mbe-1'>
+            <i class='ri-user-3-line text-[28px]'></i>
+            Personal Data
+          </Typography>
+          <Typography>Your personal information</Typography>
+        </div>
+      </Grid>
+      <Grid item xs={12}>
         <Grid container spacing={5}>
-          <Grid item xs={12} md={6}>
-            <TextField fullWidth label='Last Name' placeholder='Jon' aria-readonly='true' value={userData['name']} />
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <TextField fullWidth label={userData.email} placeholder='Doe' />
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <TextField fullWidth label='Username' placeholder='john.doe' />
-          </Grid>
           <Grid item xs={12} md={6}>
             <TextField
               fullWidth
-              label='Password'
-              placeholder='············'
-              id='personal-details-password'
-              type={isPasswordShown ? 'text' : 'password'}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position='end'>
-                    <IconButton
-                      size='small'
-                      edge='end'
-                      onClick={handleClickShowPassword}
-                      onMouseDown={e => e.preventDefault()}
-                      aria-label='toggle password visibility'
-                    >
-                      <i className={isPasswordShown ? 'ri-eye-off-line' : 'ri-eye-line'} />
-                    </IconButton>
-                  </InputAdornment>
-                )
-              }}
+              label='first_name'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['first_name']}
             />
           </Grid>
           <Grid item xs={12} md={6}>
-            <TextField fullWidth label='Email' placeholder='john.doe@gmail.com' />
+            <TextField
+              fullWidth
+              label='last_name'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['last_name']}
+            />
           </Grid>
           <Grid item xs={12} md={6}>
             <TextField
               fullWidth
-              label='Contact'
-              placeholder='202 555 0111'
-              InputProps={{
-                startAdornment: <InputAdornment position='start'>US (+1)</InputAdornment>
-              }}
+              label='second_name'
+              placeholder='second_name'
+              value={userData['person_data']['second_name']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='father_name'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['father_name']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='grand_father_name'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['grand_father_name']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='birth_date'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['birth_date']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='nationality'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['nationality']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='nin'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['nin']}
+            />
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='gender'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['gender']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='nationality_code'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['nationality_code']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='exp'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['exp']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='phone_number'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['phone_number']}
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <div className='mbe-5'>
+              <Typography variant='h4' className='mbe-1'>
+                <i class='ri-map-pin-5-fill text-[28px]'></i> Personal Address
+              </Typography>
+              <Typography>Your personal address</Typography>
+            </div>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='street'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['street']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='city'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['city']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='city'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['city']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='city'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['region_name']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='city'
+              placeholder='Jon'
+              aria-readonly='true'
+              value={userData['person_data']['additional_number']}
+            />
+          </Grid>
+
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='building_number'
+              placeholder='building_number'
+              aria-readonly='true'
+              value={userData['person_data']['building_number']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='post_code'
+              placeholder='post_code'
+              aria-readonly='true'
+              value={userData['person_data']['post_code']}
+            />
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <TextField
+              fullWidth
+              label='district'
+              placeholder='district'
+              aria-readonly='true'
+              value={userData['person_data']['district']}
             />
           </Grid>
         </Grid>

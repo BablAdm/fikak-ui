@@ -2,127 +2,24 @@
 import { useState } from 'react'
 
 // MUI Imports
-import Autocomplete from '@mui/material/Autocomplete'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
-import FormControl from '@mui/material/FormControl'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import FormLabel from '@mui/material/FormLabel'
 import Grid from '@mui/material/Grid'
-import InputLabel from '@mui/material/InputLabel'
-import MenuItem from '@mui/material/MenuItem'
-import Radio from '@mui/material/Radio'
-import RadioGroup from '@mui/material/RadioGroup'
-import Select from '@mui/material/Select'
-import TextField from '@mui/material/TextField'
-
+import Typography from '@mui/material/Typography'
 // Component Imports
-import DirectionalIcon from '@components/DirectionalIcon'
 
-// Vars
-const furnishingArray = [
-  'AC',
-  'TV',
-  'RO',
-  'Bed',
-  'WiFi',
-  'Sofa',
-  'Fridge',
-  'Cupboard',
-  'Microwave',
-  'Dining Table',
-  'Washing Machine'
-]
+// Styled Component Imports
 
 const StepBankDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
   // States
-  const [furnishingDetails, setFurnishingDetails] = useState(['Fridge', 'AC', 'TV'])
+  const [date, setDate] = useState(null)
 
   return (
-    <Grid container spacing={5}>
-      <Grid item xs={12} md={6}>
-        <TextField fullWidth label='Bedrooms' placeholder='3' />
-      </Grid>
-      <Grid item xs={12} md={6}>
-        <TextField fullWidth label='Floor No' placeholder='12' />
-      </Grid>
-      <Grid item xs={12} md={6}>
-        <TextField fullWidth label='Bathroom' placeholder='4' />
-      </Grid>
-      <Grid item xs={12} md={6}>
-        <FormControl fullWidth>
-          <InputLabel id='select-furnished-status'>Furnished Status</InputLabel>
-          <Select id='demo-simple-select' label='Furnished Status' labelId='select-furnished-status' defaultValue=''>
-            <MenuItem value='fully-furnished'>Fully Furnished</MenuItem>
-            <MenuItem value='furnished'>Furnished</MenuItem>
-            <MenuItem value='semi-furnished'>Semi Furnished</MenuItem>
-            <MenuItem value='unfurnished'>UnFurnished</MenuItem>
-          </Select>
-        </FormControl>
-      </Grid>
+    <Grid container spacing={6}>
       <Grid item xs={12}>
-        <Autocomplete
-          fullWidth
-          multiple
-          onChange={(event, value) => setFurnishingDetails(value)}
-          id='select-furnishing-details'
-          options={furnishingArray}
-          value={furnishingDetails}
-          defaultValue={furnishingDetails}
-          getOptionLabel={option => option || ''}
-          renderInput={params => <TextField {...params} label='Furnishing Details' />}
-          renderTags={(value, getTagProps) =>
-            value.map((option, index) => {
-              const { key, ...otherProps } = getTagProps({ index })
-
-              return <Chip key={key} size='small' label={option} {...otherProps} />
-            })
-          }
-        />
-      </Grid>
-      <Grid item xs={12} md={6}>
-        <FormControl className='gap-2'>
-          <FormLabel>Is There Any Common Area</FormLabel>
-          <RadioGroup defaultValue='yes'>
-            <FormControlLabel value='yes' control={<Radio />} label='Yes' />
-            <FormControlLabel value='no' control={<Radio />} label='No' />
-          </RadioGroup>
-        </FormControl>
-      </Grid>
-      <Grid item xs={12} md={6}>
-        <FormControl className='gap-2'>
-          <FormLabel>Is There Any Attached Balcony</FormLabel>
-          <RadioGroup defaultValue='yes'>
-            <FormControlLabel value='yes' control={<Radio />} label='Yes' />
-            <FormControlLabel value='no' control={<Radio />} label='No' />
-          </RadioGroup>
-        </FormControl>
-      </Grid>
-      <Grid item xs={12} className='pbs-6'>
-        <div className='flex items-center justify-between'>
-          <Button
-            variant='outlined'
-            color='secondary'
-            disabled={activeStep === 0}
-            onClick={handlePrev}
-            startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
-          >
-            Previous
-          </Button>
-          <Button
-            variant='contained'
-            color={activeStep === steps.length - 1 ? 'success' : 'primary'}
-            onClick={handleNext}
-            endIcon={
-              activeStep === steps.length - 1 ? (
-                <i className='ri-check-line' />
-              ) : (
-                <DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />
-              )
-            }
-          >
-            {activeStep === steps.length - 1 ? 'Submit' : 'Next'}
-          </Button>
+        <div className='mbe-5'>
+          <Typography variant='h4' className='mbe-1'>
+            <i class='ri-map-pin-5-fill text-[28px]'></i> Bank Details
+          </Typography>
+          <Typography>TODO</Typography>
         </div>
       </Grid>
     </Grid>

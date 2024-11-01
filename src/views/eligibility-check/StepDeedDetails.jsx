@@ -2,20 +2,13 @@
 import { useState } from 'react'
 
 // MUI IMports
-import Button from '@mui/material/Button'
-import FormControl from '@mui/material/FormControl'
 import Grid from '@mui/material/Grid'
-import InputLabel from '@mui/material/InputLabel'
-import MenuItem from '@mui/material/MenuItem'
-import Select from '@mui/material/Select'
-import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
 // Third-party Imports
 
 // Component Imports
-import DirectionalIcon from '@components/DirectionalIcon'
 
 // Styled Components
 const Content = styled(Typography, {
@@ -73,94 +66,12 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
 
   return (
     <Grid container spacing={6}>
-      {/* <Grid item xs={12}>
-        <Grid container spacing={5}>
-          {data.map((item, index) => {
-            let asset
-
-            if (item.asset && typeof item.asset === 'string') {
-              asset = <i className={classnames(item.asset, 'text-[28px]')} />
-            }
-
-            return (
-              <CustomInputVertical
-                type='radio'
-                key={index}
-                gridProps={{ sm: 6, xs: 12 }}
-                selected={selectedOption}
-                name='custom-radios-basic'
-                handleChange={handleOptionChange}
-                data={typeof item.asset === 'string' ? { ...item, asset } : item}
-              />
-            )
-          })}
-        </Grid>
-      </Grid> */}
       <Grid item xs={12}>
-        <Grid container spacing={5}>
-          <Grid item xs={12} md={6}>
-            <FormControl fullWidth>
-              <InputLabel id='validation-property-select'>Property Type</InputLabel>
-              <Select label='Property Type' labelId='validation-property-select' defaultValue=''>
-                <MenuItem value='residential'>Residential</MenuItem>
-                <MenuItem value='commercial'>Commercial</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <TextField fullWidth type='number' label='Zip Code' placeholder='99950' />
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <FormControl fullWidth>
-              <InputLabel id='country-select'>Country</InputLabel>
-              <Select label='Country' labelId='country-select' aria-describedby='country-select' defaultValue=''>
-                <MenuItem value='UK'>UK</MenuItem>
-                <MenuItem value='USA'>USA</MenuItem>
-                <MenuItem value='India'>India</MenuItem>
-                <MenuItem value='Australia'>Australia</MenuItem>
-                <MenuItem value='Germany'>Germany</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <TextField fullWidth label='Landmark' placeholder='Nr. Hard Rock Cafe' />
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <TextField fullWidth label='City' placeholder='Los Angeles' />
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <TextField fullWidth label='State' placeholder='California' />
-          </Grid>
-          <Grid item xs={12}>
-            <TextField fullWidth multiline minRows={2} label='Address' placeholder='12, Business Park' />
-          </Grid>
-        </Grid>
-      </Grid>
-      <Grid item xs={12}>
-        <div className='flex items-center justify-between'>
-          <Button
-            variant='outlined'
-            color='secondary'
-            disabled={activeStep === 0}
-            onClick={handlePrev}
-            startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
-          >
-            Previous
-          </Button>
-          <Button
-            variant='contained'
-            color={activeStep === steps.length - 1 ? 'success' : 'primary'}
-            onClick={handleNext}
-            endIcon={
-              activeStep === steps.length - 1 ? (
-                <i className='ri-check-line' />
-              ) : (
-                <DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />
-              )
-            }
-          >
-            {activeStep === steps.length - 1 ? 'Submit' : 'Next'}
-          </Button>
+        <div className='mbe-5'>
+          <Typography variant='h4' className='mbe-1'>
+            <i class='ri-map-pin-5-fill text-[28px]'></i> Deed Information
+          </Typography>
+          <Typography>TODO</Typography>
         </div>
       </Grid>
     </Grid>
