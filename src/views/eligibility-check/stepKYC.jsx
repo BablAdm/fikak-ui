@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography'
 
 // Styled Component Imports
 
-const StepPropertyDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
+const StepKYC = ({ activeStep, handleNext, handlePrev, steps }) => {
   // States
   const [date, setDate] = useState(null)
 
@@ -17,7 +17,7 @@ const StepPropertyDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
       <Grid item xs={12}>
         <div className='mbe-5'>
           <Typography variant='h4' className='mbe-1'>
-            <i class='ri-map-pin-5-fill text-[28px]'></i> Eligibility Request
+            <i class='ri-map-pin-5-fill text-[28px]'></i> KYC Integration
           </Typography>
           <Typography>TODO</Typography>
         </div>
@@ -26,4 +26,4 @@ const StepPropertyDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
   )
 }
 
-export default StepPropertyDetails
+export default StepKYC

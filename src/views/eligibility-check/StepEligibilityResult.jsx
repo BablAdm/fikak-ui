@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography'
 
 // Styled Component Imports
 
-const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, steps }) => {
+const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps }) => {
   // States
   const [date, setDate] = useState(null)
 

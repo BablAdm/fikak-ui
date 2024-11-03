@@ -14,15 +14,15 @@ import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
 // Component Imports
-import StepBankDetails from './StepBankDetails'
 import StepDeedDetails from './StepDeedDetails'
-import StepEligibilityRequest from './StepEligibilityRequest'
 import StepEligibilityResult from './StepEligibilityResult'
 import StepPersonalDetails from './StepPersonalDetails'
+import StepKYC from './stepKYC'
 
 // Styled Component Imports
 import StepperCustomDot from '@components/stepper-dot'
 import StepperWrapper from '@core/styles/stepper'
+import StepBankDetails from './StepBankDetails'
 
 // Vars
 const steps = [
@@ -31,16 +31,16 @@ const steps = [
     subtitle: 'Your Name/Email'
   },
   {
+    title: 'KYC Integration',
+    subtitle: 'Your KYC Result'
+  },
+  {
     title: 'Deed Information',
     subtitle: 'Your deed ID'
   },
   {
     title: 'Bank Information',
-    subtitle: 'Your Bank Id'
-  },
-  {
-    title: 'Submit Request',
-    subtitle: 'Submit Eligibility Check Request'
+    subtitle: 'Your bank information ID'
   },
   {
     title: 'Eligibility Status',
@@ -53,11 +53,11 @@ const getStepContent = (step, handleNext, handlePrev, userData) => {
     step === 0
       ? StepPersonalDetails
       : step === 1
-        ? StepDeedDetails
+        ? StepKYC
         : step === 2
-          ? StepBankDetails
+          ? StepDeedDetails
           : step === 3
-            ? StepEligibilityRequest
+            ? StepBankDetails
             : StepEligibilityResult
 
   return <Tag activeStep={step} userData={userData} handleNext={handleNext} handlePrev={handlePrev} steps={steps} />
