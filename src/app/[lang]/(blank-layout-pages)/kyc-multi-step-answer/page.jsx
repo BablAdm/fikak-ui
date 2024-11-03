@@ -41,6 +41,7 @@ const StepperVerticalWithNumbers = () => {
 
   const [kycInfo, setKycInfo] = useState({
     kyc_id: '',
+    kyc_submission_id: '',
     kyc_title: ''
   })
 
@@ -52,7 +53,8 @@ const StepperVerticalWithNumbers = () => {
       setKycInfo(prevData => ({
         ...prevData,
         kyc_id: result.message.data.kyc_id,
-        kyc_title: result.message.data.kyc_title
+        kyc_title: result.message.data.kyc_title,
+        kyc_submission_id: result.message.data.submission_id
       }))
 
       setQuestions(result.message.data.questions)
@@ -115,7 +117,7 @@ const StepperVerticalWithNumbers = () => {
                     {/* Render Single Choice Questions */}
                     {question.question_type === 'Single Choice' && (
                       <RadioGroup
-                        value={responses[question.question_id] || ''}
+                        value={kycInfo.kyc_submission_id ? responses[question.question_id] : ''}
                         onChange={e => handleSingleChoiceChange(question.question_id, e.target.value)}
                       >
                         {question.answers.map(answer => (
@@ -138,7 +140,7 @@ const StepperVerticalWithNumbers = () => {
                         variant='outlined'
                         margin='normal'
                         disabled
-                        value={responses[question.question_id] || ''}
+                        value={kycInfo.kyc_submission_id ? responses[question.question_id] : ''}
                         onChange={e => handleSingleChoiceChange(question.question_id, e.target.value)}
                       />
                     )}
@@ -151,7 +153,11 @@ const StepperVerticalWithNumbers = () => {
                             key={answer.answer_code}
                             control={
                               <Checkbox
-                                checked={responses[question.question_id]?.includes(answer.answer) || false}
+                                checked={
+                                  kycInfo.kyc_submission_id
+                                    ? responses[question.question_id]?.includes(answer.answer)
+                                    : ''
+                                }
                                 disabled
                                 onChange={e =>
                                   handleMultipleChoiceChange(question.question_id, answer.answer, e.target.checked)
