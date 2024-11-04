@@ -34,6 +34,6 @@ export const getConnectedUserData = async () => {
     return response.data.message
   } catch (error) {
     console.error('Error fetching Frappe user data:', error)
-    res.status(500).json({ error: 'Failed to retrieve user data' })
+    response.status(500).json({ error: 'Failed to retrieve user data' })
   }
 }

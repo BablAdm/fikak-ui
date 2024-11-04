@@ -39,15 +39,15 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
     deedDetails: {}
   })
 
-  const validateDeedNumberId = value => {
-    const deedIdPattern = /^[12]\d{9}$/ // 1 or 2 followed by 9 digits
+  const validateDeedNumberId = () => {
+    const deedIdPattern = /^[12]\d{9}$/ // 1 or 2 followed by 9 digits 660650001902
 
-    if (!deedIdPattern.test(value)) {
-      if (value.length !== 10) {
+    if (!deedIdPattern.test(deedId)) {
+      if (deedId.length !== 12) {
         return dictionary['error']['id_length_error']
-      } else if (value[0] !== '1' && value[0] !== '2') {
+      } /*else if (deedId[0] !== '1' && deedId[0] !== '2') {
         return dictionary['error']['id_start_digit_error']
-      }
+      }*/
     }
 
     return null // No error
@@ -61,13 +61,9 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
 
       return
     }
-
-    // TODO : add deed number after
-    console.log('Checked 222.....')
     // Fetch questions data on component mount
     const fetchData = async () => {
-      const result = await getDeedDetailsData()
-      debugger
+      const result = await getDeedDetailsData(deedId)
       setDeedDetails(result.message)
     }
     fetchData()
@@ -75,6 +71,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
 
   // States
   const [value, setValue] = useState('1')
+
+  const [deedId, setDeedId] = useState('')
 
   const handleChange = (event, newValue) => {
     setValue(newValue)
@@ -95,7 +93,14 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
       <Grid item xs={12}>
         <Grid container spacing={5}>
           <Grid item xs={12} md={6}>
-            <TextField fullWidth label='deednumber' placeholder='6655332211463' aria-readonly='true' />
+            <TextField
+              fullWidth
+              label='deednumber'
+              onChange={e => setDeedId(e.target.value)}
+              placeholder='6655332211463'
+              value={deedId}
+              aria-readonly='true'
+            />
           </Grid>
           <Grid item xs={12} md={6}>
             <Fab color='primary' aria-label='edit' onClick={deedCheckClick}>
@@ -115,7 +120,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
         </Grid>
       </Grid>
 
-      <Grid item xs={12} hidden={deedDetails['deednumber'] == null}>
+      <Grid item xs={12} hidden={deedDetails['deed_number'] == null}>
         <TabContext value={value}>
           <CustomTabList pill='true' onChange={handleChange} aria-label='customized tabs example'>
             <Tab value='1' label='Détails' icon={<i className='ri-home-line' />} iconPosition='start' />
@@ -132,37 +137,37 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedserial'
-                  placeholder='deedserial'
+                  label='Deed Number'
+                  placeholder='Deed Number'
                   aria-readonly='true'
-                  value={deedDetails['deednumber']}
+                  value={deedDetails['deed_number']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedserial'
-                  placeholder='deedserial'
+                  label='Deed Serial'
+                  placeholder='Deed Serial'
                   aria-readonly='true'
-                  value={deedDetails['deedserial']}
+                  value={deedDetails['deed_serial']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deeddate'
-                  placeholder='deeddate'
+                  label='Deed Serial'
+                  placeholder='Deed Serial'
                   aria-readonly='true'
-                  value={deedDetails['deeddate']}
+                  value={deedDetails['deed_date']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedtext'
-                  placeholder='deedtext'
+                  label='Deed Text'
+                  placeholder='Deed Text'
                   aria-readonly='true'
-                  value={deedDetails['deedtext']}
+                  value={deedDetails['deed_text']}
                 />
               </Grid>
               <Grid item xs={12}>
@@ -173,19 +178,19 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedsource'
-                  placeholder='deedsource'
+                  label='Deed Source'
+                  placeholder='Deed Source'
                   aria-readonly='true'
-                  value={deedDetails['deedsource']}
+                  value={deedDetails['deed_source']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedcity'
-                  placeholder='deedcity'
+                  label='Deed City'
+                  placeholder='Deed City'
                   aria-readonly='true'
-                  value={deedDetails['deedcity']}
+                  value={deedDetails['deed_city']}
                 />
               </Grid>
             </Grid>
@@ -200,19 +205,28 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedstatus'
-                  placeholder='deedstatus'
+                  label='Deed Status'
+                  placeholder='Deed Status'
                   aria-readonly='true'
-                  value={deedDetails['deedstatus']}
+                  value={deedDetails['deed_status']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedarea'
-                  placeholder='deedarea'
+                  label='Deed Area'
+                  placeholder='Deed Area'
                   aria-readonly='true'
-                  value={deedDetails['deedarea']}
+                  value={deedDetails['deed_area']}
+                />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label='Deed Area Text'
+                  placeholder='Deed Area Text'
+                  aria-readonly='true'
+                  value={deedDetails['deed_area_text']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -227,46 +241,37 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='deedareatext'
-                  placeholder='deedareatext'
+                  label='Is Real Estate Constrained'
+                  placeholder='Is Real Estate Constrained'
                   aria-readonly='true'
-                  value={deedDetails['deedareatext']}
+                  value={deedDetails['is_real_estate_constrained']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='isrealestateconstrained'
-                  placeholder='isrealestateconstrained'
+                  label='Is Real Estate Halted'
+                  placeholder='Is Real Estate Halted'
                   aria-readonly='true'
-                  value={deedDetails['isrealestateconstrained']}
+                  value={deedDetails['is_real_estate_halted']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='isrealestatehalted'
-                  placeholder='isrealestatehalted'
+                  label='Is Real Estate Halted'
+                  placeholder='Is Real Estate Halted'
                   aria-readonly='true'
-                  value={deedDetails['isrealestatehalted']}
+                  value={deedDetails['is_real_estate_halted']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='isrealestatemortgaged'
-                  placeholder='isrealestatemortgaged'
+                  label='Is Real Estate Testamented'
+                  placeholder='Is Real Estate Testamented'
                   aria-readonly='true'
-                  value={deedDetails['isrealestatemortgaged']}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label='isrealestatetestamented'
-                  placeholder='isrealestatetestamented'
-                  aria-readonly='true'
-                  value={deedDetails['isrealestatetestamented']}
+                  value={deedDetails['is_real_estate_testamented']}
                 />
               </Grid>
             </Grid>
@@ -281,73 +286,73 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='northlimitname'
-                  placeholder='northlimitname'
+                  label='North Limit Name'
+                  placeholder='North Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['northlimitname']}
+                  value={deedDetails['north_limit_name']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='northlimitdescription'
-                  placeholder='northlimitdescription'
+                  label='North Limit Description'
+                  placeholder='North Limit Description'
                   aria-readonly='true'
-                  value={deedDetails['northlimitdescription']}
+                  value={deedDetails['north_limit_description']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='northlimitlength'
-                  placeholder='northlimitlength'
+                  label='North Limit Length'
+                  placeholder='North Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['northlimitlength']}
+                  value={deedDetails['north_limit_length']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='northlimitlengthchar'
-                  placeholder='northlimitlengthchar'
+                  label='North Limit Length Char'
+                  placeholder='North Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['northlimitlengthchar']}
+                  value={deedDetails['north_limit_length_char']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='southlimitname'
-                  placeholder='southlimitname'
+                  label='South Limit Name'
+                  placeholder='South Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['southlimitname']}
+                  value={deedDetails['south_limit_name']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='southlimitdescription'
-                  placeholder='southlimitdescription'
+                  label='South Limit Description'
+                  placeholder='South Limit Description'
                   aria-readonly='true'
-                  value={deedDetails['southlimitdescription']}
+                  value={deedDetails['south_limit_description']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='southlimitlength'
-                  placeholder='southlimitlength'
+                  label='South Limit Length'
+                  placeholder='South Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['southlimitlength']}
+                  value={deedDetails['south_limit_length']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='southlimitlengthchar'
-                  placeholder='southlimitlengthchar'
+                  label='South Limit Length Char'
+                  placeholder='South Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['southlimitlengthchar']}
+                  value={deedDetails['south_limit_length_char']}
                 />
               </Grid>
               <Grid item xs={12}>
@@ -358,46 +363,46 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='eastlimitname'
-                  placeholder='eastlimitname'
+                  label='East Limit Name'
+                  placeholder='East Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['eastlimitname']}
+                  value={deedDetails['east_limit_name']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='eastlimitdescription'
-                  placeholder='eastlimitdescription'
+                  label='East Limit Description'
+                  placeholder='East Limit Description'
                   aria-readonly='true'
-                  value={deedDetails['eastlimitdescription']}
+                  value={deedDetails['east_limit_description']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='eastlimitlength'
-                  placeholder='eastlimitlength'
+                  label='East Limit Length'
+                  placeholder='East Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['eastlimitlength']}
+                  value={deedDetails['east_limit_length']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='eastlimitlengthchar'
-                  placeholder='eastlimitlengthchar'
+                  label='East Limit Length Char'
+                  placeholder='East Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['eastlimitlengthchar']}
+                  value={deedDetails['east_limit_length_char']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='westlimitname'
-                  placeholder='westlimitname'
+                  label='West Limit Name'
+                  placeholder='West Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['westlimitname']}
+                  value={deedDetails['west_limit_name']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -406,25 +411,25 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='westlimitdescription'
                   placeholder='westlimitdescription'
                   aria-readonly='true'
-                  value={deedDetails['westlimitdescription']}
+                  value={deedDetails['west_limit_description']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='westlimitlength'
-                  placeholder='westlimitlength'
+                  label='West Limit Length'
+                  placeholder='West Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['westlimitlength']}
+                  value={deedDetails['west_limit_length']}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label='westlimitlengthchar'
-                  placeholder='westlimitlengthchar'
+                  label='West Limit Length Char'
+                  placeholder='West Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['westlimiwestlimitlengthchartlength']}
+                  value={deedDetails['west_limit_length_char']}
                 />
               </Grid>
             </Grid>
