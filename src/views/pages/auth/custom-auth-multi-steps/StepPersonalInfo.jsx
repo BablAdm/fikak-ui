@@ -1,8 +1,6 @@
 // MUI Imports
 import { useState, useEffect } from 'react'
 
-import { useParams, useRouter, useSearchParams } from 'next/navigation'
-
 import Alert from '@mui/material/Alert'
 import Grid from '@mui/material/Grid'
 import Button from '@mui/material/Button'
@@ -19,13 +17,11 @@ import DirectionalIcon from '@components/DirectionalIcon'
 
 import AppReactDatepicker from '@/libs/styles/AppReactDatepicker'
 
-import { getCountryList } from '@/services/general/useGetCountries'
+import { getCountryList } from '@/services/general/useGeneralDoctypes'
 
 import { getUserData } from '@/services/auth/useGetUserData'
 
 import { updateUserInfo } from '@/services/auth/useUpdateUserInfo'
-
-import { getLocalizedUrl } from '@/utils/i18n'
 
 import { login } from '@/services/auth/auth'
 
@@ -35,7 +31,7 @@ const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, rand
     last_name: '',
     email: '',
     phone: '',
-    martial_status: '',
+    marital_status: '',
     birth_date: '',
     country: '',
     city: '',
@@ -50,7 +46,7 @@ const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, rand
   const [errors, setErrors] = useState({
     name: '',
     phone: '',
-    martial_status: '',
+    marital_status: '',
     password: '',
     income_source: '',
     income_source: '',
@@ -94,10 +90,6 @@ const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, rand
     return passwordRegex.test(password)
   }
 
-  const searchParams = useSearchParams()
-  const router = useRouter()
-  const { lang: locale } = useParams()
-
   const handleSubmit = async () => {
     // Check for required fields
     const newErrors = {}
@@ -108,7 +100,7 @@ const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, rand
     if (!userData.phone) newErrors.phone = 'Phone is required'
     if (!userData.income_source) newErrors.income_source = 'Income source is required'
     if (!userData.income_range) newErrors.income_range = 'Income range is required'
-    if (!userData.martial_status) newErrors.martial_status = 'Marital status is required'
+    if (!userData.marital_status) newErrors.marital_status = 'Marital status is required'
 
     if (!validateEmail(userData.email)) {
       newErrors.email = 'Enter a valid email address'
@@ -127,7 +119,7 @@ const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, rand
 
     const userDataObject = {
       password: userData.password,
-      martial_status: userData.martial_status,
+      marital_status: userData.marital_status,
       phone_number: userData.phone,
       email: userData.email,
       income_source: userData.income_source,
@@ -145,11 +137,6 @@ const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, rand
       await login(nationalId, userData.password)
 
       handleNext(nationalId, random, transactionId)
-
-      // On success, redirect to the dashboard
-      // const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
-
-      // router.replace(getLocalizedUrl(redirectURL, locale))
     } catch (error) {
       newErrors.submit_error = error.message
       setErrors(newErrors)
@@ -218,11 +205,11 @@ const StepPersonalInfo = ({ handlePrev, handleNext, dictionary, nationalId, rand
           <FormControl fullWidth>
             <InputLabel>{dictionary['signup']['fields'].martialStatus}</InputLabel>
             <Select
-              value={userData.martial_status}
-              error={Boolean(errors.martial_status)}
-              name='martial_status'
+              value={userData.marital_status}
+              error={Boolean(errors.marital_status)}
+              name='marital_status'
               onChange={handleChange}
-              helperText={errors.martial_status}
+              helperText={errors.marital_status}
               label={dictionary['signup']['fields'].martialStatus}
             >
               <MenuItem value=''></MenuItem>

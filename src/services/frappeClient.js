@@ -1,6 +1,8 @@
-// frontend/services/frappeClient.js
+'use client'
+
 import axios from 'axios'
 import Cookies from 'js-cookie'
+import { toast } from 'react-toastify'
 
 const frappeClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_FRAPPE_BASE_URL, // Frappe base URL
@@ -33,6 +35,31 @@ frappeClient.interceptors.request.use(
   error => {
     // Handle the error
     return Promise.reject(error)
+  }
+)
+
+// Add a response interceptor
+frappeClient.interceptors.response.use(
+  response => {
+    if (response.config.method !== 'get') {
+      // Show a success toast for successful responses
+      toast.success(response.data.message.message)
+    }
+
+    return response
+  },
+  error => {
+    const { status, config } = error.response
+
+    // Redirect to login if status is 401, only on client-side
+    if (config.url !== '/api/method/fikak_app.api.custom_login') {
+      if (status === 401 || status === 403) {
+        location.replace('/login') // Redirect to the login page
+      }
+    }
+
+    // Optionally, handle the error response with an error toast
+    toast.error(error.response.data.message.message)
   }
 )
 
