@@ -1,7 +1,7 @@
 'use client'
 
 // React Imports
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // MUI Imports
 import Card from '@mui/material/Card'
@@ -23,6 +23,8 @@ import StepKYC from './stepKYC'
 import StepperCustomDot from '@components/stepper-dot'
 import StepperWrapper from '@core/styles/stepper'
 import StepBankDetails from './StepBankDetails'
+
+import { getUserLastDeed, updateDeedRequestStep } from '@/services/eligibility-check/useDeedDetailsData'
 
 // Vars
 const steps = [
@@ -48,7 +50,7 @@ const steps = [
   }
 ]
 
-const getStepContent = (step, handleNext, handlePrev, userData) => {
+const getStepContent = (step, handleNext, handlePrev) => {
   const Tag =
     step === 0
       ? StepPersonalDetails
@@ -60,7 +62,7 @@ const getStepContent = (step, handleNext, handlePrev, userData) => {
             ? StepBankDetails
             : StepEligibilityResult
 
-  return <Tag activeStep={step} userData={userData} handleNext={handleNext} handlePrev={handlePrev} steps={steps} />
+  return <Tag activeStep={step} handleNext={handleNext} handlePrev={handlePrev} steps={steps} />
 }
 
 // Styled Components
@@ -70,28 +72,53 @@ const ConnectorHeight = styled(StepConnector)(() => ({
   }
 }))
 
-const PropertyListingWizard = ({ userData }) => {
-  console.log(userData)
-  // const [userData, setUserData] = useState(null)
-
-  // useEffect(() => {
-  //   async function getUserData() {
-  //     const res = await fetchCurrentUser()
-  //     const data = await res.json()
-  //     setUserData(data)
-  //   }
-
-  //   getUserData()
-  // }, [])
-
+const PropertyListingWizard = () => {
   // States
-  const [activeStep, setActiveStep] = useState(0)
+  var step = 0
+  const [deedDetails, setDeedDetails] = useState({
+    deedDetails: {}
+  })
+  const [activeStep, setActiveStep] = useState(step)
+
+  // Get the last context of user request ( last deed and wizard step)
+  useEffect(() => {
+    const fetchCurrentDeedData = async () => {
+      try {
+        debugger
+        const deedData = await getUserLastDeed('NEW')
+        setDeedDetails(deedData.message)
+        setActiveStep(deedData.message.wizard_step)
+      } catch (error) {
+        console.log(error)
+      } finally {
+        // setLoading(false) // Stop loading after data is fetched or an error occurs
+      }
+    }
+
+    fetchCurrentDeedData()
+  }, [])
+
+  const moveDeedRequestToNextStep = async wizard_step => {
+    try {
+      debugger
+      const deedData = await updateDeedRequestStep(deedDetails.deed_number, wizard_step)
+    } catch (error) {
+      console.log(error)
+    } finally {
+      // setLoading(false) // Stop loading after data is fetched or an error occurs
+    }
+  }
 
   const handleNext = () => {
     if (activeStep !== steps.length - 1) {
       setActiveStep(activeStep + 1)
     } else {
       alert('Submitted..!!')
+    }
+    var step = activeStep + 1
+    if (step > 2) {
+      // Update the deed request setup wizard status after step 2
+      moveDeedRequestToNextStep(step)
     }
   }
 
@@ -125,7 +152,7 @@ const PropertyListingWizard = ({ userData }) => {
         </StepperWrapper>
       </CardContent>
 
-      <CardContent className='flex-1 pbs-5'>{getStepContent(activeStep, handleNext, handlePrev, userData)}</CardContent>
+      <CardContent className='flex-1 pbs-5'>{getStepContent(activeStep, handleNext, handlePrev)}</CardContent>
     </Card>
   )
 }

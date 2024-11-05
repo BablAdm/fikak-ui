@@ -1,5 +1,5 @@
 // React Imports
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 // MUI Imports
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
@@ -15,33 +15,10 @@ import CustomTabList from '@core/components/mui/TabList'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-// Vars
-const data = [
-  {
-    title: 'I am the Builder',
-    value: 'builder',
-    content: 'List property as Builder, list your project and get highest reach.',
-    asset: 'ri-home-6-line',
-    isSelected: true
-  },
-  {
-    title: 'I am the Owner',
-    value: 'owner',
-    content: 'Submit property as an Individual. Lease, Rent or Sell at the best price.',
-    asset: 'ri-user-3-line'
-  },
-  {
-    title: 'I am the broker',
-    value: 'broker',
-    content: 'Earn highest commission by listing your clients properties at the best price.',
-    asset: 'ri-money-dollar-circle-line'
-  }
-]
+import { getConnectedUserData } from '@/services/eligibility-check/useConnectedUserData'
 
-const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps, userData }) => {
+const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
   // Vars
-  const initialSelectedOption = data.filter(item => item.isSelected)[data.filter(item => item.isSelected).length - 1]
-    .value
 
   // States
   const [value, setValue] = useState('1')
@@ -49,6 +26,25 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
   const handleChange = (event, newValue) => {
     setValue(newValue)
   }
+
+  // States
+  const [userData, setUserData] = useState([])
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const userData = await getConnectedUserData()
+        setUserData(userData)
+      } catch (error) {
+        console.log(error)
+      } finally {
+        // setLoading(false) // Stop loading after data is fetched or an error occurs
+      }
+    }
+
+    fetchUserData()
+  }, [])
+
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
@@ -74,7 +70,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='first_name'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['first_name']}
+                  value={userData?.person_data?.first_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -83,7 +79,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='last_name'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['last_name']}
+                  value={userData?.person_data?.last_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -91,7 +87,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   fullWidth
                   label='second_name'
                   placeholder='second_name'
-                  value={userData['person_data']['second_name']}
+                  value={userData?.person_data?.second_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -100,7 +96,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='father_name'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['father_name']}
+                  value={userData?.person_data?.father_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -109,7 +105,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='grand_father_name'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['grand_father_name']}
+                  value={userData?.person_data?.grand_father_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -118,7 +114,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='birth_date'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['birth_date']}
+                  value={userData?.person_data?.birth_date}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -127,7 +123,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='nationality'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['nationality']}
+                  value={userData?.person_data?.nationality}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -136,7 +132,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='nin'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['nin']}
+                  value={userData?.person_data?.nin}
                 />
               </Grid>
 
@@ -146,7 +142,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='gender'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['gender']}
+                  value={userData?.person_data?.gender}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -155,7 +151,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='nationality_code'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['nationality_code']}
+                  value={userData?.person_data?.nationality_code}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -164,7 +160,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='exp'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['exp']}
+                  value={userData?.person_data?.exp}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -173,7 +169,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='phone_number'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['phone_number']}
+                  value={userData?.person_data?.phone_number}
                 />
               </Grid>
             </Grid>
@@ -186,7 +182,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='street'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['street']}
+                  value={userData?.person_data?.street}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -195,7 +191,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='city'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['city']}
+                  value={userData?.person_data?.city}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -204,7 +200,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='city'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['region_name']}
+                  value={userData?.person_data?.region_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -213,7 +209,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='city'
                   placeholder='Jon'
                   aria-readonly='true'
-                  value={userData['person_data']['additional_number']}
+                  value={userData?.person_data?.additional_number}
                 />
               </Grid>
 
@@ -223,7 +219,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='building_number'
                   placeholder='building_number'
                   aria-readonly='true'
-                  value={userData['person_data']['building_number']}
+                  value={userData?.person_data?.building_number}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -232,7 +228,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='post_code'
                   placeholder='post_code'
                   aria-readonly='true'
-                  value={userData['person_data']['post_code']}
+                  value={userData?.person_data?.post_code}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -241,7 +237,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, handleDeedChe
                   label='district'
                   placeholder='district'
                   aria-readonly='true'
-                  value={userData['person_data']['district']}
+                  value={userData?.person_data?.district}
                 />
               </Grid>
             </Grid>

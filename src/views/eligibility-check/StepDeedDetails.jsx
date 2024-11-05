@@ -1,5 +1,5 @@
 // React Imports
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // MUI IMports
 import Button from '@mui/material/Button'
@@ -23,7 +23,7 @@ import CustomTabList from '@core/components/mui/TabList'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-import { getDeedDetailsData } from '@/services/eligibility-check/useDeedDetailsData'
+import { getDeedDetailsData, getUserLastDeed } from '@/services/eligibility-check/useDeedDetailsData'
 
 // Styled Components
 const Content = styled(Typography, {
@@ -39,15 +39,29 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
     deedDetails: {}
   })
 
+  useEffect(() => {
+    const fetchCurrentDeedData = async () => {
+      try {
+        const deedData = await getUserLastDeed('NEW')
+        setDeedDetails(deedData.message)
+        setDeedId(deedDetails.deed_number)
+      } catch (error) {
+        console.log(error)
+      } finally {
+        // setLoading(false) // Stop loading after data is fetched or an error occurs
+      }
+    }
+
+    fetchCurrentDeedData()
+  }, [])
+
   const validateDeedNumberId = () => {
     const deedIdPattern = /^[12]\d{9}$/ // 1 or 2 followed by 9 digits 660650001902
 
     if (!deedIdPattern.test(deedId)) {
       if (deedId.length !== 12) {
         return dictionary['error']['id_length_error']
-      } /*else if (deedId[0] !== '1' && deedId[0] !== '2') {
-        return dictionary['error']['id_start_digit_error']
-      }*/
+      }
     }
 
     return null // No error
@@ -95,7 +109,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
           <Grid item xs={12} md={6}>
             <TextField
               fullWidth
-              label='deednumber'
+              label='Deed Number'
               onChange={e => setDeedId(e.target.value)}
               placeholder='6655332211463'
               value={deedId}
@@ -140,7 +154,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Number'
                   placeholder='Deed Number'
                   aria-readonly='true'
-                  value={deedDetails['deed_number']}
+                  value={deedDetails?.deed_number}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
