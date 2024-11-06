@@ -100,7 +100,7 @@ const KYCStep = () => {
       const response = await submitKYC(data)
 
       toast.success('Completed All Steps!!')
-      const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
+      const redirectURL = searchParams.get('redirectTo') ?? '/terms-and-conditions'
 
       router.replace(getLocalizedUrl(redirectURL, locale))
     } catch (error) {
@@ -126,14 +126,9 @@ const KYCStep = () => {
   const handleBack = () => {
     setActiveStep(prevActiveStep => prevActiveStep - 1)
   }
-
-  const handleReset = () => {
-    setActiveStep(0)
-  }
-
   const handleSkip = () => {
     // On success, redirect to the dashboard
-    const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
+    const redirectURL = searchParams.get('redirectTo') ?? '/terms-and-conditions'
 
     router.replace(getLocalizedUrl(redirectURL, locale))
   }
