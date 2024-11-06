@@ -173,7 +173,7 @@ const CustomRegisterMultiSteps = ({ dictionary, mode }) => {
 
         <div className='flex flex-col is-full sm:is-auto md:is-full sm:max-is-[400px] md:max-is-[unset] mbs-11 sm:mbs-14 md:mbs-0'>
           <div>
-            <StepperWrapper className='p-6 sm:p-12 max-is-[600px] mbs-11 sm:mbs-14 lg:mbs-0'>
+            <StepperWrapper className='p-6 sm:p-12 max-is-[1000px] mbs-11 sm:mbs-14 lg:mbs-0'>
               <Stepper className='mbe-6 md:mbe-12' activeStep={activeStep}>
                 {steps.map((step, index) => {
                   return (

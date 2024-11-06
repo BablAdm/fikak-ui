@@ -118,7 +118,7 @@ const KYCStep = () => {
   const handleNext = event => {
     setActiveStep(prevActiveStep => prevActiveStep + 1)
 
-    if (activeStep === questions.length - 1) {
+    if (activeStep === questions?.length - 1) {
       handleSubmit(event)
     }
   }
@@ -144,7 +144,7 @@ const KYCStep = () => {
       <CardContent>
         <StepperWrapper>
           <Stepper activeStep={activeStep} orientation='vertical'>
-            {questions.map((question, index) => (
+            {questions?.map((question, index) => (
               <Step key={index} className={classNames({ active: activeStep === index })}>
                 <StepLabel StepIconComponent={StepperCustomDot}>
                   <div className='step-label'>
@@ -212,10 +212,9 @@ const KYCStep = () => {
                     )}
                   </FormControl>
 
-                  <Typography color='text.primary'>{question.question_title}</Typography>
                   <div className='flex gap-4 mt-4'>
                     <Button variant='contained' onClick={handleNext} size='small'>
-                      {index === questions.length - 1 ? 'Finish' : 'Next'}
+                      {index === questions?.length - 1 ? 'Finish' : 'Next'}
                     </Button>
                     <Button
                       size='small'
@@ -233,7 +232,7 @@ const KYCStep = () => {
           </Stepper>
         </StepperWrapper>
 
-        {activeStep !== questions.length && (
+        {activeStep !== questions?.length && (
           <Button variant='contained' onClick={handleSkip} size='small' className='mt-2 ml-2'>
             Skip
           </Button>
