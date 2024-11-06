@@ -14,8 +14,6 @@ import Autocomplete from '@mui/material/Autocomplete'
 
 import Loader from '@core/components/loader'
 
-import { uploadUserPhoto } from '@/services/user-profile/useUpdateUserProfilePhoto'
-
 import { getUserProfileInfo } from '@/services/user-profile/useGetUserProfileInfo'
 
 import { getCountryList, getTimeZoneList } from '@/services/general/useGeneralDoctypes'
