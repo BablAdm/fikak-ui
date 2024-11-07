@@ -134,7 +134,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
         </Grid>
       </Grid>
 
-      <Grid item xs={12} hidden={deedDetails['deed_number'] == null}>
+      <Grid item xs={12} hidden={deedDetails?.deed_number == null}>
         <TabContext value={value}>
           <CustomTabList pill='true' onChange={handleChange} aria-label='customized tabs example'>
             <Tab value='1' label='Détails' icon={<i className='ri-home-line' />} iconPosition='start' />
@@ -163,7 +163,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Serial'
                   placeholder='Deed Serial'
                   aria-readonly='true'
-                  value={deedDetails['deed_serial']}
+                  value={deedDetails?.deed_serial}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -172,7 +172,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Serial'
                   placeholder='Deed Serial'
                   aria-readonly='true'
-                  value={deedDetails['deed_date']}
+                  value={deedDetails?.deed_date}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -181,7 +181,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Text'
                   placeholder='Deed Text'
                   aria-readonly='true'
-                  value={deedDetails['deed_text']}
+                  value={deedDetails?.deed_text}
                 />
               </Grid>
               <Grid item xs={12}>
@@ -195,7 +195,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Source'
                   placeholder='Deed Source'
                   aria-readonly='true'
-                  value={deedDetails['deed_source']}
+                  value={deedDetails?.deed_source}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -204,7 +204,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed City'
                   placeholder='Deed City'
                   aria-readonly='true'
-                  value={deedDetails['deed_city']}
+                  value={deedDetails?.deed_city}
                 />
               </Grid>
             </Grid>
@@ -222,7 +222,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Status'
                   placeholder='Deed Status'
                   aria-readonly='true'
-                  value={deedDetails['deed_status']}
+                  value={deedDetails?.deed_status}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -231,7 +231,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Area'
                   placeholder='Deed Area'
                   aria-readonly='true'
-                  value={deedDetails['deed_area']}
+                  value={deedDetails?.deed_area}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -240,7 +240,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Deed Area Text'
                   placeholder='Deed Area Text'
                   aria-readonly='true'
-                  value={deedDetails['deed_area_text']}
+                  value={deedDetails?.deed_area_text}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -249,7 +249,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='deedareatext'
                   placeholder='deedareatext'
                   aria-readonly='true'
-                  value={deedDetails['deedareatext']}
+                  value={deedDetails?.deedareatext}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -258,7 +258,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Is Real Estate Constrained'
                   placeholder='Is Real Estate Constrained'
                   aria-readonly='true'
-                  value={deedDetails['is_real_estate_constrained']}
+                  value={deedDetails?.is_real_estate_constrained}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -267,7 +267,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Is Real Estate Halted'
                   placeholder='Is Real Estate Halted'
                   aria-readonly='true'
-                  value={deedDetails['is_real_estate_halted']}
+                  value={deedDetails?.is_real_estate_halted}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -276,7 +276,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Is Real Estate Halted'
                   placeholder='Is Real Estate Halted'
                   aria-readonly='true'
-                  value={deedDetails['is_real_estate_halted']}
+                  value={deedDetails?.is_real_estate_halted}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -285,7 +285,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='Is Real Estate Testamented'
                   placeholder='Is Real Estate Testamented'
                   aria-readonly='true'
-                  value={deedDetails['is_real_estate_testamented']}
+                  value={deedDetails?.is_real_estate_testamented}
                 />
               </Grid>
             </Grid>
@@ -303,7 +303,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='North Limit Name'
                   placeholder='North Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['north_limit_name']}
+                  value={deedDetails?.north_limit_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -312,7 +312,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='North Limit Description'
                   placeholder='North Limit Description'
                   aria-readonly='true'
-                  value={deedDetails['north_limit_description']}
+                  value={deedDetails?.north_limit_description}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -321,7 +321,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='North Limit Length'
                   placeholder='North Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['north_limit_length']}
+                  value={deedDetails?.north_limit_length}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -330,7 +330,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='North Limit Length Char'
                   placeholder='North Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['north_limit_length_char']}
+                  value={deedDetails?.north_limit_length_char}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -339,7 +339,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='South Limit Name'
                   placeholder='South Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['south_limit_name']}
+                  value={deedDetails?.south_limit_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -348,7 +348,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='South Limit Description'
                   placeholder='South Limit Description'
                   aria-readonly='true'
-                  value={deedDetails['south_limit_description']}
+                  value={deedDetails?.south_limit_description}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -357,7 +357,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='South Limit Length'
                   placeholder='South Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['south_limit_length']}
+                  value={deedDetails?.south_limit_length}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -366,7 +366,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='South Limit Length Char'
                   placeholder='South Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['south_limit_length_char']}
+                  value={deedDetails?.south_limit_length_char}
                 />
               </Grid>
               <Grid item xs={12}>
@@ -380,7 +380,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='East Limit Name'
                   placeholder='East Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['east_limit_name']}
+                  value={deedDetails?.east_limit_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -389,7 +389,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='East Limit Description'
                   placeholder='East Limit Description'
                   aria-readonly='true'
-                  value={deedDetails['east_limit_description']}
+                  value={deedDetails?.east_limit_description}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -398,7 +398,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='East Limit Length'
                   placeholder='East Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['east_limit_length']}
+                  value={deedDetails?.east_limit_length}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -407,7 +407,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='East Limit Length Char'
                   placeholder='East Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['east_limit_length_char']}
+                  value={deedDetails?.east_limit_length_char}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -416,7 +416,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='West Limit Name'
                   placeholder='West Limit Name'
                   aria-readonly='true'
-                  value={deedDetails['west_limit_name']}
+                  value={deedDetails?.west_limit_name}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -425,7 +425,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='westlimitdescription'
                   placeholder='westlimitdescription'
                   aria-readonly='true'
-                  value={deedDetails['west_limit_description']}
+                  value={deedDetails?.west_limit_description}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -434,7 +434,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='West Limit Length'
                   placeholder='West Limit Length'
                   aria-readonly='true'
-                  value={deedDetails['west_limit_length']}
+                  value={deedDetails?.west_limit_length}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
@@ -443,7 +443,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
                   label='West Limit Length Char'
                   placeholder='West Limit Length Char'
                   aria-readonly='true'
-                  value={deedDetails['west_limit_length_char']}
+                  value={deedDetails?.west_limit_length_char}
                 />
               </Grid>
             </Grid>
