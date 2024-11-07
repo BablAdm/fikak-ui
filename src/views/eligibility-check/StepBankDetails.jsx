@@ -1,6 +1,8 @@
 // React Imports
 import { useState } from 'react'
 
+import io from 'socket.io-client'
+
 // MUI Imports
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
@@ -8,6 +10,7 @@ import Switch from '@mui/material/Switch'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 // Component Imports
+import { getBankAuthorization } from '@/services/eligibility-check/useBankAuthorization'
 
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
@@ -91,9 +94,48 @@ const Content = styled(Typography, {
   ...theme.typography.body2,
   textAlign: 'center'
 }))
+
 const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps }) => {
+  const socket = io('http://fikak.localhost:9000', {
+    path: '/socket.io'
+  })
+
+  socket.on('connect', () => {
+    console.log('Connected to Frappe WebSocket')
+  })
+
+  // Listen for events broadcast from Frappe
+  socket.on('doc_bank_update', data => {
+    debugger
+    const event = JSON.parse(data)
+    console.log('Document update received:', event)
+  })
+
+  socket.on('disconnect', () => {
+    console.log('Disconnected from Frappe WebSocket')
+  })
+
   // States
   const [date, setDate] = useState(null)
+
+  const [url, setURL] = useState(null)
+
+  const handleBankAuthorization = e => {
+    // Fetch questions data on component mount
+    const fetchData = async () => {
+      const result = await getBankAuthorization()
+      //save the data url and intent ID
+      var connectUrl = result.message.data.connectUrl
+      console.log(result.message.data)
+      debugger
+      //window.open(result.message.data.connectURL, '_blank', 'width=600,height=400,noopener,noreferrer')
+      setURL(connectUrl)
+      console.log(connectUrl)
+      window.open(connectUrl, '_blank', 'noopener,noreferrer')
+      // setIframeSrc(url)
+    }
+    fetchData()
+  }
 
   return (
     <Grid container spacing={6}>
@@ -116,9 +158,18 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
             <Content>To proceed with this process please provide full access to your bank account.</Content>{' '}
             <Content>This access is necessary to complete the required steps securely and efficiently</Content>
             <br></br>
-            <Button variant='contained' className='primary' endIcon={<i className='ri-check-line' />}>
+            <Button
+              onClick={handleBankAuthorization}
+              variant='contained'
+              className='primary'
+              startIcon={<i className='ri-check-line' />}
+            >
               Continue with Account Access
             </Button>
+            <Grid item xs={12} hidden={url == null}>
+              Redirecting to Authorization Attributes please wait .....
+              {/* {url} , */}
+            </Grid>
           </Root>
         </Grid>
       </Grid>
@@ -141,6 +192,19 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
           </div>
         ))}
       </Grid>
+
+      {/* <Grid item xs={12}>
+        {iframeSrc && (
+          <iframe
+            src={iframeSrc}
+            title='External Content'
+            width='100%'
+            height='500px'
+            style={{ border: 'none', marginTop: '20px' }}
+          />
+        )}
+      </Grid> */}
+
       <Grid item xs={10}>
         <div className='flex items-center justify-between'>
           <Button

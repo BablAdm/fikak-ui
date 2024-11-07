@@ -84,7 +84,7 @@ const PropertyListingWizard = () => {
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
-        debugger
+        //debugger
         const deedData = await getUserLastDeed('NEW')
         setDeedDetails(deedData.message)
         setActiveStep(deedData.message.wizard_step)
