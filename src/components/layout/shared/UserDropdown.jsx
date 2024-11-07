@@ -1,7 +1,7 @@
 'use client'
 
 // React Imports
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 
 // Next Imports
 import { useParams, useRouter } from 'next/navigation'
@@ -23,6 +23,8 @@ import Button from '@mui/material/Button'
 import { useSettings } from '@core/hooks/useSettings'
 
 import { logout } from '../../../services/auth/auth'
+
+import { getUserProfileInfo } from '@/services/user-profile/useGetUserProfileInfo'
 
 // Third-party Imports
 
@@ -83,6 +85,26 @@ const UserDropdown = () => {
       // toastService.error((err as Error).message)
     }
   }
+  const [userData, setUserData] = useState({
+    first_name: '',
+    last_name: '',
+    user_image: '',
+    full_name: ''
+  })
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const user_data = await getUserProfileInfo()
+
+        setUserData(user_data.message.data)
+      } catch (error) {
+        console.log(error)
+      }
+    }
+
+    fetchUserData()
+  }, [])
 
   return (
     <>
@@ -93,7 +115,18 @@ const UserDropdown = () => {
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         className='mis-2'
       >
-        <Avatar ref={anchorRef} onClick={handleDropdownOpen} className='cursor-pointer bs-[38px] is-[38px]' />
+        <Typography color='text.primary' className='mrs-2 pt-2 pr-2'>
+          {userData.full_name}
+        </Typography>
+        <Avatar
+          src={
+            userData.user_image
+              ? process.env.NEXT_PUBLIC_FRAPPE_BASE_URL + userData.user_image
+              : '/images/avatars/1.png'
+          }
+          onClick={handleDropdownOpen}
+          className='cursor-pointer bs-[38px] is-[38px]'
+        />
       </Badge>
       <Popper
         open={open}
@@ -117,22 +150,11 @@ const UserDropdown = () => {
               <ClickAwayListener onClickAway={e => handleDropdownClose(e)}>
                 <MenuList>
                   <Divider className='mlb-1' />
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/pages/user-profile')}>
+                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/account-settings')}>
                     <i className='ri-user-3-line' />
                     <Typography color='text.primary'>My Profile</Typography>
                   </MenuItem>
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/account-settings')}>
-                    <i className='ri-settings-4-line' />
-                    <Typography color='text.primary'>Settings</Typography>
-                  </MenuItem>
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/pages/pricing')}>
-                    <i className='ri-money-dollar-circle-line' />
-                    <Typography color='text.primary'>Pricing</Typography>
-                  </MenuItem>
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/pages/faq')}>
-                    <i className='ri-question-line' />
-                    <Typography color='text.primary'>FAQ</Typography>
-                  </MenuItem>
+
                   <div className='flex items-center plb-1.5 pli-4'>
                     <Button
                       fullWidth

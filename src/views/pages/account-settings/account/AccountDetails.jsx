@@ -24,7 +24,7 @@ import { uploadUserPhoto } from '@/services/user-profile/useUpdateUserProfilePho
 
 import { getUserProfileInfo } from '@/services/user-profile/useGetUserProfileInfo'
 
-import { getCountryList, getTimeZoneList } from '@/services/general/useGeneralDoctypes'
+import { getCountryList } from '@/services/general/useGeneralDoctypes'
 
 import { updateUserProfileInfo } from '@/services/user-profile/useUpdateUserProfile'
 
