@@ -9,6 +9,7 @@ import Grid from '@mui/material/Grid'
 import Switch from '@mui/material/Switch'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+import Cookies from 'js-cookie'
 // Component Imports
 import { getBankAuthorization } from '@/services/eligibility-check/useBankAuthorization'
 
@@ -96,19 +97,32 @@ const Content = styled(Typography, {
 }))
 
 const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps }) => {
+  // const socket = io('http://fikak.localhost:9000', {
+  //   path: '/socket.io'
+  // })
+  const authToken = Cookies.get('token')
   const socket = io('http://fikak.localhost:9000', {
-    path: '/socket.io'
+    path: '/fikak.localhost',
+    extraHeaders: {
+      Authorization: `Bearer ${authToken}`
+    }
   })
 
   socket.on('connect', () => {
+    debugger
     console.log('Connected to Frappe WebSocket')
+
+    console.log(socket)
+    // Listen for events broadcast from Frappe
+    socket.on('doc_bank_update', data => {
+      debugger
+      const event = JSON.parse(data)
+      console.log('Document update received:', event)
+    })
   })
 
-  // Listen for events broadcast from Frappe
-  socket.on('doc_bank_update', data => {
-    debugger
-    const event = JSON.parse(data)
-    console.log('Document update received:', event)
+  socket.onAny((event, ...args) => {
+    console.log(`Received event: ${event}`, args)
   })
 
   socket.on('disconnect', () => {
