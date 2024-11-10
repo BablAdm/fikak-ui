@@ -61,7 +61,7 @@ let nationalId = '',
 
 const getStepContent = (step, handleNext, handlePrev, dictionary) => {
   switch (step) {
-    case 3:
+    case 0:
       return <StepIdInfo handleNext={handleNext} dictionary={dictionary} />
     case 1:
       return (
@@ -85,7 +85,7 @@ const getStepContent = (step, handleNext, handlePrev, dictionary) => {
           dictionary={dictionary}
         />
       )
-    case 0:
+    case 3:
       return <KYCStep handleNext={handleNext} handlePrev={handlePrev} dictionary={dictionary} />
     default:
       return null
