@@ -12,7 +12,7 @@ export const login = async (username, password) => {
       password: password
     })
 
-    if (process.env.NEXT_PUBLIC_IS_DEV) {
+    if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
       Cookies.set('fikak_session', response.data.message.session_id, { secure: true, path: '/' })
       Cookies.set('token', response.data.message.token, { secure: true, path: '/' })
     }
@@ -29,7 +29,7 @@ export const logout = async () => {
   try {
     const response = await frappeClient.get('/api/method/logout')
 
-    if (process.env.NEXT_PUBLIC_IS_DEV) {
+    if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
       Cookies.remove('fikak_session')
       Cookies.remove('token')
     }

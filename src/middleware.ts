@@ -6,7 +6,7 @@ export function middleware(request) {
   const cookieStore = cookies()
   let sessionId = null
 
-  if (process.env.NEXT_PUBLIC_IS_DEV) {
+  if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
     sessionId = cookieStore.get('fikak_session')?.value
   } else {
     sessionId = cookieStore.get('sid')?.value
