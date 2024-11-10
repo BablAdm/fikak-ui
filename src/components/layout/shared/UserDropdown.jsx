@@ -24,7 +24,7 @@ import { useSettings } from '@core/hooks/useSettings'
 
 import { logout } from '../../../services/auth/auth'
 
-import { getUserProfileInfo } from '@/services/user-profile/useGetUserProfileInfo'
+import { getUserInfo } from '@/services/general/useGetUserInfo'
 
 // Third-party Imports
 
@@ -85,6 +85,7 @@ const UserDropdown = () => {
       // toastService.error((err as Error).message)
     }
   }
+
   const [userData, setUserData] = useState({
     first_name: '',
     last_name: '',
@@ -95,7 +96,11 @@ const UserDropdown = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const user_data = await getUserProfileInfo()
+        const user_data = await getUserInfo()
+
+        if (!user_data.message.data.terms_submitted) {
+          router.replace(getLocalizedUrl('/terms-and-conditions', locale))
+        }
 
         setUserData(user_data.message.data)
       } catch (error) {
