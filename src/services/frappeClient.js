@@ -20,7 +20,7 @@ frappeClient.interceptors.request.use(
       }
     }
 
-    if (process.env.NEXT_PUBLIC_IS_DEV !== 1) {
+    if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
       if (config.url != '/api/method/fikak_app.api.custom_login') {
         const token = Cookies.get('token')
 
@@ -59,7 +59,7 @@ frappeClient.interceptors.response.use(
     }
 
     // Optionally, handle the error response with an error toast
-    toast.error(error.response.data.message.message)
+    toast.error(error?.response?.data?.message?.message)
   }
 )
 
