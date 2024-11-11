@@ -270,7 +270,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
             Previous
           </Button>
           <Button
-            disabled={!nextEnabled}
+            disabled={myBankAccounts.length == 0}
             variant='contained'
             color={activeStep === steps.length - 1 ? 'success' : 'primary'}
             onClick={handleNext}
