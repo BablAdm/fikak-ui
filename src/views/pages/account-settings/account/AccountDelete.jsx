@@ -21,7 +21,7 @@ import ConfirmationDialog from '@components/dialogs/confirmation-dialog'
 
 import { deactivateUserAccount } from '@/services/user-profile/useDeactivateMyAccount'
 
-const AccountDelete = () => {
+const AccountDelete = ({ dictionary }) => {
   // States
   const [open, setOpen] = useState(false)
 
@@ -51,7 +51,7 @@ const AccountDelete = () => {
 
   return (
     <Card>
-      <CardHeader title='Delete Account' className='pbe-6' />
+      <CardHeader title={dictionary['userProfile'].profile.delete} className='pbe-6' />
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <FormControl error={Boolean(errors.checkbox)} className='is-full mbe-6'>
@@ -60,13 +60,18 @@ const AccountDelete = () => {
               control={control}
               rules={{ required: true }}
               render={({ field }) => (
-                <FormControlLabel control={<Checkbox {...field} />} label='I confirm my account deactivation' />
+                <FormControlLabel
+                  control={<Checkbox {...field} />}
+                  label={dictionary['userProfile'].profile.deleteTitle}
+                />
               )}
             />
-            {errors.checkbox && <FormHelperText error>Please confirm you want to delete account</FormHelperText>}
+            {errors.checkbox && (
+              <FormHelperText error>{dictionary['userProfile'].profile.confirmDelete}</FormHelperText>
+            )}
           </FormControl>
           <Button variant='contained' color='error' type='submit' disabled={!checkboxValue}>
-            Deactivate Account
+            {dictionary['userProfile'].profile.deactivateAccount}
           </Button>
           <ConfirmationDialog open={open} setOpen={setOpen} type='delete-account' onConfirm={handleDialogConfirm} />
         </form>

@@ -4,11 +4,11 @@ import Grid from '@mui/material/Grid'
 // Component Imports
 import AccountAddress from './AccountAddress'
 
-const Address = () => {
+const Address = ({ dictionary }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
-        <AccountAddress />
+        <AccountAddress dictionary={dictionary} />
       </Grid>
     </Grid>
   )

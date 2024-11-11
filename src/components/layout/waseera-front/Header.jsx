@@ -7,6 +7,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 
 // MUI Imports
+import { useParams } from 'next/navigation'
+
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import useMediaQuery from '@mui/material/useMediaQuery'
@@ -20,11 +22,13 @@ import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
 import Logo from '@components/layout/shared/Logo'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
 import CustomIconButton from '@core/components/mui/IconButton'
-import FrontMenu from './FrontMenu'
-// Next Imports
-import { useParams } from 'next/navigation'
-// Util Imports
+
 import { frontLayoutClasses } from '@layouts/utils/layoutClasses'
+
+import FrontMenu from './FrontMenu'
+
+// Next Imports
+// Util Imports
 
 // Styles Imports
 import styles from './styles.module.css'
@@ -47,8 +51,13 @@ const Header = ({ mode, dictionary }) => {
 
   const { lang: locale } = useParams()
 
-  const urlLogin = getLocalizedUrl('login', locale)
   const urlLanding = getLocalizedUrl('landing-page', locale)
+
+  const handleRedirect = () => {
+    const urlLogin = getLocalizedUrl('login', locale)
+
+    location.replace(urlLogin)
+  }
 
   return (
     <header className={classnames(frontLayoutClasses.header, styles.header)}>
@@ -86,17 +95,15 @@ const Header = ({ mode, dictionary }) => {
             <LanguageDropdown />
             <ModeDropdown />
             {isBelowLgScreen ? (
-              <CustomIconButton component={Link} variant='contained' href={urlLogin} color='primary'>
+              <CustomIconButton variant='contained' onClick={handleRedirect} color='primary'>
                 <i className='ri-key-2-fill text-xl' />
               </CustomIconButton>
             ) : (
               <Button
-                component={Link}
                 variant='contained'
-                href={urlLogin}
                 startIcon={<i className='ri-key-2-fill text-xl' />}
                 className='whitespace-nowrap'
-                target='_blank'
+                onClick={handleRedirect}
               >
                 {dictionary.login}
               </Button>

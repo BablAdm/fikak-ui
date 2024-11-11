@@ -12,7 +12,7 @@ import TabPanel from '@mui/lab/TabPanel'
 // Component Imports
 import CustomTabList from '@core/components/mui/TabList'
 
-const AccountSettings = ({ tabContentList }) => {
+const AccountSettings = ({ tabContentList, dictionary }) => {
   // States
   const [activeTab, setActiveTab] = useState('account')
 
@@ -25,9 +25,24 @@ const AccountSettings = ({ tabContentList }) => {
       <Grid container spacing={6}>
         <Grid item xs={12}>
           <CustomTabList onChange={handleChange} variant='scrollable' pill='true'>
-            <Tab label='Account' icon={<i className='ri-group-line' />} iconPosition='start' value='account' />
-            <Tab label='Address' icon={<i className='ri-home-4-line' />} iconPosition='start' value='address' />
-            <Tab label='Security' icon={<i className='ri-lock-2-line' />} iconPosition='start' value='security' />
+            <Tab
+              label={dictionary['userProfile'].profile.title}
+              icon={<i className='ri-group-line' />}
+              iconPosition='start'
+              value='account'
+            />
+            <Tab
+              label={dictionary['userProfile'].address.title}
+              icon={<i className='ri-home-4-line' />}
+              iconPosition='start'
+              value='address'
+            />
+            <Tab
+              label={dictionary['userProfile'].security.title}
+              icon={<i className='ri-lock-2-line' />}
+              iconPosition='start'
+              value='security'
+            />
           </CustomTabList>
         </Grid>
         <Grid item xs={12}>
