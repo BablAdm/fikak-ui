@@ -1,16 +1,22 @@
 // React Imports
-import { useState } from 'react'
-
-import io from 'socket.io-client'
+import { useEffect, useState } from 'react'
 
 // MUI Imports
 import Button from '@mui/material/Button'
+import CircularProgress from '@mui/material/CircularProgress'
 import Grid from '@mui/material/Grid'
 import Switch from '@mui/material/Switch'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+import AccountsLists from './AccountsLists'
+// MUI Imports
+import Alert from '@mui/material/Alert'
 // Component Imports
-import { getBankAuthorization } from '@/services/eligibility-check/useBankAuthorization'
+import {
+  getBankAuthorization,
+  getIntentStatus,
+  getMyBankAccounts
+} from '@/services/eligibility-check/useBankAuthorization'
 
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
@@ -96,46 +102,85 @@ const Content = styled(Typography, {
 }))
 
 const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps }) => {
-  const socket = io('http://fikak.localhost:9000', {
-    path: '/socket.io'
-  })
+  // const socket = io('http://fikak.localhost:9000', {
+  //   path: '/socket.io'
+  // })
 
-  socket.on('connect', () => {
-    console.log('Connected to Frappe WebSocket')
-  })
+  // socket.on('connect', () => {
+  //   console.log('Connected to Frappe WebSocket')
+  // })
 
-  // Listen for events broadcast from Frappe
-  socket.on('doc_bank_update', data => {
-    debugger
-    const event = JSON.parse(data)
-    console.log('Document update received:', event)
-  })
+  // // Listen for events broadcast from Frappe
+  // socket.on('doc_bank_update', data => {
+  //   debugger
+  //   const event = JSON.parse(data)
+  //   console.log('Document update received:', event)
+  // })
 
-  socket.on('disconnect', () => {
-    console.log('Disconnected from Frappe WebSocket')
-  })
+  // socket.on('disconnect', () => {
+  //   console.log('Disconnected from Frappe WebSocket')
+  // })
 
   // States
-  const [date, setDate] = useState(null)
-
+  const [nextEnabled, setNextEnabled] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [data, setData] = useState(null)
   const [url, setURL] = useState(null)
+  const [myBankAccounts, setMyBankAccounts] = useState([])
 
   const handleBankAuthorization = e => {
     // Fetch questions data on component mount
     const fetchData = async () => {
+      setLoading(true)
       const result = await getBankAuthorization()
       //save the data url and intent ID
       var connectUrl = result.message.data.connectUrl
-      console.log(result.message.data)
-      debugger
-      //window.open(result.message.data.connectURL, '_blank', 'width=600,height=400,noopener,noreferrer')
-      setURL(connectUrl)
-      console.log(connectUrl)
+      var intId = result.message.data.intentId
       window.open(connectUrl, '_blank', 'noopener,noreferrer')
       // setIframeSrc(url)
+      window.intentCheckerIntervalID = setInterval(() => {
+        checkCurrentIntentStatus(intId)
+      }, 8000)
     }
     fetchData()
   }
+
+  // Check the status of current intent
+  const checkCurrentIntentStatus = async intentId => {
+    try {
+      const response = await getIntentStatus(intentId) // Replace with your endpoint
+      const request_status = response.message.data.status
+      setData(response.message.data.status)
+      // Stop polling if the status is 'expired'
+      if (request_status !== 'WAITING') {
+        setLoading(false)
+        clearInterval(window.intentCheckerIntervalID)
+      }
+
+      if (request_status === 'SUCCESSFUL') {
+        setData(response.message.data.status)
+        fetchMyBankAccounts()
+        setNextEnabled(true) // Enable the Next button after a successful response
+      }
+    } catch (error) {
+      console.error('Error fetching data:', error)
+    }
+  }
+  const fetchMyBankAccounts = async () => {
+    try {
+      const response = await getMyBankAccounts()
+
+      setMyBankAccounts(response.message.data)
+    } catch (error) {
+      console.log(error)
+      setMyBankAccounts([])
+    } finally {
+      // setLoading(false) // Stop loading after data is fetched or an error occurs
+    }
+  }
+  useEffect(() => {
+    fetchMyBankAccounts()
+  }, [])
 
   return (
     <Grid container spacing={6}>
@@ -148,17 +193,21 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
       </Grid>
 
       <Grid item xs={12} md={6}>
-        <Grid>
+        <Grid hidden={myBankAccounts.length > 0}>
           <Root className='checkbox-only'>
             <Title>
               {' '}
               <i class='ri-shield-keyhole-fill text-[16px]'></i> Authorize Access to Your Bank Account
             </Title>
             <br></br>
-            <Content>To proceed with this process please provide full access to your bank account.</Content>{' '}
-            <Content>This access is necessary to complete the required steps securely and efficiently</Content>
+            {/* {myBankAccounts.length} */}
+            <Content>To proceed with this process please provide full access to your bank account.</Content> <br></br>
+            <Alert variant='outlined' severity='warning'>
+              This access is necessary to complete the required steps securely and efficiently
+            </Alert>
             <br></br>
             <Button
+              disabled={loading}
               onClick={handleBankAuthorization}
               variant='contained'
               className='primary'
@@ -166,10 +215,26 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
             >
               Continue with Account Access
             </Button>
-            <Grid item xs={12} hidden={url == null}>
-              Redirecting to Authorization Attributes please wait .....
-              {/* {url} , */}
+            <Grid item xs={12} hidden={loading == false}>
+              <Content> Redirecting to Authorization Attributes please wait ..... {data} </Content>
             </Grid>
+            <Grid item xs={12} hidden={loading == false}>
+              <CircularProgress />
+            </Grid>
+          </Root>
+        </Grid>
+        <Grid hidden={myBankAccounts.length == 0}>
+          <Root className='checkbox-only'>
+            <Title>
+              {' '}
+              <i class='ri-shield-keyhole-fill text-[16px]'></i> Accounts Authorization Attributed
+            </Title>
+
+            <br></br>
+            <AccountsLists hidden={myBankAccounts.length == 0} myBankAccounts={myBankAccounts}></AccountsLists>
+            <br></br>
+            <br></br>
+            <Alert variant='outlined'>Bank Authorization attributed succefully</Alert>
           </Root>
         </Grid>
       </Grid>
@@ -188,22 +253,10 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
                 <Typography variant='body2'>{item.subtitle}</Typography>
               </div>
             </div>
-            <Switch defaultChecked={item.checked} />
+            <Switch color='success' checked={myBankAccounts.length > 0} disabled />
           </div>
         ))}
       </Grid>
-
-      {/* <Grid item xs={12}>
-        {iframeSrc && (
-          <iframe
-            src={iframeSrc}
-            title='External Content'
-            width='100%'
-            height='500px'
-            style={{ border: 'none', marginTop: '20px' }}
-          />
-        )}
-      </Grid> */}
 
       <Grid item xs={10}>
         <div className='flex items-center justify-between'>
@@ -217,6 +270,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
             Previous
           </Button>
           <Button
+            disabled={!nextEnabled}
             variant='contained'
             color={activeStep === steps.length - 1 ? 'success' : 'primary'}
             onClick={handleNext}
