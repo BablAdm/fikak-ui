@@ -43,7 +43,7 @@ const BadgeContentSpan = styled('span')({
   boxShadow: '0 0 0 2px var(--mui-palette-background-paper)'
 })
 
-const UserDropdown = () => {
+const UserDropdown = ({ dictionary }) => {
   // States
   const [open, setOpen] = useState(false)
 
@@ -157,7 +157,7 @@ const UserDropdown = () => {
                   <Divider className='mlb-1' />
                   <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/account-settings')}>
                     <i className='ri-user-3-line' />
-                    <Typography color='text.primary'>My Profile</Typography>
+                    <Typography color='text.primary'>{dictionary['userProfile'].myProfile}</Typography>
                   </MenuItem>
 
                   <div className='flex items-center plb-1.5 pli-4'>
@@ -169,7 +169,7 @@ const UserDropdown = () => {
                       endIcon={<i className='ri-logout-box-r-line' />}
                       onClick={handleUserLogout}
                     >
-                      Logout
+                      {dictionary['global'].logout}
                     </Button>
                   </div>
                 </MenuList>

@@ -11,11 +11,24 @@
     "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2."
   },
   "global": {
+    "logout": "Logout",
     "next": "Next",
     "previous": "Previous",
     "search": "search",
     "submit": "Submit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes",
+    "reset": "Reset",
+    "maritalStatuses": {
+      "single": "Single",
+      "married": "Married",
+      "divorced": "Divorced",
+      "widowed": "Widowed"
+    },
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    }
   },
   "forgotPassword": {
     "title": "Forget Password",
@@ -36,6 +49,54 @@
     "rememberMe": "Remember Me",
     "signUp": "Sign Up"
   },
+  "kyc": {
+    "kycTitle": "Please answer all the questions"
+  },
+  "userProfile": {
+    "myProfile": "My Profile",
+    "profile": {
+      "title": "Personal Information",
+      "upload": "Upload New Picture",
+      "allowedFiles": "Allowed files: jpeg, jpg, png",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "fatherName": "Father's Name",
+      "grandFatherName": "Grandfather's Name",
+      "birthDay": "Date of Birth",
+      "gender": "Gender",
+      "maritalStatus": "Marital Status",
+      "phoneNumber": "Phone Number",
+      "email": "Email",
+      "country": "Country",
+      "delete": "Delete Account",
+      "deleteTitle": "Confirm Account Deactivation",
+      "confirmDelete": "Please confirm your desire to delete the account",
+      "deactivateAccount": "Deactivate Account"
+    },
+    "address": {
+      "title": "Address",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "postalCode": "Postal Code",
+      "additionalNumber": "Additional Number",
+      "buildingNumber": "Building Number",
+      "regionName": "Region Name",
+      "district": "District Name",
+      "timezone": "Time Zone"
+    },
+    "security": {
+      "title": "Security",
+      "changePassword": "Change Password",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "passwordRequirements": "Password Requirements",
+      "condition_1": "Minimum of 8 characters - the longer, the better",
+      "condition_2": "At least one lowercase and one uppercase letter",
+      "condition_3": "At least one number, symbol, or whitespace character"
+    }
+  },
   "signup": {
     "timeLeft": "Remaining Time",
     "backToLogin": "Back to Login",
@@ -45,7 +106,7 @@
     "identificationSubTitle": "National ID",
     "confirmSubTitle": "Nafath Confirmation",
     "personalInformationSubTitle": "Enter Information",
-    "validateMessage": "Please open Nafath app and confirm the request by selecting the number above",
+    "validateMessage": "Please open Nafath app and confirm the request by selecting the bellow number",
     "kyc": "KYC",
     "fields": {
       "firstName": "First Name",

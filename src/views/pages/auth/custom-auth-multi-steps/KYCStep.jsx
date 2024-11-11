@@ -42,7 +42,7 @@ import { submitKYC } from '@/services/kyc/useSubmitKYC'
 
 import { getLocalizedUrl } from '@/utils/i18n'
 
-const KYCStep = () => {
+const KYCStep = ({ dictionary }) => {
   const searchParams = useSearchParams()
   const router = useRouter()
   const { lang: locale } = useParams()
@@ -126,6 +126,7 @@ const KYCStep = () => {
   const handleBack = () => {
     setActiveStep(prevActiveStep => prevActiveStep - 1)
   }
+
   const handleSkip = () => {
     // On success, redirect to the dashboard
     const redirectURL = searchParams.get('redirectTo') ?? '/terms-and-conditions'
@@ -135,7 +136,7 @@ const KYCStep = () => {
 
   return (
     <Card>
-      <CardHeader title='Please answer all the questions' />
+      <CardHeader title={dictionary['kyc'].kycTitle} />
       <CardContent>
         <StepperWrapper>
           <Stepper activeStep={activeStep} orientation='vertical'>
