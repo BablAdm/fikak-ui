@@ -14,14 +14,17 @@ import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
 // Component Imports
+import StepperCustomDot from '@components/stepper-dot'
+
+import StepperWrapper from '@core/styles/stepper'
+
 import StepDeedDetails from './StepDeedDetails'
 import StepEligibilityResult from './StepEligibilityResult'
 import StepPersonalDetails from './StepPersonalDetails'
 import StepKYC from './stepKYC'
 
 // Styled Component Imports
-import StepperCustomDot from '@components/stepper-dot'
-import StepperWrapper from '@core/styles/stepper'
+
 import StepBankDetails from './StepBankDetails'
 
 import { getUserLastDeed, updateDeedRequestStep } from '@/services/eligibility-check/useDeedDetailsData'
@@ -72,12 +75,14 @@ const ConnectorHeight = styled(StepConnector)(() => ({
   }
 }))
 
-const PropertyListingWizard = () => {
+const EligibilityCheck = ({ dictionary }) => {
   // States
   var step = 0
+
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
+
   const [activeStep, setActiveStep] = useState(step)
 
   // Get the last context of user request ( last deed and wizard step)
@@ -86,6 +91,7 @@ const PropertyListingWizard = () => {
       try {
         //debugger
         const deedData = await getUserLastDeed('NEW')
+
         setDeedDetails(deedData.message)
         setActiveStep(deedData.message.wizard_step)
       } catch (error) {
@@ -115,7 +121,9 @@ const PropertyListingWizard = () => {
     } else {
       alert('Submitted..!!')
     }
+
     var step = activeStep + 1
+
     if (step > 2) {
       // Update the deed request setup wizard status after step 2
       moveDeedRequestToNextStep(step)
@@ -157,4 +165,4 @@ const PropertyListingWizard = () => {
   )
 }
 
-export default PropertyListingWizard
+export default EligibilityCheck

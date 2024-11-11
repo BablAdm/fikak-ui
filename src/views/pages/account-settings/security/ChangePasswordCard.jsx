@@ -16,7 +16,7 @@ import Button from '@mui/material/Button'
 
 import { updateUserPassword } from '@/services/user-profile/useUpdatePassword'
 
-const ChangePasswordCard = () => {
+const ChangePasswordCard = ({ dictionary }) => {
   // States
   const [isCurrentPasswordShown, setIsCurrentPasswordShown] = useState(false)
   const [isConfirmPasswordShown, setIsConfirmPasswordShown] = useState(false)
@@ -124,14 +124,14 @@ const ChangePasswordCard = () => {
 
   return (
     <Card>
-      <CardHeader title='Change Password' className='pbe-6' />
+      <CardHeader title={dictionary['userProfile'].security.changePassword} className='pbe-6' />
       <CardContent>
         <form>
           <Grid container spacing={5}>
             <Grid item xs={12} sm={6}>
               <TextField
                 fullWidth
-                label='Current Password'
+                label={dictionary['userProfile'].security.currentPassword}
                 error={Boolean(errors.current_password)}
                 helperText={errors.current_password}
                 value={currentPassword}
@@ -158,7 +158,7 @@ const ChangePasswordCard = () => {
             <Grid item xs={12} sm={6}>
               <TextField
                 fullWidth
-                label='New Password'
+                label={dictionary['userProfile'].security.newPassword}
                 value={newPassword}
                 error={Boolean(errors.password)}
                 helperText={errors.password}
@@ -183,7 +183,7 @@ const ChangePasswordCard = () => {
             <Grid item xs={12} sm={6}>
               <TextField
                 fullWidth
-                label='Confirm New Password'
+                label={dictionary['userProfile'].security.confirmPassword}
                 type={isConfirmPasswordShown ? 'text' : 'password'}
                 value={confirmPassword}
                 error={Boolean(errors.confirm_password)}
@@ -207,29 +207,29 @@ const ChangePasswordCard = () => {
             </Grid>
             <Grid item xs={12} className='flex flex-col gap-4 pbs-6'>
               <Typography variant='h6' color='text.secondary'>
-                Password Requirements:
+                {dictionary['userProfile'].security.passwordRequirements}
               </Typography>
               <div className='flex flex-col gap-4'>
                 <div className='flex items-center gap-2.5'>
                   <i className='ri-checkbox-blank-circle-fill text-[8px]' />
-                  Minimum 8 characters long - the more, the better
+                  {dictionary['userProfile'].security.condition_1}
                 </div>
                 <div className='flex items-center gap-2.5'>
                   <i className='ri-checkbox-blank-circle-fill text-[8px]' />
-                  At least one lowercase & one uppercase character
+                  {dictionary['userProfile'].security.condition_2}
                 </div>
                 <div className='flex items-center gap-2.5'>
                   <i className='ri-checkbox-blank-circle-fill text-[8px]' />
-                  At least one number, symbol, or whitespace character
+                  {dictionary['userProfile'].security.condition_3}
                 </div>
               </div>
             </Grid>
             <Grid item xs={12} className='flex gap-4 pbs-6'>
               <Button variant='contained' onClick={handleChangePassword}>
-                Save Changes
+                {dictionary['global'].saveChanges}
               </Button>
               <Button variant='outlined' type='reset' color='secondary'>
-                Reset
+                {dictionary['global'].reset}
               </Button>
             </Grid>
           </Grid>

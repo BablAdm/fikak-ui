@@ -11,11 +11,24 @@
     "id_start_digit_error": "يجب أن يبدأ رقم الهوية الوطنية بالرقم 1 أو أن يبدأ رقم الإقامة بالرقم 2."
   },
   "global": {
+    "logout": "تسجيل الخروج",
     "next": "التالي",
     "previous": "السابق",
     "search": "بحث",
     "submit": "ارسال",
-    "cancel": "الغاء"
+    "cancel": "الغاء",
+    "saveChanges": "حفظ التغييرات",
+    "reset": "إعادة تعيين",
+    "martialStatuses": {
+      "single": "اعزب",
+      "married": "متزوج",
+      "divorced": "مطلق",
+      "widowed": "أرمل"
+    },
+    "genders": {
+      "male": "ذكر",
+      "female": "أنثى"
+    }
   },
   "login": {
     "iam_description": "يمكنك الدخول إلى حسابك في منصة وصيرة من خلال بوابة النفاذ الوطني الموحد باستخدام بيانات الدخول الخاصة بك بمركز المعلومات الوطني",
@@ -37,6 +50,54 @@
     "sendReset": "اعادة تعيين كلمة المرور",
     "backToLogin": "رجوع لتسجيل الدخول"
   },
+  "kyc": {
+    "kycTitle": "يرجى الإجابة على كل الأسئلة"
+  },
+  "userProfile": {
+    "myProfile": "ملفي الشخصي",
+    "profile": {
+      "title": "المعلومات الشخصي",
+      "upload": "ارفع صورة جديدة",
+      "allwoedFiles": "الملفات المسموح بها: jpeg, jpg, png",
+      "firstName": "الاسم",
+      "lastName": "اللقب",
+      "fatherName": "اسم الأب",
+      "grandFatherName": "اسم الجد",
+      "birhtDay": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "martialStatus": "الحالة الاجتماعية",
+      "phoneNumber": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "country": "البلد",
+      "delete": "حذف الحساب",
+      "deleteTitle": "أؤكد تعطيل حسابي",
+      "confirmDelete": "يرجى تأكيد رغبتك في حذف الحساب",
+      "deactivateAccount": "تعطيل الحساب"
+    },
+    "address": {
+      "title": "العنوان",
+      "address": "العنوان",
+      "city": "المدينة",
+      "state": "المحافظة",
+      "postalCode": "الرمز البريدي",
+      "additionalNumber": "رقم اضافي",
+      "buildingNumber": "رقم المبنى",
+      "regionName": "اسم المنطقة",
+      "district": "اسم الحي",
+      "timezone": "المنطقة الزمنية"
+    },
+    "security": {
+      "title": "الحماية",
+      "changePassword": "تغيير كلمة المرور",
+      "currentPassword": "كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "passwordRequirements": "متطلبات كلمة المرور",
+      "condition_1": "الحد الأدنى 8 أحرف - كلما زاد ذلك، كان ذلك أفضل",
+      "condition_2": "حرف صغير واحد وحرف كبير واحد على الأقل",
+      "condition_3": "رقم أو رمز أو حرف مسافة بيضاء واحد على الأقل"
+    }
+  },
   "signup": {
     "timeLeft": "الوقت المتبقي",
     "backToLogin": "رجوع لتسجيل الدخول",
@@ -46,7 +107,7 @@
     "identificationSubTitle": "مرحبا بك مستفيد(ه) شركة وصيرة",
     "confirmSubTitle": "تأكيد التعريف",
     "personalInformationSubTitle": "ادخل المعلومات",
-    "validateMessage": "الرجاء فتح تطبيق نفاذ وتأكيد الطلب بإختيار الرقم أعلاه",
+    "validateMessage": "الرجاء فتح تطبيق نفاذ وتأكيد الطلب بإختيار الرقم التالي",
     "kyc": "التحقق من بياناتك",
     "fields": {
       "firstName": "الاسم",

@@ -42,7 +42,7 @@ import { submitKYC } from '@/services/kyc/useSubmitKYC'
 
 import { getLocalizedUrl } from '@/utils/i18n'
 
-const KYCStep = () => {
+const KYCStep = ({ dictionary }) => {
   const searchParams = useSearchParams()
   const router = useRouter()
   const { lang: locale } = useParams()
@@ -100,7 +100,7 @@ const KYCStep = () => {
       const response = await submitKYC(data)
 
       toast.success('Completed All Steps!!')
-      const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
+      const redirectURL = searchParams.get('redirectTo') ?? '/terms-and-conditions'
 
       router.replace(getLocalizedUrl(redirectURL, locale))
     } catch (error) {
@@ -118,7 +118,7 @@ const KYCStep = () => {
   const handleNext = event => {
     setActiveStep(prevActiveStep => prevActiveStep + 1)
 
-    if (activeStep === questions.length - 1) {
+    if (activeStep === questions?.length - 1) {
       handleSubmit(event)
     }
   }
@@ -127,24 +127,20 @@ const KYCStep = () => {
     setActiveStep(prevActiveStep => prevActiveStep - 1)
   }
 
-  const handleReset = () => {
-    setActiveStep(0)
-  }
-
   const handleSkip = () => {
     // On success, redirect to the dashboard
-    const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
+    const redirectURL = searchParams.get('redirectTo') ?? '/terms-and-conditions'
 
     router.replace(getLocalizedUrl(redirectURL, locale))
   }
 
   return (
     <Card>
-      <CardHeader title='Please answer all the questions' />
+      <CardHeader title={dictionary['kyc'].kycTitle} />
       <CardContent>
         <StepperWrapper>
           <Stepper activeStep={activeStep} orientation='vertical'>
-            {questions.map((question, index) => (
+            {questions?.map((question, index) => (
               <Step key={index} className={classNames({ active: activeStep === index })}>
                 <StepLabel StepIconComponent={StepperCustomDot}>
                   <div className='step-label'>
@@ -212,10 +208,9 @@ const KYCStep = () => {
                     )}
                   </FormControl>
 
-                  <Typography color='text.primary'>{question.question_title}</Typography>
                   <div className='flex gap-4 mt-4'>
                     <Button variant='contained' onClick={handleNext} size='small'>
-                      {index === questions.length - 1 ? 'Finish' : 'Next'}
+                      {index === questions?.length - 1 ? 'Finish' : 'Next'}
                     </Button>
                     <Button
                       size='small'
@@ -233,7 +228,7 @@ const KYCStep = () => {
           </Stepper>
         </StepperWrapper>
 
-        {activeStep !== questions.length && (
+        {activeStep !== questions?.length && (
           <Button variant='contained' onClick={handleSkip} size='small' className='mt-2 ml-2'>
             Skip
           </Button>

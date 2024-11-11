@@ -20,7 +20,7 @@ frappeClient.interceptors.request.use(
       }
     }
 
-    if (process.env.IS_DEV !== 1) {
+    if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
       if (config.url != '/api/method/fikak_app.api.custom_login') {
         const token = Cookies.get('token')
 
@@ -53,13 +53,13 @@ frappeClient.interceptors.response.use(
 
     // Redirect to login if status is 401, only on client-side
     if (config.url !== '/api/method/fikak_app.api.custom_login') {
-      if (status === 401 || status === 403) {
+      if (status === 401 || status === 403 || status === 417) {
         location.replace('/login') // Redirect to the login page
       }
     }
 
     // Optionally, handle the error response with an error toast
-    toast.error(error.response.data.message.message)
+    toast.error(error?.response?.data?.message?.message)
   }
 )
 

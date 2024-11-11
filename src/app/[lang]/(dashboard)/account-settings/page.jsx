@@ -8,15 +8,19 @@ const AccountTab = dynamic(() => import('@views/pages/account-settings/account')
 const SecurityTab = dynamic(() => import('@views/pages/account-settings/security'))
 const AddressTab = dynamic(() => import('@views/pages/account-settings/address'))
 
+import { getDictionary } from '@/utils/getDictionary'
+
 // Vars
-const tabContentList = () => ({
-  account: <AccountTab />,
-  security: <SecurityTab />,
-  address: <AddressTab />
+const tabContentList = dictionary => ({
+  account: <AccountTab dictionary={dictionary} />,
+  security: <SecurityTab dictionary={dictionary} />,
+  address: <AddressTab dictionary={dictionary} />
 })
 
-const AccountSettingsPage = () => {
-  return <AccountSettings tabContentList={tabContentList()} />
+const AccountSettingsPage = async ({ params }) => {
+  const dictionary = await getDictionary(params.lang)
+
+  return <AccountSettings tabContentList={tabContentList(dictionary)} dictionary={dictionary} />
 }
 
 export default AccountSettingsPage

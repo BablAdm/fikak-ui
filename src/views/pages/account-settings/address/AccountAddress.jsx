@@ -14,15 +14,13 @@ import Autocomplete from '@mui/material/Autocomplete'
 
 import Loader from '@core/components/loader'
 
-import { uploadUserPhoto } from '@/services/user-profile/useUpdateUserProfilePhoto'
-
 import { getUserProfileInfo } from '@/services/user-profile/useGetUserProfileInfo'
 
 import { getCountryList, getTimeZoneList } from '@/services/general/useGeneralDoctypes'
 
 import { updateUserProfileInfo } from '@/services/user-profile/useUpdateUserProfile'
 
-const AccountAddress = () => {
+const AccountAddress = ({ dictionary }) => {
   // States
   const [userData, setUserData] = useState({
     time_zone: '',
@@ -118,34 +116,31 @@ const AccountAddress = () => {
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='Address'
+                    label={dictionary['userProfile'].address.address}
                     value={userData.street}
-                    placeholder='Address'
                     onChange={e => handleFormChange('street', e.target.value)}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='State'
+                    label={dictionary['userProfile'].address.state}
                     value={userData.city}
-                    placeholder='New York'
                     onChange={e => handleFormChange('city', e.target.value)}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='Additional Number'
+                    label={dictionary['userProfile'].address.additionalNumber}
                     value={userData.additional_number}
-                    placeholder='New York'
                     onChange={e => handleFormChange('additional_number', e.target.value)}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='Building Number'
+                    label={dictionary['userProfile'].address.buildingNumber}
                     value={userData.building_number}
                     onChange={e => handleFormChange('building_number', e.target.value)}
                   />
@@ -153,7 +148,7 @@ const AccountAddress = () => {
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='Region Name'
+                    label={dictionary['userProfile'].address.regionName}
                     value={userData.region_name}
                     onChange={e => handleFormChange('region_name', e.target.value)}
                   />
@@ -161,7 +156,7 @@ const AccountAddress = () => {
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='District'
+                    label={dictionary['userProfile'].address.district}
                     value={userData.district}
                     onChange={e => handleFormChange('district', e.target.value)}
                   />
@@ -170,9 +165,8 @@ const AccountAddress = () => {
                   <TextField
                     fullWidth
                     type='number'
-                    label='Zip Code'
+                    label={dictionary['userProfile'].address.postalCode}
                     value={userData.post_code}
-                    placeholder='123456'
                     onChange={e => handleFormChange('post_code', e.target.value)}
                   />
                 </Grid>
@@ -184,7 +178,9 @@ const AccountAddress = () => {
                       value={selectedCountry}
                       onChange={handleCountryChange}
                       getOptionLabel={option => option.country_name || ''}
-                      renderInput={params => <TextField {...params} label='Country' placeholder='Country' />}
+                      renderInput={params => (
+                        <TextField {...params} label={dictionary['userProfile'].profile.country} />
+                      )}
                     />
                   </FormControl>
                 </Grid>
@@ -197,7 +193,11 @@ const AccountAddress = () => {
                       onChange={handleTimeZoneChange}
                       getOptionLabel={option => option || ''}
                       renderInput={params => (
-                        <TextField {...params} label='Time Zone' value={userData.country} placeholder='Time Zone' />
+                        <TextField
+                          {...params}
+                          label={dictionary['userProfile'].address.timezone}
+                          value={userData.country}
+                        />
                       )}
                     />
                   </FormControl>
@@ -205,7 +205,7 @@ const AccountAddress = () => {
 
                 <Grid item xs={12} className='flex gap-4 flex-wrap pbs-6'>
                   <Button variant='contained' type='submit'>
-                    Save Changes
+                    {dictionary['global'].saveChanges}
                   </Button>
                 </Grid>
               </Grid>

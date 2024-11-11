@@ -24,11 +24,11 @@ import { uploadUserPhoto } from '@/services/user-profile/useUpdateUserProfilePho
 
 import { getUserProfileInfo } from '@/services/user-profile/useGetUserProfileInfo'
 
-import { getCountryList, getTimeZoneList } from '@/services/general/useGeneralDoctypes'
+import { getCountryList } from '@/services/general/useGeneralDoctypes'
 
 import { updateUserProfileInfo } from '@/services/user-profile/useUpdateUserProfile'
 
-const AccountDetails = () => {
+const AccountDetails = ({ dictionary }) => {
   // States
   const [userData, setUserData] = useState({
     first_name: '',
@@ -137,7 +137,7 @@ const AccountDetails = () => {
               <div className='flex flex-grow flex-col gap-4'>
                 <div className='flex flex-col sm:flex-row gap-4'>
                   <Button component='label' variant='contained' htmlFor='account-settings-upload-image'>
-                    Upload New Photo
+                    {dictionary['userProfile'].profile.upload}
                     <input
                       hidden
                       type='file'
@@ -148,7 +148,7 @@ const AccountDetails = () => {
                     />
                   </Button>
                 </div>
-                <Typography>Allowed JPG, GIF or PNG. Max size of 800K</Typography>
+                <Typography>{dictionary['userProfile'].profile.allwoedFiles}</Typography>
               </div>
             </div>
           </CardContent>
@@ -158,10 +158,9 @@ const AccountDetails = () => {
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='First Name'
+                    label={dictionary['userProfile'].profile.firstName}
                     disabled
                     value={userData.first_name}
-                    placeholder='John'
                     onChange={e => handleFormChange('first_name', e.target.value)}
                   />
                 </Grid>
@@ -169,9 +168,8 @@ const AccountDetails = () => {
                   <TextField
                     fullWidth
                     disabled
-                    label='Last Name'
+                    label={dictionary['userProfile'].profile.lastName}
                     value={userData.last_name}
-                    placeholder='Doe'
                     onChange={e => handleFormChange('last_name', e.target.value)}
                   />
                 </Grid>
@@ -179,9 +177,8 @@ const AccountDetails = () => {
                   <TextField
                     fullWidth
                     disabled
-                    label='Father Name'
+                    label={dictionary['userProfile'].profile.fatherName}
                     value={userData.father_name}
-                    placeholder='John'
                     onChange={e => handleFormChange('father_name', e.target.value)}
                   />
                 </Grid>
@@ -189,9 +186,8 @@ const AccountDetails = () => {
                   <TextField
                     fullWidth
                     disabled
-                    label='Grand Father Name'
+                    label={dictionary['userProfile'].profile.grandFatherName}
                     value={userData.grand_father_name}
-                    placeholder='Doe'
                     onChange={e => handleFormChange('grand_father_name', e.target.value)}
                   />
                 </Grid>
@@ -202,52 +198,56 @@ const AccountDetails = () => {
                     disabled
                     value={userData.birth_date}
                     placeholderText='MM/DD/YYYY'
-                    customInput={<TextField fullWidth label='Birth Date' placeholder='MM-DD-YYYY' />}
+                    customInput={
+                      <TextField
+                        fullWidth
+                        label={dictionary['userProfile'].profile.birthDay}
+                        placeholder='MM-DD-YYYY'
+                      />
+                    }
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <FormControl fullWidth>
-                    <InputLabel>Gender</InputLabel>
                     <Select
-                      label='Gender'
+                      label={dictionary['userProfile'].profile.martialStatus}
                       value={userData.gender}
                       onChange={e => handleFormChange('gender', e.target.value)}
                     >
-                      <MenuItem value='Male'>Male</MenuItem>
-                      <MenuItem value='Female'>Female</MenuItem>
+                      <MenuItem value='Male'>{dictionary['global'].genders.male}</MenuItem>
+                      <MenuItem value='Female'>{dictionary['global'].genders.female}</MenuItem>
                     </Select>
                   </FormControl>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <FormControl fullWidth>
-                    <InputLabel>Marital Status</InputLabel>
+                    <InputLabel>{dictionary['userProfile'].profile.martialStatus}</InputLabel>
                     <Select
                       value={userData.marital_status}
                       name='marital_status'
+                      label={dictionary['userProfile'].profile.martialStatus}
                       onChange={e => handleFormChange('marital_status', e.target.value)}
-                      label='Marital Status'
                     >
-                      <MenuItem value=''></MenuItem>
-                      <MenuItem value='Married'>Married</MenuItem>
-                      <MenuItem value='Widowed'>Widowed</MenuItem>
-                      <MenuItem value='Single'>Single</MenuItem>
-                      <MenuItem value='Divorced'>Divorced</MenuItem>
+                      <MenuItem value='Married'>{dictionary['global'].martialStatuses.married}</MenuItem>
+                      <MenuItem value='Widowed'>{dictionary['global'].martialStatuses.widowed}</MenuItem>
+                      <MenuItem value='Single'>{dictionary['global'].martialStatuses.single}</MenuItem>
+                      <MenuItem value='Divorced'>{dictionary['global'].martialStatuses.divorced}</MenuItem>
                     </Select>
                   </FormControl>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='Phone Number'
+                    label={dictionary['userProfile'].profile.phoneNumber}
                     value={userData.phone_number}
-                    placeholder='+1 (234) 567-8901'
+                    placeholder='+966 (234) 567-8901'
                     onChange={e => handleFormChange('phone_number', e.target.value)}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <TextField
                     fullWidth
-                    label='Email'
+                    label={dictionary['userProfile'].profile.email}
                     value={userData.email}
                     onChange={e => handleFormChange('email', e.target.value)}
                   />
@@ -260,14 +260,16 @@ const AccountDetails = () => {
                       value={selectedCountry}
                       onChange={handleCountryChange}
                       getOptionLabel={option => option.country_name || ''}
-                      renderInput={params => <TextField {...params} label='Country' placeholder='Country' />}
+                      renderInput={params => (
+                        <TextField {...params} label={dictionary['userProfile'].profile.country} />
+                      )}
                     />
                   </FormControl>
                 </Grid>
 
                 <Grid item xs={12} className='flex gap-4 flex-wrap pbs-6'>
                   <Button variant='contained' type='submit'>
-                    Save Changes
+                    {dictionary['global'].saveChanges}
                   </Button>
                 </Grid>
               </Grid>

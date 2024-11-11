@@ -1,7 +1,11 @@
-import CheckoutWizard from '@views/eligibility-check'
+import EligibilityCheck from '@views/eligibility-check'
 
-const CheckoutPage = async () => {
-  return <CheckoutWizard />
+import { getDictionary } from '@/utils/getDictionary'
+
+const CheckoutPage = async ({ params }) => {
+  const dictionary = await getDictionary(params.lang)
+
+  return <EligibilityCheck dictionary={dictionary} />
 }
 
 export default CheckoutPage

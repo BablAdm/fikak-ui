@@ -4,7 +4,13 @@ import { cookies } from 'next/headers' // Use cookies API for Next.js 13 App Rou
 
 export function middleware(request) {
   const cookieStore = cookies()
-  const sessionId = cookieStore.get('fikak_session')?.value
+  let sessionId = null
+
+  if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
+    sessionId = cookieStore.get('fikak_session')?.value
+  } else {
+    sessionId = cookieStore.get('sid')?.value
+  }
 
   // Log the frappe_session_id to the console
   // return NextResponse.redirect(new URL('/login', request.url));
@@ -20,5 +26,10 @@ export function middleware(request) {
 
 // Apply the middleware to protected routes
 export const config = {
-  matcher: ['/:lang(en|fr|ar)/dashboards/main', '/:lang(en|fr|ar)/dashboards/crm', '/:lang(en|fr|ar)/kyc']
+  matcher: [
+    '/:lang(en|fr|ar)/dashboards/main',
+    '/:lang(en|fr|ar)/dashboards/crm',
+    '/:lang(en|fr|ar)/kyc',
+    '/:lang(en|fr|ar)/eligibility-check'
+  ]
 }

@@ -43,12 +43,12 @@ const typography = fontFamily => ({
     lineHeight: 1.5556
   },
   h6: {
-    fontSize: '0.9375rem',
+    fontSize: '1.1rem',
     fontWeight: 500,
     lineHeight: 1.46667
   },
   subtitle1: {
-    fontSize: '0.9375rem',
+    fontSize: '1.1rem',
     lineHeight: 1.46667
   },
   subtitle2: {
@@ -57,7 +57,7 @@ const typography = fontFamily => ({
     lineHeight: 1.53846154
   },
   body1: {
-    fontSize: '0.9375rem',
+    fontSize: '1.1rem',
     lineHeight: 1.46667
   },
   body2: {
@@ -65,7 +65,7 @@ const typography = fontFamily => ({
     lineHeight: 1.53846154
   },
   button: {
-    fontSize: '0.9375rem',
+    fontSize: '1.1rem',
     lineHeight: 1.46667,
     textTransform: 'none'
   },
