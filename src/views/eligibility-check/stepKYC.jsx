@@ -1,11 +1,11 @@
 // React Imports
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 // MUI Imports
+import DirectionalIcon from '@components/DirectionalIcon'
+import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
-import Button from '@mui/material/Button'
-import DirectionalIcon from '@components/DirectionalIcon'
 // Component Imports
 
 // Styled Component Imports
@@ -17,7 +17,7 @@ import { getKYCAnswers } from '@/services/kyc/usegetKYCQuestions'
 
 import Loader from '@core/components/loader'
 
-const StepKYC = ({ activeStep, handleNext, handlePrev, steps }) => {
+const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
   // States
 
   const [questions, setQuestions] = useState([])

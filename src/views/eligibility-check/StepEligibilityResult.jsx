@@ -22,7 +22,7 @@ const Content = styled(Typography, {
   textAlign: 'center'
 }))
 
-const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps }) => {
+const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps, dictionary }) => {
   // States
   const [eligibilityResult, setEligibilityResult] = useState(null)
   const [loading, setLoading] = useState(true)

@@ -29,31 +29,7 @@ import StepBankDetails from './StepBankDetails'
 
 import { getUserLastDeed, updateDeedRequestStep } from '@/services/eligibility-check/useDeedDetailsData'
 
-// Vars
-const steps = [
-  {
-    title: 'Personal Details',
-    subtitle: 'Your Name/Email'
-  },
-  {
-    title: 'KYC Integration',
-    subtitle: 'Your KYC Result'
-  },
-  {
-    title: 'Deed Information',
-    subtitle: 'Your deed ID'
-  },
-  {
-    title: 'Bank Information',
-    subtitle: 'Your bank information ID'
-  },
-  {
-    title: 'Eligibility Status',
-    subtitle: 'Your Eligibility check status'
-  }
-]
-
-const getStepContent = (step, handleNext, handlePrev) => {
+const getStepContent = (steps, step, handleNext, handlePrev, dictionary) => {
   const Tag =
     step === 0
       ? StepPersonalDetails
@@ -65,7 +41,7 @@ const getStepContent = (step, handleNext, handlePrev) => {
             ? StepBankDetails
             : StepEligibilityResult
 
-  return <Tag activeStep={step} handleNext={handleNext} handlePrev={handlePrev} steps={steps} />
+  return <Tag activeStep={step} handleNext={handleNext} handlePrev={handlePrev} steps={steps} dictionary={dictionary} />
 }
 
 // Styled Components
@@ -76,6 +52,29 @@ const ConnectorHeight = styled(StepConnector)(() => ({
 }))
 
 const EligibilityCheck = ({ dictionary }) => {
+  // Vars
+  const steps = [
+    {
+      title: dictionary.eligibility.personalTitle,
+      subtitle: dictionary.eligibility.personalTitle
+    },
+    {
+      title: dictionary.eligibility.kycTitle,
+      subtitle: dictionary.eligibility.kycSubTitle
+    },
+    {
+      title: dictionary.eligibility.deedTitle,
+      subtitle: dictionary.eligibility.deedSubTitle
+    },
+    {
+      title: dictionary.eligibility.banklTitle,
+      subtitle: dictionary.eligibility.bankSubTitle
+    },
+    {
+      title: dictionary.eligibility.statusTitle,
+      subtitle: dictionary.eligibility.statusSubTitle
+    }
+  ]
   // States
   var step = 0
 
@@ -106,7 +105,6 @@ const EligibilityCheck = ({ dictionary }) => {
 
   const moveDeedRequestToNextStep = async wizard_step => {
     try {
-      debugger
       const deedData = await updateDeedRequestStep(deedDetails.deed_number, wizard_step)
     } catch (error) {
       console.log(error)
@@ -160,7 +158,9 @@ const EligibilityCheck = ({ dictionary }) => {
         </StepperWrapper>
       </CardContent>
 
-      <CardContent className='flex-1 pbs-5'>{getStepContent(activeStep, handleNext, handlePrev)}</CardContent>
+      <CardContent className='flex-1 pbs-5'>
+        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary)}
+      </CardContent>
     </Card>
   )
 }

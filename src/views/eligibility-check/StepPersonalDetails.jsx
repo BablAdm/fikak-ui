@@ -17,7 +17,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getConnectedUserData } from '@/services/eligibility-check/useConnectedUserData'
 
-const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
+const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
   // Vars
 
   // States

@@ -21,37 +21,6 @@ import {
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-// Vars
-const connectedAccountsArr = [
-  {
-    checked: false,
-    title: 'Acount Intent',
-    logo: '/images/logos/mastercard.png',
-    class: 'ri-shield-keyhole-fill text-[30px]',
-    subtitle: 'Specify the Purpose of Your Account Access'
-  },
-  {
-    checked: false,
-    title: 'Acount details',
-    logo: '/images/logos/mastercard.png',
-    class: 'ri-id-card-fill text-[30px]',
-    subtitle: 'View and Manage Key Account Information'
-  },
-  {
-    checked: false,
-    title: 'Account list',
-    logo: '/images/logos/mastercard.png',
-    class: 'ri-list-view text-[30px]',
-    subtitle: 'Browse All Linked Accounts at a Glance'
-  },
-  {
-    checked: false,
-    title: 'Account Transactions',
-    subtitle: 'Review Your Recent Account Activity',
-    class: 'ri-history-fill text-[30px]',
-    logo: '/images/logos/mastercard.png'
-  }
-]
 const Root = styled('div', {
   name: 'MuiCustomInputVertical',
   slot: 'root'
@@ -101,7 +70,38 @@ const Content = styled(Typography, {
   textAlign: 'center'
 }))
 
-const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps }) => {
+const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps, dictionary }) => {
+  // Vars
+  const connectedAccountsArr = [
+    {
+      checked: false,
+      title: dictionary.bank.acc_intent,
+      logo: '/images/logos/mastercard.png',
+      class: 'ri-shield-keyhole-fill text-[30px]',
+      subtitle: dictionary.bank.acc_intent_info
+    },
+    {
+      checked: false,
+      title: dictionary.bank.acc_details,
+      logo: '/images/logos/mastercard.png',
+      class: 'ri-id-card-fill text-[30px]',
+      subtitle: dictionary.bank.acc_details_info
+    },
+    {
+      checked: false,
+      title: dictionary.bank.acc_list,
+      logo: '/images/logos/mastercard.png',
+      class: 'ri-list-view text-[30px]',
+      subtitle: dictionary.bank.acc_list_info
+    },
+    {
+      checked: false,
+      title: dictionary.bank.acc_trans,
+      subtitle: dictionary.bank.acc_trans_info,
+      class: 'ri-history-fill text-[30px]',
+      logo: '/images/logos/mastercard.png'
+    }
+  ]
   // const socket = io('http://fikak.localhost:9000', {
   //   path: '/socket.io'
   // })
@@ -187,7 +187,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
       <Grid item xs={12}>
         <div className='mbe-5'>
           <Typography variant='h4' className='mbe-1'>
-            <i class='ri-bank-line text-[28px]'></i> Bank Details
+            <i class='ri-bank-line text-[28px]'></i> {dictionary.bank.details}
           </Typography>
         </div>
       </Grid>
@@ -197,13 +197,13 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
           <Root className='checkbox-only'>
             <Title>
               {' '}
-              <i class='ri-shield-keyhole-fill text-[16px]'></i> Authorize Access to Your Bank Account
+              <i class='ri-shield-keyhole-fill text-[16px]'></i> {dictionary.bank.authorize}
             </Title>
             <br></br>
             {/* {myBankAccounts.length} */}
-            <Content>To proceed with this process please provide full access to your bank account.</Content> <br></br>
+            <Content> {dictionary.bank.info}</Content> <br></br>
             <Alert variant='outlined' severity='warning'>
-              This access is necessary to complete the required steps securely and efficiently
+              {dictionary.bank.info2}
             </Alert>
             <br></br>
             <Button
@@ -213,10 +213,13 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
               className='primary'
               startIcon={<i className='ri-check-line' />}
             >
-              Continue with Account Access
+              {dictionary.bank.authorize_btn}
             </Button>
             <Grid item xs={12} hidden={loading == false}>
-              <Content> Redirecting to Authorization Attributes please wait ..... {data} </Content>
+              <Content>
+                {' '}
+                {dictionary.bank.redirect_msg} {data}{' '}
+              </Content>
             </Grid>
             <Grid item xs={12} hidden={loading == false}>
               <CircularProgress />
@@ -227,19 +230,19 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
           <Root className='checkbox-only'>
             <Title>
               {' '}
-              <i class='ri-shield-keyhole-fill text-[16px]'></i> Accounts Authorization Attributed
+              <i class='ri-shield-keyhole-fill text-[16px]'></i> {dictionary.bank.authorize_ok}
             </Title>
 
             <br></br>
             <AccountsLists hidden={myBankAccounts.length == 0} myBankAccounts={myBankAccounts}></AccountsLists>
             <br></br>
             <br></br>
-            <Alert variant='outlined'>Bank Authorization attributed succefully</Alert>
+            <Alert variant='outlined'>{dictionary.bank.authorize_msg}</Alert>
           </Root>
         </Grid>
       </Grid>
       <Grid item xs={12} md={6}>
-        <Title>Full account access is necessary to complete this step securely</Title>
+        <Title>{dictionary.bank.authorize_fullaccount}</Title>
         <br></br>
         {connectedAccountsArr.map((item, index) => (
           <div key={index} className='flex items-center justify-between gap-4 mlb-4'>
