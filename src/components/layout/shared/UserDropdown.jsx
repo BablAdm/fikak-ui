@@ -120,7 +120,7 @@ const UserDropdown = ({ dictionary }) => {
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         className='mis-2'
       >
-        <Typography color='text.primary' className='mrs-2 pt-2 pr-2'>
+        <Typography color='text.primary' className='mrs-2 pt-2 pr-2 pl-2'>
           {userData.full_name}
         </Typography>
         <Avatar
