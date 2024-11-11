@@ -318,6 +318,9 @@
     "west_limit_length_char": "West Limit Length Char"
   },
   "bank": {
+    "currency": "currency",
+    "account_holder_name": "Account holder name",
+    "bank_name": "Bank name",
     "acc_intent": "Acount Intent",
     "acc_intent_info": "Specify the Purpose of Your Account Access",
     "acc_details": "Acount details",
@@ -335,5 +338,14 @@
     "authorize_ok": "Accounts Authorization Attributed",
     "authorize_msg": "Bank Authorization attributed succefully",
     "authorize_fullaccount": "Full account access is necessary to complete this step securely"
+  },
+  "elStatus": {
+    "elresult": "Eligibility Result",
+    "elresultloading": "Checking your Eligibility status please wait .....",
+    "notel": "According to the given data You are : NOT ELIGIBLE",
+    "el": "According to the given data You are : ELIGIBLE For Split Mortgage",
+    "fullel": "According to the given data You are : FULL ELIGIBLE For Asset-Backed Loan",
+    "split": "Split by Mortgage",
+    "loan": "Asset-Backed Loan"
   }
 }

@@ -67,7 +67,7 @@ const EligibilityCheck = ({ dictionary }) => {
       subtitle: dictionary.eligibility.deedSubTitle
     },
     {
-      title: dictionary.eligibility.banklTitle,
+      title: dictionary.eligibility.bankTitle,
       subtitle: dictionary.eligibility.bankSubTitle
     },
     {

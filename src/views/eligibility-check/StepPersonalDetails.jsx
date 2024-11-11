@@ -254,7 +254,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps, dictio
             onClick={handlePrev}
             startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
           >
-            Previous
+            {dictionary.global.previous}
           </Button>
           <Button
             variant='contained'
@@ -268,7 +268,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps, dictio
               )
             }
           >
-            {activeStep === steps.length - 1 ? 'Submit' : 'Next'}
+            {dictionary.global.next}
           </Button>
         </div>
       </Grid>

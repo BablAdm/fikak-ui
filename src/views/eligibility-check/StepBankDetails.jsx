@@ -234,7 +234,11 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
             </Title>
 
             <br></br>
-            <AccountsLists hidden={myBankAccounts.length == 0} myBankAccounts={myBankAccounts}></AccountsLists>
+            <AccountsLists
+              dictionary={dictionary}
+              hidden={myBankAccounts.length == 0}
+              myBankAccounts={myBankAccounts}
+            ></AccountsLists>
             <br></br>
             <br></br>
             <Alert variant='outlined'>{dictionary.bank.authorize_msg}</Alert>
@@ -270,7 +274,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
             onClick={handlePrev}
             startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
           >
-            Previous
+            {dictionary.global.previous}
           </Button>
           <Button
             disabled={myBankAccounts.length == 0}
@@ -285,7 +289,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
               )
             }
           >
-            {activeStep === steps.length - 1 ? 'Submit' : 'Next'}
+            {dictionary.global.next}
           </Button>
         </div>
       </Grid>

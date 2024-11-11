@@ -91,7 +91,7 @@ const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
             onClick={handlePrev}
             startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
           >
-            Previous
+            {dictionary.global.previous}
           </Button>
           <Button
             variant='contained'
@@ -105,7 +105,7 @@ const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
               )
             }
           >
-            {activeStep === steps.length - 1 ? 'Submit' : 'Next'}
+            {dictionary.global.next}
           </Button>
         </div>
       </Grid>
