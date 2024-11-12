@@ -35,7 +35,7 @@ import StepperCustomDot from '@components/stepper-dot'
 
 import { submitKYC } from '@/services/kyc/useSubmitKYC'
 
-const KYCQuestions = ({ questions, kyc_id, kyc_title, handleMainNext, handleMainPrev }) => {
+const KYCQuestions = ({ questions, kyc_id, kyc_title, handleMainNext, handleMainPrev, dictionary }) => {
   const [responses, setResponses] = useState({})
 
   // Handle single choice response
@@ -162,10 +162,10 @@ const KYCQuestions = ({ questions, kyc_id, kyc_title, handleMainNext, handleMain
 
               <div className='flex gap-4 mt-4'>
                 <Button variant='contained' onClick={handleNext} size='small'>
-                  {index === questions?.length - 1 ? 'Finish' : 'Next'}
+                  {index === questions?.length - 1 ? dictionary.global.finish : dictionary.global.next}
                 </Button>
                 <Button size='small' color='secondary' variant='outlined' onClick={handleBack} disabled={index === 0}>
-                  Back
+                  {dictionary.global.previous}
                 </Button>
               </div>
             </StepContent>

@@ -56,7 +56,7 @@ const EligibilityCheck = ({ dictionary }) => {
   const steps = [
     {
       title: dictionary.eligibility.personalTitle,
-      subtitle: dictionary.eligibility.personalTitle
+      subtitle: dictionary.eligibility.personalSubTitle
     },
     {
       title: dictionary.eligibility.kycTitle,
@@ -75,6 +75,7 @@ const EligibilityCheck = ({ dictionary }) => {
       subtitle: dictionary.eligibility.statusSubTitle
     }
   ]
+
   // States
   var step = 0
 

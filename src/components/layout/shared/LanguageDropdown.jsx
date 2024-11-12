@@ -19,6 +19,8 @@ import Popper from '@mui/material/Popper'
 // Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
+import Cookies from 'js-cookie'
+
 const getLocalePath = (pathName, locale) => {
   if (!pathName) return '/'
   const segments = pathName.split('/')
@@ -51,7 +53,8 @@ const LanguageDropdown = () => {
   const { settings } = useSettings()
   const { lang } = useParams()
 
-  const handleClose = () => {
+  const handleClose = langCode => {
+    Cookies.set('lang', langCode)
     setOpen(false)
   }
 
@@ -85,7 +88,7 @@ const LanguageDropdown = () => {
                       key={locale.langCode}
                       component={Link}
                       href={getLocalePath(pathName, locale.langCode)}
-                      onClick={handleClose}
+                      onClick={handleClose.bind(null, locale.langCode)}
                       selected={lang === locale.langCode}
                       className='pli-4'
                     >

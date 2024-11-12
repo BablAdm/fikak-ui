@@ -6,16 +6,17 @@ import DirectionalIcon from '@components/DirectionalIcon'
 import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
+
 // Component Imports
 
 // Styled Component Imports
+import Loader from '@core/components/loader'
+
 import KYCAnswers from './KYC/KYCAnswers'
 
 import KYCQuestions from './KYC/KYCQuestions'
 
 import { getKYCAnswers } from '@/services/kyc/usegetKYCQuestions'
-
-import Loader from '@core/components/loader'
 
 const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
   // States
@@ -28,7 +29,9 @@ const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
     kyc_submission_id: '',
     kyc_title: ''
   })
+
   const [loading, setLoading] = useState(true)
+
   useEffect(() => {
     // Fetch questions data on component mount
     const fetchData = async () => {
@@ -55,7 +58,7 @@ const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
       <Grid item xs={12}>
         <div className='mbe-5'>
           <Typography variant='h4' className='mbe-1'>
-            <i class='ri-map-pin-5-fill text-[28px]'></i> KYC Integration
+            <i class='ri-map-pin-5-fill text-[28px]'></i> {dictionary.eligibility.kycTitle}
           </Typography>
           <Loader visible={loading} />
 
@@ -69,6 +72,7 @@ const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
                 handleMainNext={handleNext}
                 handleMainPrev={handlePrev}
                 kyc_submission_id={kycInfo.kyc_submission_id}
+                dictionary={dictionary}
                 kyc_title={kycInfo.kyc_title}
               />
             ) : (
@@ -76,6 +80,7 @@ const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
                 handleMainNext={handleNext}
                 handleMainPrev={handlePrev}
                 questions={questions}
+                dictionary={dictionary}
                 kyc_id={kycInfo.kyc_id}
                 kyc_title={kycInfo.kyc_title}
               />

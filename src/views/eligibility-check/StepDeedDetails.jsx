@@ -7,12 +7,17 @@ import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+
 // MUI Imports
 import TabContext from '@mui/lab/TabContext'
 import TabPanel from '@mui/lab/TabPanel'
 import Tab from '@mui/material/Tab'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Checkbox from '@mui/material/Checkbox'
+
 // MUI Imports
 import Fab from '@mui/material/Fab'
+
 // Component Imports
 import CustomTabList from '@core/components/mui/TabList'
 
@@ -43,6 +48,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
     const fetchCurrentDeedData = async () => {
       try {
         const deedData = await getUserLastDeed('NEW')
+
         setDeedDetails(deedData.message)
         setDeedId(deedDetails.deed_number)
       } catch (error) {
@@ -75,11 +81,14 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
 
       return
     }
+
     // Fetch questions data on component mount
     const fetchData = async () => {
       const result = await getDeedDetailsData(deedId)
+
       setDeedDetails(result.message)
     }
+
     fetchData()
   }
 
@@ -220,13 +229,13 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
             </Grid>
           </TabPanel>
           <TabPanel value='2'>
-            <Grid container spacing={6}>
+            <Grid container spacing={4}>
               <Grid item xs={12}>
                 <div className='mbe-5'>
                   <Typography> {dictionary.deed.Informations}</Typography>
                 </div>
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={4}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.deed_status}
@@ -235,7 +244,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.deed_status}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={4}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.deed_area}
@@ -244,7 +253,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.deed_area}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={4}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.deed_area_text}
@@ -254,31 +263,28 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                 />
               </Grid>
 
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
+              <Grid item xs={12} md={3}>
+                <FormControlLabel
                   label={dictionary.deed.is_real_estate_constrained}
-                  placeholder={dictionary.deed.is_real_estate_constrained}
-                  aria-readonly='true'
-                  value={deedDetails?.is_real_estate_constrained}
+                  control={<Checkbox defaultChecked={deedDetails?.is_real_estate_constrained} name='color-primary' />}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
+              <Grid item xs={12} md={3}>
+                <FormControlLabel
                   label={dictionary.deed.is_real_estate_halted}
-                  placeholder={dictionary.deed.is_real_estate_halted}
-                  aria-readonly='true'
-                  value={deedDetails?.is_real_estate_halted}
+                  control={<Checkbox defaultChecked={deedDetails?.is_real_estate_halted} name='color-primary' />}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
+              <Grid item xs={12} md={3}>
+                <FormControlLabel
                   label={dictionary.deed.is_real_estate_testamented}
-                  placeholder={dictionary.deed.is_real_estate_testamented}
-                  aria-readonly='true'
-                  value={deedDetails?.is_real_estate_testamented}
+                  control={<Checkbox defaultChecked={deedDetails?.is_real_estate_testamented} name='color-primary' />}
+                />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <FormControlLabel
+                  label={dictionary.deed.is_real_estate_mortgaged}
+                  control={<Checkbox defaultChecked={deedDetails?.is_real_estate_mortgaged} name='color-primary' />}
                 />
               </Grid>
             </Grid>

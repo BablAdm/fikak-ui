@@ -33,7 +33,7 @@ import StepperWrapper from '@core/styles/stepper'
 
 import StepperCustomDot from '@components/stepper-dot'
 
-const KYCAnswers = ({ questions, responses, kyc_id, kyc_submission_id, kyc_title }) => {
+const KYCAnswers = ({ questions, responses, kyc_id, kyc_submission_id, kyc_title, dictionary }) => {
   // States
   const [activeStep, setActiveStep] = useState(0)
 
@@ -112,15 +112,14 @@ const KYCAnswers = ({ questions, responses, kyc_id, kyc_submission_id, kyc_title
                 )}
               </FormControl>
 
-              <Typography color='text.primary'>{question.question_title}</Typography>
               <div className='flex gap-4 mt-4'>
                 {index < questions.length - 1 && (
                   <Button variant='contained' onClick={handleNext} size='small'>
-                    Next
+                    {dictionary.global.next}
                   </Button>
                 )}
                 <Button size='small' color='secondary' variant='outlined' onClick={handleBack} disabled={index === 0}>
-                  Back
+                  {dictionary.global.previous}
                 </Button>
               </div>
             </StepContent>
