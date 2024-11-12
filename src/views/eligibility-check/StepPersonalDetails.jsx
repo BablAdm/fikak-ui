@@ -17,7 +17,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getConnectedUserData } from '@/services/eligibility-check/useConnectedUserData'
 
-const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
+const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
   // Vars
 
   // States
@@ -254,7 +254,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
             onClick={handlePrev}
             startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
           >
-            Previous
+            {dictionary.global.previous}
           </Button>
           <Button
             variant='contained'
@@ -268,7 +268,7 @@ const StepPersonalDetails = ({ activeStep, handleNext, handlePrev, steps }) => {
               )
             }
           >
-            {activeStep === steps.length - 1 ? 'Submit' : 'Next'}
+            {dictionary.global.next}
           </Button>
         </div>
       </Grid>

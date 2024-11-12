@@ -22,7 +22,7 @@ const Content = styled(Typography, {
   textAlign: 'center'
 }))
 
-const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps }) => {
+const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps, dictionary }) => {
   // States
   const [eligibilityResult, setEligibilityResult] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -57,13 +57,13 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
           <div className='flex gap-4'>
             <i class='ri-checkbox-circle-fill text-[28px] mt-1'></i>
             <Typography variant='h4' className='mbe-1'>
-              Eligibility Result
+              {dictionary.elStatus.elresult}
             </Typography>
           </div>
           <br></br>
 
           <Grid item xs={12} hidden={loading == false}>
-            <Content>Checking your Eligibility status please wait ..... </Content>
+            <Content> {dictionary.elStatus.elresultloading} </Content>
             <br></br>
             <Content>
               {' '}
@@ -73,13 +73,13 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
 
           <br></br>
           <Grid item xs={12} hidden={split || loan}>
-            <Alert severity='error'>According to the given data You are : NOT ELIGIBLE</Alert>
+            <Alert severity='error'> {dictionary.elStatus.notel}</Alert>
           </Grid>
           <Grid item xs={12} hidden={!split}>
-            <Alert severity='warning'>According to the given data You are : ELIGIBLE For Split Mortgage</Alert>
+            <Alert severity='warning'>{dictionary.elStatus.el}</Alert>
           </Grid>
           <Grid item xs={12} hidden={!loan}>
-            <Alert severity='success'>According to the given data You are : FULL ELIGIBLE For Asset-Backed Loan </Alert>
+            <Alert severity='success'>{dictionary.elStatus.fullel} </Alert>
           </Grid>
         </div>
       </Grid>
@@ -88,10 +88,10 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
 
         <div className='flex gap-4 items-center '>
           <Button variant='contained' disabled={!split} startIcon={<i className='ri-split-cells-horizontal' />}>
-            Split by Mortgage
+            {dictionary.elStatus.split}
           </Button>
           <Button variant='contained' disabled={!loan} startIcon={<i className='ri-exchange-dollar-line' />}>
-            Asset-Backed Loan
+            {dictionary.elStatus.loan}
           </Button>
         </div>
       </Grid>
@@ -104,7 +104,7 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
             onClick={handlePrev}
             startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
           >
-            Previous
+            {dictionary.global.previous}
           </Button>
         </div>
       </Grid>

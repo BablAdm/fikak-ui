@@ -7,7 +7,7 @@ import TableContainer from '@mui/material/TableContainer'
 import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
 
-const AccountsLists = ({ myBankAccounts }) => {
+const AccountsLists = ({ myBankAccounts, dictionary }) => {
   // Get table headers from the keys of the first object in the array
   //const headers = myBankAccounts.length > 0 ? Object.keys(myBankAccounts[0]) : []
 
@@ -18,7 +18,7 @@ const AccountsLists = ({ myBankAccounts }) => {
         <TableHead>
           <TableRow>
             {headers.map(header => (
-              <TableCell>{header}</TableCell>
+              <TableCell>{dictionary['bank'][header]}</TableCell>
             ))}
             <TableCell>-</TableCell>
           </TableRow>
