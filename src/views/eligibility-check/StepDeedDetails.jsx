@@ -77,7 +77,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
     const error = validateDeedNumberId()
 
     if (error) {
-      setErrorState(error)
+      //setErrorState(error)
 
       return
     }

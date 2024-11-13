@@ -93,7 +93,10 @@ const EligibilityCheck = ({ dictionary }) => {
         const deedData = await getUserLastDeed('NEW')
 
         setDeedDetails(deedData.message)
-        setActiveStep(deedData.message.wizard_step)
+
+        if (deedData?.message?.wizard_step) {
+          setActiveStep(deedData.message.wizard_step)
+        }
       } catch (error) {
         console.log(error)
       } finally {

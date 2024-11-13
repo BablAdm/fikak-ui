@@ -15,6 +15,8 @@ export const login = async (username, password) => {
     if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
       Cookies.set('fikak_session', response.data.message.session_id, { secure: true, path: '/' })
       Cookies.set('token', response.data.message.token, { secure: true, path: '/' })
+    } else {
+      Cookies.set('csrf_token', response.data.message.csrf_token, { secure: true, path: '/' })
     }
 
     return response.data

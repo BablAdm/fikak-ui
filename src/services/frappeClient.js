@@ -16,7 +16,6 @@ frappeClient.interceptors.request.use(
   config => {
     // add language header
     config.headers['Accept-Language'] = Cookies.get('lang') || 'en'
-    console.log('messsaaage :       ', Cookies.get('lang'))
 
     if (config.method !== 'get') {
       const csrf_token = Cookies.get('csrf_token')
