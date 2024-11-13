@@ -11,6 +11,7 @@
     "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2.",
     "deed_number_length_error": "Deed number must be exactly 12 digits."
   },
+  "elgibilityCheck": "Eligibility Check",
   "global": {
     "logout": "Logout",
     "next": "Next",

@@ -61,7 +61,13 @@ const Login = ({ mode, dictionary }) => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
 
-  const sessionId = Cookies.get('fikak_session')
+  let sessionId = null
+
+  if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
+    sessionId = Cookies.get('fikak_session')
+  } else {
+    sessionId = Cookies.get('sid')
+  }
 
   if (sessionId) {
     const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
@@ -93,6 +99,7 @@ const Login = ({ mode, dictionary }) => {
 
     try {
       await login(username, password)
+      Cookies.set('lang', locale, { secure: true, path: '/' })
 
       // On success, redirect to the dashboard
       const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
