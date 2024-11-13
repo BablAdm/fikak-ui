@@ -36,6 +36,8 @@ export const logout = async () => {
       Cookies.remove('token')
     }
 
+    Cookies.remove('csrf_token')
+
     return response.data
   } catch (error) {
     throw new Error('Logout failed')
