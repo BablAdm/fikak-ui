@@ -30,19 +30,12 @@ import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getDeedDetailsData, getUserLastDeed } from '@/services/eligibility-check/useDeedDetailsData'
 
-// Styled Components
-const Content = styled(Typography, {
-  name: 'MuiCustomInputVertical',
-  slot: 'content'
-})(({ theme }) => ({
-  ...theme.typography.body2,
-  textAlign: 'center'
-}))
-
 const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
+
+  const [error, setErrorState] = useState(null)
 
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
@@ -66,7 +59,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
 
     if (!deedIdPattern.test(deedId)) {
       if (deedId.length !== 12) {
-        return dictionary['error']['id_length_error']
+        return dictionary['error']['deed_number_length_error']
       }
     }
 
@@ -77,9 +70,11 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
     const error = validateDeedNumberId()
 
     if (error) {
-      //setErrorState(error)
+      setErrorState(error)
 
       return
+    } else {
+      setErrorState(null)
     }
 
     // Fetch questions data on component mount
@@ -120,9 +115,12 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
               fullWidth
               label={dictionary.deed.deed_number}
               onChange={e => setDeedId(e.target.value)}
-              placeholder='6655332211463'
               value={deedId}
               aria-readonly='true'
+              {...(error !== null && {
+                error: true,
+                helperText: error
+              })}
             />
           </Grid>
           <Grid item xs={12} md={6}>
@@ -130,16 +128,6 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
               <i className='ri-file-search-fill' />
             </Fab>
           </Grid>
-          {/* <Grid item xs={12} md={6}>
-            <Button
-              onClick={deedCheckClick}
-              variant='contained'
-              color='primary'
-              endIcon={<i className='ri-check-line' />}
-            >
-              Check
-            </Button>
-          </Grid> */}
         </Grid>
       </Grid>
 

@@ -11,7 +11,8 @@ const AccountsLists = ({ myBankAccounts, dictionary }) => {
   // Get table headers from the keys of the first object in the array
   //const headers = myBankAccounts.length > 0 ? Object.keys(myBankAccounts[0]) : []
 
-  const headers = ['bank_name', 'account_holder_name', 'currency']
+  const headers = ['bank_name', 'account_description', 'currency']
+
   return (
     <TableContainer component={Paper}>
       <Table size='small'>
@@ -23,6 +24,7 @@ const AccountsLists = ({ myBankAccounts, dictionary }) => {
             <TableCell>-</TableCell>
           </TableRow>
         </TableHead>
+
         <TableBody>
           {myBankAccounts.map(row => (
             <TableRow key={row.name} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
@@ -39,4 +41,5 @@ const AccountsLists = ({ myBankAccounts, dictionary }) => {
     </TableContainer>
   )
 }
+
 export default AccountsLists

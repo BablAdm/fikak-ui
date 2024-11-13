@@ -8,7 +8,8 @@
   },
   "error": {
     "id_length_error": "National ID/Iqama ID must be exactly 10 digits.",
-    "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2."
+    "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2.",
+    "deed_number_length_error": "Deed number must be exactly 12 digits."
   },
   "global": {
     "logout": "Logout",
@@ -327,6 +328,7 @@
   "bank": {
     "currency": "currency",
     "account_holder_name": "Account holder name",
+    "account_description": "Account description",
     "bank_name": "Bank name",
     "acc_intent": "Acount Intent",
     "acc_intent_info": "Specify the Purpose of Your Account Access",

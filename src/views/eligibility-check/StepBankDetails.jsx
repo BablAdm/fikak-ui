@@ -8,9 +8,14 @@ import Grid from '@mui/material/Grid'
 import Switch from '@mui/material/Switch'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
-import AccountsLists from './AccountsLists'
-// MUI Imports
+
 import Alert from '@mui/material/Alert'
+
+import DirectionalIcon from '@components/DirectionalIcon'
+
+import AccountsLists from './AccountsLists'
+
+// MUI Imports
 // Component Imports
 import {
   getBankAuthorization,
@@ -19,7 +24,6 @@ import {
 } from '@/services/eligibility-check/useBankAuthorization'
 
 // Component Imports
-import DirectionalIcon from '@components/DirectionalIcon'
 
 const Root = styled('div', {
   name: 'MuiCustomInputVertical',
@@ -102,6 +106,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
       logo: '/images/logos/mastercard.png'
     }
   ]
+
   // const socket = io('http://fikak.localhost:9000', {
   //   path: '/socket.io'
   // })
@@ -133,15 +138,19 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
     const fetchData = async () => {
       setLoading(true)
       const result = await getBankAuthorization()
+
       //save the data url and intent ID
       var connectUrl = result.message.data.connectUrl
       var intId = result.message.data.intentId
+
       window.open(connectUrl, '_blank', 'noopener,noreferrer')
+
       // setIframeSrc(url)
       window.intentCheckerIntervalID = setInterval(() => {
         checkCurrentIntentStatus(intId)
       }, 8000)
     }
+
     fetchData()
   }
 
@@ -150,7 +159,9 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
     try {
       const response = await getIntentStatus(intentId) // Replace with your endpoint
       const request_status = response.message.data.status
+
       setData(response.message.data.status)
+
       // Stop polling if the status is 'expired'
       if (request_status !== 'WAITING') {
         setLoading(false)
@@ -166,6 +177,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
       console.error('Error fetching data:', error)
     }
   }
+
   const fetchMyBankAccounts = async () => {
     try {
       const response = await getMyBankAccounts()
@@ -178,6 +190,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
       // setLoading(false) // Stop loading after data is fetched or an error occurs
     }
   }
+
   useEffect(() => {
     fetchMyBankAccounts()
   }, [])
@@ -192,7 +205,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
         </div>
       </Grid>
 
-      <Grid item xs={12} md={6}>
+      <Grid item xs={12} md={7}>
         <Grid hidden={myBankAccounts.length > 0}>
           <Root className='checkbox-only'>
             <Title>
@@ -245,7 +258,7 @@ const StepBankDetails = ({ activeStep, handleNext, handlePrev, handleDeedCheck, 
           </Root>
         </Grid>
       </Grid>
-      <Grid item xs={12} md={6}>
+      <Grid item xs={12} md={5}>
         <Title>{dictionary.bank.authorize_fullaccount}</Title>
         <br></br>
         {connectedAccountsArr.map((item, index) => (
