@@ -65,8 +65,10 @@ const Login = ({ mode, dictionary }) => {
 
   if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
     sessionId = Cookies.get('fikak_session')
+    console.log('fikak_session', sessionId, 'csrf_token', Cookies.get('csrf_token'))
   } else {
     sessionId = Cookies.get('sid')
+    console.log('sid', sessionId, 'csrf_token', Cookies.get('csrf_token'))
   }
 
   if (sessionId) {
