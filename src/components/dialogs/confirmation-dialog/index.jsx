@@ -13,7 +13,7 @@ import Button from '@mui/material/Button'
 // Third-party Imports
 import classnames from 'classnames'
 
-const ConfirmationDialog = ({ open, setOpen, type }) => {
+const ConfirmationDialog = ({ open, setOpen, type, onConfirm }) => {
   // States
   const [secondDialog, setSecondDialog] = useState(false)
   const [userInput, setUserInput] = useState(false)
@@ -30,6 +30,7 @@ const ConfirmationDialog = ({ open, setOpen, type }) => {
     setUserInput(value)
     setSecondDialog(true)
     setOpen(false)
+    onConfirm(value)
   }
 
   return (

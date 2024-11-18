@@ -79,7 +79,7 @@ const ThemeProvider = props => {
       }
     }
 
-    const coreTheme = deepmerge(defaultCoreTheme(settings, currentMode, direction), newColorScheme)
+    const coreTheme = deepmerge(mergedTheme(settings, currentMode, direction), newColorScheme)
 
     return extendTheme(coreTheme)
     // eslint-disable-next-line react-hooks/exhaustive-deps

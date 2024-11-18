@@ -16,8 +16,8 @@
  * Another way is to clear the cookie from the browser's Application/Storage tab and then reload the page.
  */
 const themeConfig = {
-  templateName: 'Waseera - Fikak',
-  homePageUrl: '/dashboards/crm',
+  templateName: 'Waseera',
+  homePageUrl: '/landing-page',
   settingsCookieName: 'materialize-mui-next-demo-1',
   mode: 'light', // 'system', 'light', 'dark'
   skin: 'default', // 'default', 'bordered'

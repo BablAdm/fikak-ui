@@ -8,16 +8,18 @@ import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
 
 // MUI Imports
-import IconButton from '@mui/material/IconButton'
-import Popper from '@mui/material/Popper'
-import Fade from '@mui/material/Fade'
-import Paper from '@mui/material/Paper'
 import ClickAwayListener from '@mui/material/ClickAwayListener'
-import MenuList from '@mui/material/MenuList'
+import Fade from '@mui/material/Fade'
+import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
+import MenuList from '@mui/material/MenuList'
+import Paper from '@mui/material/Paper'
+import Popper from '@mui/material/Popper'
 
 // Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
+
+import Cookies from 'js-cookie'
 
 const getLocalePath = (pathName, locale) => {
   if (!pathName) return '/'
@@ -32,10 +34,6 @@ const languageData = [
   {
     langCode: 'en',
     langName: 'English'
-  },
-  {
-    langCode: 'fr',
-    langName: 'French'
   },
   {
     langCode: 'ar',
@@ -55,7 +53,8 @@ const LanguageDropdown = () => {
   const { settings } = useSettings()
   const { lang } = useParams()
 
-  const handleClose = () => {
+  const handleClose = langCode => {
+    Cookies.set('lang', langCode)
     setOpen(false)
   }
 
@@ -66,7 +65,7 @@ const LanguageDropdown = () => {
   return (
     <>
       <IconButton ref={anchorRef} onClick={handleToggle} className='text-textPrimary'>
-        <i className='ri-translate-2' />
+        <i className='ri-translate' />
       </IconButton>
       <Popper
         open={open}
@@ -89,7 +88,7 @@ const LanguageDropdown = () => {
                       key={locale.langCode}
                       component={Link}
                       href={getLocalePath(pathName, locale.langCode)}
-                      onClick={handleClose}
+                      onClick={handleClose.bind(null, locale.langCode)}
                       selected={lang === locale.langCode}
                       className='pli-4'
                     >
