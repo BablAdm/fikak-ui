@@ -1,18 +1,42 @@
 {
+  "welcome": {
+    "welcomeTo": "مرحبا بك في منصة ",
+    "startJourney": "ابدأ الرحلة"
+  },
+  "template": {
+    "appName": "وصيرة"
+  },
   "error": {
     "id_length_error": "يجب أن يكون رقم الهوية الوطنية/الإقامة مكونًا من 10 أرقام بالضبط.",
-    "id_start_digit_error": "يجب أن يبدأ رقم الهوية الوطنية بالرقم 1 أو أن يبدأ رقم الإقامة بالرقم 2."
+    "id_start_digit_error": "يجب أن يبدأ رقم الهوية الوطنية بالرقم 1 أو أن يبدأ رقم الإقامة بالرقم 2.",
+    "deed_number_length_error": "يجب أن يكون رقم الصك مكونًا من 12 رقمًا بالضبط"
   },
+  "elgibilityCheck": "التحقق من الأهلية",
   "global": {
+    "logout": "تسجيل الخروج",
     "next": "التالي",
+    "finish": "إنهاء",
     "previous": "السابق",
     "search": "بحث",
     "submit": "ارسال",
-    "cancel": "الغاء"
+    "cancel": "الغاء",
+    "saveChanges": "حفظ التغييرات",
+    "reset": "إعادة تعيين",
+    "martialStatuses": {
+      "single": "اعزب",
+      "married": "متزوج",
+      "divorced": "مطلق",
+      "widowed": "أرمل"
+    },
+    "genders": {
+      "male": "ذكر",
+      "female": "أنثى"
+    }
   },
   "login": {
+    "iam_description": "يمكنك الدخول إلى حسابك في منصة وصيرة من خلال بوابة النفاذ الوطني الموحد باستخدام بيانات الدخول الخاصة بك بمركز المعلومات الوطني",
     "welcomeTo": "مرحبا بك في",
-    "email": "البريد الالكتروني",
+    "email": "رقم الهوية / البريد الالكتروني",
     "password": "كلمة المرور",
     "login": "تسجيل الدخول",
     "loginToYourAccount": "تسجيل الدخول للحساب",
@@ -23,16 +47,77 @@
     "rememberMe": "تذكرني",
     "signUp": "إنشاء حساب جديد"
   },
+  "forgotPassword": {
+    "title": "إعادة تعيين كلمة المرور",
+    "description": "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور الخاصة بك",
+    "sendReset": "اعادة تعيين كلمة المرور",
+    "backToLogin": "رجوع لتسجيل الدخول"
+  },
+  "kyc": {
+    "kycTitle": "يرجى الإجابة على كل الأسئلة"
+  },
+  "userProfile": {
+    "myProfile": "ملفي الشخصي",
+    "profile": {
+      "nin": "رقم الهوية الوطنية",
+      "title": "المعلومات الشخصي",
+      "upload": "ارفع صورة جديدة",
+      "allwoedFiles": "الملفات المسموح بها: jpeg, jpg, png",
+      "firstName": "الاسم",
+      "secondName": "الاسم الثاني",
+      "lastName": "اسم العائلة",
+      "fatherName": "اسم الأب",
+      "grandFatherName": "اسم الجد",
+      "birthDay": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "martialStatus": "الحالة الاجتماعية",
+      "phoneNumber": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "country": "البلد",
+      "nationality": "الجنسية",
+      "delete": "حذف الحساب",
+      "deleteTitle": "أؤكد تعطيل حسابي",
+      "confirmDelete": "يرجى تأكيد رغبتك في حذف الحساب",
+      "deactivateAccount": "تعطيل الحساب"
+    },
+    "address": {
+      "title": "العنوان",
+      "address": "العنوان",
+      "city": "المدينة",
+      "state": "المحافظة",
+      "postalCode": "الرمز البريدي",
+      "additionalNumber": "رقم اضافي",
+      "buildingNumber": "رقم المبنى",
+      "regionName": "اسم المنطقة",
+      "district": "اسم الحي",
+      "timezone": "المنطقة الزمنية"
+    },
+    "security": {
+      "title": "الحماية",
+      "changePassword": "تغيير كلمة المرور",
+      "currentPassword": "كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "passwordRequirements": "متطلبات كلمة المرور",
+      "condition_1": "الحد الأدنى 8 أحرف - كلما زاد ذلك، كان ذلك أفضل",
+      "condition_2": "حرف صغير واحد وحرف كبير واحد على الأقل",
+      "condition_3": "رقم أو رمز أو حرف مسافة بيضاء واحد على الأقل"
+    }
+  },
   "signup": {
+    "timeLeft": "الوقت المتبقي",
+    "backToLogin": "رجوع لتسجيل الدخول",
     "identification": "التعريف",
     "confirmation": "تأكيد التعريف",
     "personalInformation": "المعلومات الشخصية",
-    "identificationSubTitle": "رقم الهوية",
+    "identificationSubTitle": "مرحبا بك مستفيد(ه) شركة وصيرة",
     "confirmSubTitle": "تأكيد التعريف",
     "personalInformationSubTitle": "ادخل المعلومات",
+    "validateMessage": "الرجاء فتح تطبيق نفاذ وتأكيد الطلب بإختيار الرقم التالي",
+    "kyc": "التحقق من بياناتك",
     "fields": {
       "firstName": "الاسم",
-      "lastName": "اللقب",
+      "lastName": "اسم العائلة",
       "email": "البريد الالكتروني",
       "password": "كلمة المرور",
       "confirmPassword": "تأكيد كلمة المرور",
@@ -46,11 +131,27 @@
       "incomeRange": "متوسط الدخل",
       "incomeSource": "مصدر الدخل",
       "martialStatus": "الحالة الاجتماعية",
-      "birhtDay": "تاريخ الميلاد",
-      "nationalId": "رقم الهوية"
+      "birthDay": "تاريخ الميلاد",
+      "nationalId": "رقم الهوية",
+      "martialStatusDropdown": {
+        "single": "اعزب",
+        "married": "متزوج",
+        "divorced": "مطلق",
+        "widowed": "أرمل"
+      },
+      "incomeSourceDropdown": {
+        "salary": "الراتب",
+        "Other": "اخرى",
+        "freelancer": "مستقل",
+        "business": "شركة",
+        "investment": "استثمار"
+      }
     }
   },
   "navigation": {
+    "deedsList": "قائمة الصكوك",
+    "bankAccountsList": "قائمة الحسابات البنكية",
+    "requestsList": "قائمة الطلبات",
     "dashboards": "لوحات القيادة",
     "crm": "إدارة علاقات العملاء",
     "analytics": "تحليلات",
@@ -153,5 +254,110 @@
     "menuLevel2": "مستوى القائمة 2",
     "menuLevel3": "مستوى القائمة 3",
     "disabledMenu": "قائمة المعوقين"
+  },
+  "landing": {
+    "menuHome": "الرئيسية",
+    "menuServices": "خدماتنا",
+    "menuFaq": "الأسئلة الشائعة",
+    "menuContact": "اتصل بنا",
+    "login": "تسجيل الدخول",
+    "services": "خدماتنا",
+    "servicesDesc": "منصة سهلة الاستخدام تتيح الاستفادة من قيمة الأصول وتقدم خدمات الاستثمار والادخار من خلال قروض الرهن العقاري المضمونة.",
+    "servMortsplit": "تقسيم الرهن",
+    "servMortsplitDesc": "يقدم حلاً تمويليًا مخصصًا من خلال تقسيم الرهن العقاري إلى أجزاء منفصلة بشروط متنوعة، بما في ذلك الأسعار الثابتة والمتغيرة.",
+    "servAssetloan": "قرض مدعوم بأصول",
+    "servAssetloanDesc": "يوفر خدمات الوساطة التمويلية المضمونة بضمانات، مما يوفر خيارات تمويل مرنة لمختلف الاحتياجات والمواقف.",
+    "servInvest": "الاستثمارات",
+    "servInvestDesc": "فرصة استراتيجية لتعزيز الشمول المالي للعملاء، من خلال الاستفادة من الأسهم غير المستغلة بخيارات استثمارية مخصصة لأهدافك المالية وتحمل المخاطر.",
+    "menuStartBtn": "ابدأ الآن",
+    "menuMoreBtn": "مزيد من التفاصيل",
+    "downnloadApp": "تحميل التطبيق ",
+    "subscribe": "اشترك ",
+    "pages": "الصفحات",
+    "signUp": "إنشاء حساب جديد"
+  },
+  "eligibility": {
+    "personalTitle": "المعلومات الشخصية",
+    "personalSubTitle": "معلوماتك الشخصية",
+    "kycTitle": "التحقق من الهوية",
+    "kycSubTitle": "نتيجة التحقق من هويتك (KYC)",
+    "deedTitle": "معلومات الصك",
+    "deedSubTitle": "رقم تعريف الصك الخاص بك",
+    "bankTitle": "المعلومات البنكية",
+    "bankSubTitle": "رقم تعريف معلوماتك البنكية",
+    "statusTitle": "حالة الأهلية",
+    "statusSubTitle": "حالة التحقق من أهليتك"
+  },
+  "deed": {
+    "Informations": "المعلومات",
+    "Details": "التفاصيل",
+    "Limits": "الحدود",
+    "deedInformation": "معلومات الصك",
+    "enterYourDeed": "أدخل رقم الصك الخاص بك للحصول على التفاصيل",
+    "detailSection": "قسم تفاصيل الصك",
+    "deed_number": "رقم الصك",
+    "deed_serial": "الرقم التسلسلي للصك",
+    "deed_date": "تاريخ الصك",
+    "deed_text": "نص الصك",
+    "deed_source": "مصدر الصك",
+    "deed_city": "مدينة الصك",
+    "deed_status": "حالة الصك",
+    "deed_area": "مساحة الصك",
+    "deed_area_text": "وصف مساحة الصك",
+    "courtDetailsSection": "قسم تفاصيل المحكمة",
+    "is_real_estate_constrained": "هل العقار مقيد",
+    "is_real_estate_mortgaged": "هل العقار مرهون",
+    "is_real_estate_halted": "هل العقار موقوف",
+    "is_real_estate_testamented": "هل العقار موصى به",
+    "deed_limite_sections_ns": "تفاصيل حدود الصك (شمال/جنوب)",
+    "north_limit_name": "اسم الحد الشمالي",
+    "north_limit_description": "وصف الحد الشمالي",
+    "north_limit_length": "طول الحد الشمالي",
+    "north_limit_length_char": "وحدة طول الحد الشمالي",
+    "south_limit_name": "اسم الحد الجنوبي",
+    "south_limit_description": "وصف الحد الجنوبي",
+    "south_limit_length": "طول الحد الجنوبي",
+    "south_limit_length_char": "وحدة طول الحد الجنوبي",
+    "deed_limite_sections_ew": "تفاصيل حدود الصك (شرق/غرب)",
+    "east_limit_name": "اسم الحد الشرقي",
+    "east_limit_description": "وصف الحد الشرقي",
+    "east_limit_length": "طول الحد الشرقي",
+    "east_limit_length_char": "وحدة طول الحد الشرقي",
+    "west_limit_name": "اسم الحد الغربي",
+    "west_limit_description": "وصف الحد الغربي",
+    "west_limit_length": "طول الحد الغربي",
+    "west_limit_length_char": "وحدة طول الحد الغربي"
+  },
+  "bank": {
+    "currency": "العملة",
+    "account_holder_name": "اسم صاحب الحساب",
+    "account_description": "وصف الحساب",
+    "bank_name": "اسم البنك",
+    "acc_intent": "غرض الحساب",
+    "acc_intent_info": "حدد الغرض من الوصول إلى حسابك",
+    "acc_details": "تفاصيل الحساب",
+    "acc_details_info": "عرض وإدارة المعلومات الأساسية للحساب",
+    "acc_list": "قائمة الحسابات",
+    "acc_list_info": "تصفح جميع الحسابات المرتبطة بنظرة سريعة",
+    "acc_trans": "معاملات الحساب",
+    "acc_trans_info": "مراجعة نشاط حسابك الأخير",
+    "details": "تفاصيل البنك",
+    "authorize": "تفعيل الوصول إلى حسابك البنكي",
+    "info": "للمتابعة في هذه العملية، يرجى تزويدنا بوصول كامل إلى حسابك البنكي.",
+    "info2": "هذا الوصول ضروري لإتمام الخطوات المطلوبة بأمان وكفاءة.",
+    "authorize_btn": "متابعة مع الوصول إلى الحساب",
+    "redirect_msg": "... يتم إعادة التوجيه إلى خصائص التفويض، يرجى الانتظار",
+    "authorize_ok": "تفويض الحسابات تم بنجاح",
+    "authorize_msg": "تم تفويض البنك بنجاح",
+    "authorize_fullaccount": "الوصول الكامل إلى الحساب ضروري لإتمام هذه الخطوة بأمان"
+  },
+  "elStatus": {
+    "elresult": "نتيجة الأهلية",
+    "elresultloading": "... جارٍ التحقق من حالة أهليتك، يرجى الانتظار",
+    "notel": "بناءً على البيانات المقدمة، أنت: غير مؤهل",
+    "el": "بناءً على البيانات المقدمة، أنت: مؤهل للحصول على تقسيم الرهن",
+    "fullel": "بناءً على البيانات المقدمة، أنت: مؤهل بالكامل للحصول على قرض بضمان الأصول",
+    "split": "تقسيم الرهن",
+    "loan": "قرض بضمان الأصول"
   }
 }

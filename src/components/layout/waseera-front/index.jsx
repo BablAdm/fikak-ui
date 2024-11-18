@@ -8,15 +8,15 @@ import { getServerMode } from '@core/utils/serverHelpers'
 // Util Imports
 import { frontLayoutClasses } from '@layouts/utils/layoutClasses'
 
-const FrontLayout = ({ children }) => {
+const FrontLayout = ({ children, dictionary }) => {
   // Vars
   const mode = getServerMode()
 
   return (
     <div className={frontLayoutClasses.root}>
-      <Header mode={mode} />
+      <Header mode={mode} dictionary={dictionary} />
       {children}
-      <Footer />
+      <Footer mode={mode} dictionary={dictionary} />
     </div>
   )
 }

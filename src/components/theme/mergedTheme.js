@@ -46,25 +46,26 @@ const mergedTheme = (settings, mode, direction, params) => {
   const userFont = direction === 'ltr' ? gotham : geSS
 
   const userTheme = {
-    typography: {
-      fontFamily: gotham //montserrat.style.fontFamily
-    },
+    // typography: {
+    //   fontFamily: userFont //montserrat.style.fontFamily
+    // },
     colorSchemes: {
       light: {
         palette: {
           primary: {
             main: '#33CC66',
             light: '#FFCC99',
-            dark: '#FFE3CA'
+            dark: '#FFE3CA',
+            contrastText: '#FFF'
           },
           secondary: {
-            main: '#1E392A',
-            light: '#1E392A',
-            dark: '#1E392A'
+            main: '#31cd66',
+            light: '#31cd66',
+            dark: '#31cd66'
           },
           text: {
             primary: `#3e4d43`,
-            secondary: `#3e4d43 / 0.1`,
+            secondary: `rgb(var(--mui-mainColorChannels-light) / 0.7)`,
             disabled: `rgb(var(--mui-mainColorChannels-light) / 0.4)`,
             primaryChannel: 'var(--mui-mainColorChannels-light)',
             secondaryChannel: 'var(--mui-mainColorChannels-light)'
@@ -84,9 +85,9 @@ const mergedTheme = (settings, mode, direction, params) => {
             dark: '#33CC66'
           },
           secondary: {
-            main: '#1E392A',
-            light: '#1E392A',
-            dark: '#1E392A'
+            main: '#31cd66',
+            light: '#31cd66',
+            dark: '#31cd66'
           }
         }
       }

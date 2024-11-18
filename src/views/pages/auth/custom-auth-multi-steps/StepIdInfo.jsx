@@ -48,7 +48,7 @@ const StepIdInfo = ({ handleNext, dictionary }) => {
     try {
       const response = await generateNafathRandom(nationalIdData.nationalId)
 
-      handleNext(response.message.data.random)
+      handleNext(nationalIdData.nationalId, response.message.data.random, response.message.data.transId)
     } catch (err) {
       setErrorState(err.message)
     }
@@ -60,8 +60,6 @@ const StepIdInfo = ({ handleNext, dictionary }) => {
         <Typography variant='h4' className='mbe-1'>
           {dictionary['signup'].identificationSubTitle}
         </Typography>
-
-        <Typography>{dictionary['signup'].identificationSubTitle}</Typography>
       </div>
       <Grid container spacing={5}>
         <Grid item xs={12} sm={12}>

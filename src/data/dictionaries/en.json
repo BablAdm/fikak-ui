@@ -1,18 +1,48 @@
 {
-  "error": {
-    "id_length_error": "translate this to arabic: National ID/Iqama ID must be exactly 10 digits.",
-    "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2."
+  "welcome": {
+    "welcomeTo": "Welcome to our platform",
+    "startJourney": "Start Your Journey"
   },
+  "template": {
+    "appName": "Waseera"
+  },
+  "error": {
+    "id_length_error": "National ID/Iqama ID must be exactly 10 digits.",
+    "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2.",
+    "deed_number_length_error": "Deed number must be exactly 12 digits."
+  },
+  "elgibilityCheck": "Eligibility Check",
   "global": {
+    "logout": "Logout",
     "next": "Next",
     "previous": "Previous",
+    "finish": "Finish",
     "search": "search",
     "submit": "Submit",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes",
+    "reset": "Reset",
+    "maritalStatuses": {
+      "single": "Single",
+      "married": "Married",
+      "divorced": "Divorced",
+      "widowed": "Widowed"
+    },
+    "genders": {
+      "male": "Male",
+      "female": "Female"
+    }
+  },
+  "forgotPassword": {
+    "title": "Forget Password",
+    "description": "Enter your email and we will send you a link to reset your password",
+    "sendReset": "Send Reset Link",
+    "backToLogin": "Back to Login"
   },
   "login": {
+    "iam_description": "You can access your e-services on waseera through the unified national access portal using (IAM) login data at the National Information Center",
     "welcomeTo": "Welcome to",
-    "email": "Email",
+    "email": "Email / National ID",
     "password": "Password",
     "login": "Login",
     "loginToYourAccount": "Please sign-in to your account and start the adventure",
@@ -22,13 +52,67 @@
     "rememberMe": "Remember Me",
     "signUp": "Sign Up"
   },
+  "kyc": {
+    "kycTitle": "Please answer all the questions"
+  },
+  "userProfile": {
+    "myProfile": "My Profile",
+    "profile": {
+      "nin": "National ID",
+      "nationality": "Nationality",
+      "title": "Personal Information",
+      "upload": "Upload New Picture",
+      "allowedFiles": "Allowed files: jpeg, jpg, png",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "fatherName": "Father's Name",
+      "grandFatherName": "Grandfather's Name",
+      "birthDay": "Date of Birth",
+      "gender": "Gender",
+      "maritalStatus": "Marital Status",
+      "phoneNumber": "Phone Number",
+      "email": "Email",
+      "country": "Country",
+      "delete": "Delete Account",
+      "deleteTitle": "Confirm Account Deactivation",
+      "confirmDelete": "Please confirm your desire to delete the account",
+      "deactivateAccount": "Deactivate Account"
+    },
+    "address": {
+      "title": "Address",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "postalCode": "Postal Code",
+      "additionalNumber": "Additional Number",
+      "buildingNumber": "Building Number",
+      "regionName": "Region Name",
+      "district": "District Name",
+      "timezone": "Time Zone"
+    },
+    "security": {
+      "title": "Security",
+      "changePassword": "Change Password",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "passwordRequirements": "Password Requirements",
+      "condition_1": "Minimum of 8 characters - the longer, the better",
+      "condition_2": "At least one lowercase and one uppercase letter",
+      "condition_3": "At least one number, symbol, or whitespace character"
+    }
+  },
   "signup": {
+    "timeLeft": "Remaining Time",
+    "backToLogin": "Back to Login",
     "identification": "Identification",
     "confirmation": "Nafath Confirmation",
     "personalInformation": "Personal Information",
     "identificationSubTitle": "National ID",
     "confirmSubTitle": "Nafath Confirmation",
     "personalInformationSubTitle": "Enter Information",
+    "validateMessage": "Please open Nafath app and confirm the request by selecting the bellow number",
+    "kyc": "KYC",
     "fields": {
       "firstName": "First Name",
       "lastName": "Last Name",
@@ -45,11 +129,27 @@
       "incomeRange": "Average Income Range",
       "incomeSource": "Income Source",
       "martialStatus": "Marital Status",
-      "birhtDay": "Birth Day",
-      "nationalId": "National ID"
+      "birthDay": "Birth Day",
+      "nationalId": "National ID",
+      "martialStatusDropdown": {
+        "single": "Single",
+        "married": "Married",
+        "divorced": "Divorced",
+        "widowed": "Widowed"
+      },
+      "incomeSourceDropdown": {
+        "salary": "Salary",
+        "Other": "Other",
+        "freelancer": "Freelancer",
+        "business": "business",
+        "investment": "Investment"
+      }
     }
   },
   "navigation": {
+    "deedsList": "Deeds List",
+    "bankAccountsList": "Bank Accounts List",
+    "requestsList": "Requests List",
     "dashboards": "Dashboards",
     "crm": "CRM",
     "analytics": "Analytics",
@@ -152,5 +252,110 @@
     "menuLevel2": "Menu Level 2",
     "menuLevel3": "Menu Level 3",
     "disabledMenu": "Disabled Menu"
+  },
+  "landing": {
+    "menuHome": "Home",
+    "menuServices": "Services",
+    "menuFaq": "Faq",
+    "menuContact": "Contact us",
+    "login": "Login",
+    "services": "Waseera Services",
+    "servicesDesc": "A friendly-user platform that unlocks the value of assets and offers investments and savings services through. collateralized mortgage loans.",
+    "servMortsplit": "Mortgage split",
+    "servMortsplitDesc": "Offers a tailored financing solution by dividing your mortgage into separate portions with varying terms, including fixed and variable rates.",
+    "servAssetloan": "Asset-Backed Loan",
+    "servAssetloanDesc": "Provides funding brokerage funding services that is secured by collateral.",
+    "servInvest": "Investments",
+    "servInvestDesc": "Strategic opportunity to grow customers financial inclusion capitalizing on customers untapped equities , investment options which tailored to customers financial goals and risk tolerance.",
+    "menuStartBtn": "Start Now",
+    "menuMoreBtn": "More Details",
+    "downnloadApp": "Download our App",
+    "subscribe": "Subscribe ",
+    "pages": "Pages",
+    "signUp": "Sign Up"
+  },
+  "eligibility": {
+    "personalTitle": "Personal Details",
+    "personalSubTitle": "Your Name/Email",
+    "kycTitle": "KYC",
+    "kycSubTitle": "Your KYC Result",
+    "deedTitle": "Deed Information",
+    "deedSubTitle": "Your deed ID",
+    "banklTitle": "Bank Information",
+    "bankSubTitle": "Your bank information ID",
+    "statusTitle": "Eligibility Status",
+    "statusSubTitle": "Your Eligibility check status"
+  },
+  "deed": {
+    "Informations": "Informations",
+    "Details": "Details",
+    "Limits": "Limits",
+    "deedInformation": "Deed Information",
+    "enterYourDeed": "Introduce your deed number in order to get details",
+    "detailSection": "Deed Details Section",
+    "deed_number": "Deed Number",
+    "deed_serial": "Deed Serial",
+    "deed_date": "Deed Date",
+    "deed_text": "Deed Text",
+    "deed_source": "Deed Source",
+    "deed_city": "Deed City",
+    "deed_status": "Deed Status",
+    "deed_area": "Deed Area",
+    "deed_area_text": "Deed Area Text",
+    "courtDetailsSection": "Court Details Section",
+    "is_real_estate_constrained": "Is Real Estate Constrained",
+    "is_real_estate_halted": "Is Real Estate Halted",
+    "is_real_estate_testamented": "Is Real Estate Testamented",
+    "is_real_estate_mortgaged": "Is Real Estate Mortgaged",
+    "deed_limite_sections_ns": "Deed Limits Details ( North /South)",
+    "north_limit_name": "North Limit Name",
+    "north_limit_description": "North Limit Description",
+    "north_limit_length": "North Limit Length",
+    "north_limit_length_char": "North Limit Length Char",
+    "south_limit_name": "South Limit Name",
+    "south_limit_description": "South Limit Description",
+    "south_limit_length": "South Limit Length",
+    "south_limit_length_char": "South Limit Length Char",
+    "deed_limite_sections_ew": "Deed Limits Details ( North /South)",
+    "east_limit_name": "East Limit Name",
+    "east_limit_description": "East Limit Description",
+    "east_limit_length": "East Limit Length",
+    "east_limit_length_char": "East Limit Length Char",
+    "west_limit_name": "West Limit Name",
+    "west_limit_description": "West Limit Description",
+    "west_limit_length": "West Limit Length",
+    "west_limit_length_char": "West Limit Length Char"
+  },
+  "bank": {
+    "currency": "currency",
+    "account_holder_name": "Account holder name",
+    "account_description": "Account description",
+    "bank_name": "Bank name",
+    "acc_intent": "Acount Intent",
+    "acc_intent_info": "Specify the Purpose of Your Account Access",
+    "acc_details": "Acount details",
+    "acc_details_info": "View and Manage Key Account Information",
+    "acc_list": "Account list",
+    "acc_list_info": "Browse All Linked Accounts at a Glance",
+    "acc_trans": "Account Transactions",
+    "acc_trans_info": "Review Your Recent Account Activity",
+    "details": "Bank Details",
+    "authorize": "Authorize Access to Your Bank Account",
+    "info": "To proceed with this process please provide full access to your bank account.",
+    "info2": "This access is necessary to complete the required steps securely and efficiently",
+    "authorize_btn": "Continue with Account Access",
+    "redirect_msg": "Redirecting to Authorization Attributes please wait ...",
+    "authorize_ok": "Accounts Authorization Attributed",
+    "authorize_msg": "Bank Authorization attributed succefully",
+    "authorize_fullaccount": "Full account access is necessary to complete this step securely"
+  },
+  "elStatus": {
+    "elresult": "Eligibility Result",
+    "elresultloading": "Checking your Eligibility status please wait ...",
+    "notel": "According to the given data You are : NOT ELIGIBLE",
+    "el": "According to the given data You are : ELIGIBLE For Split Mortgage",
+    "fullel": "According to the given data You are : FULL ELIGIBLE For Asset-Backed Loan",
+    "split": "Split Mortgage",
+    "loan": "Asset-Backed Loan"
   }
 }

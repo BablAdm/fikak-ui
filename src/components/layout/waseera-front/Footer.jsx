@@ -18,9 +18,9 @@ import Logo from '@components/layout/shared/Logo'
 import frontCommonStyles from '@views/front-pages/styles.module.css'
 import styles from './styles.module.css'
 
-const Footer = () => {
+const Footer = ({ mode, dictionary }) => {
   return (
-    <footer className={classnames('bg-[#1e392a]', frontCommonStyles.footer)}>
+    <footer className={classnames('bg-[#31cd66]', frontCommonStyles.footer)}>
       <div className='relative'>
         <div className={classnames('plb-12 text-white', frontCommonStyles.layoutSpacing)}>
           <Grid container rowSpacing={10} columnSpacing={12}>
@@ -30,8 +30,7 @@ const Footer = () => {
                   <Logo color='var(--mui-palette-common-white)' />
                 </Link>
                 <Typography color='white' className='lg:max-is-[390px] opacity-[0.78]'>
-                  A friendly-user platform that unlocks the value of assets and offers investments and savings services
-                  through. collateralized mortgage loans.
+                  {dictionary.servicesDesc}
                 </Typography>
                 <div className='flex gap-4'>
                   <TextField
@@ -52,45 +51,45 @@ const Footer = () => {
                     }}
                   />
                   <Button variant='contained' color='primary'>
-                    Subscribe
+                    الاشتراك
                   </Button>
                 </div>
               </div>
             </Grid>
             <Grid item xs={12} sm={3} lg={2}>
               <Typography color='white' className='font-medium mbe-6 opacity-[0.92]'>
-                Pages
+                {dictionary.pages}
               </Typography>
               <div className='flex flex-col gap-4'>
-                <Typography component={Link} href='/front-pages/pricing' color='white' className='opacity-[0.78]'>
-                  Sign-in
+                <Typography component={Link} href='/login' color='white' className='opacity-[0.78]'>
+                  {dictionary.login}
                 </Typography>
-                <Link href='/front-pages/payment' className='flex items-center gap-[10px]'>
+                <Link href='/login' className='flex items-center gap-[10px]'>
                   <Typography color='white' className='opacity-[0.78]'>
-                    Sign-up
+                    {dictionary.signUp}
                   </Typography>
                 </Link>
               </div>
             </Grid>
             <Grid item xs={12} sm={3} lg={2}>
               <Typography color='white' className='font-medium mbe-6 opacity-[0.92]'>
-                Services
+                {dictionary.menuServices}
               </Typography>
               <div className='flex flex-col gap-4'>
                 <Typography component={Link} href='/front-pages/landing-page' color='white' className='opacity-[0.78]'>
-                  Mortgage split
+                  {dictionary.servMortsplit}
                 </Typography>
                 <Typography component={Link} href='/front-pages/landing-page' color='white' className='opacity-[0.78]'>
-                  Asset-Backed Loan
+                  {dictionary.servAssetloan}
                 </Typography>
                 <Typography component={Link} href='/front-pages/landing-page' color='white' className='opacity-[0.78]'>
-                  Investments
+                  {dictionary.servInvest}
                 </Typography>
               </div>
             </Grid>
             <Grid item xs={12} sm={6} lg={3}>
               <Typography color='white' className='font-medium mbe-6 opacity-[0.92]'>
-                Download our App
+                {dictionary.downnloadApp}
               </Typography>
               <div className='flex flex-col gap-4'>
                 <Link className='bg-[#211B2C] bs-[56px] is-[211px] rounded'>
@@ -98,7 +97,7 @@ const Footer = () => {
                     <img src='/images/front-pages/apple-icon.png' alt='apple store' className='bs-[34px]' />
                     <div className='flex flex-col items-start'>
                       <Typography variant='body2' color='white' className='opacity-[0.82]'>
-                        Download on the
+                        {dictionary.downnloadApp}
                       </Typography>
                       <Typography color='white' className='font-medium opacity-[0.92]'>
                         App Store
@@ -111,7 +110,7 @@ const Footer = () => {
                     <img src='/images/front-pages/google-play-icon.png' alt='Google play' className='bs-[34px]' />
                     <div className='flex flex-col items-start'>
                       <Typography variant='body2' color='white' className='opacity-[0.82]'>
-                        Download on the
+                        {dictionary.downnloadApp}
                       </Typography>
                       <Typography color='white' className='font-medium opacity-[0.92]'>
                         Google Play
@@ -136,7 +135,12 @@ const Footer = () => {
             <span>{`© ${new Date().getFullYear()}`}</span>
           </Typography>
           <div className='flex gap-1.5 items-center opacity-[0.78]'>
-            <IconButton component={Link} size='small' href='#' target='_blank'>
+            <IconButton
+              component={Link}
+              size='small'
+              href='linkedin.com/company/وصيرة-waseera/posts/?feedView=all'
+              target='_blank'
+            >
               <i className='ri-linkedin-fill text-white text-lg' />
             </IconButton>
           </div>

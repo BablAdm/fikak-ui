@@ -53,7 +53,7 @@ const Wrapper = props => {
 
 const FrontMenu = props => {
   // Props
-  const { isDrawerOpen, setIsDrawerOpen, mode } = props
+  const { isDrawerOpen, setIsDrawerOpen, mode, dictionary } = props
 
   // Hooks
   const pathname = usePathname()
@@ -72,6 +72,37 @@ const FrontMenu = props => {
       <Typography
         color='text.primary'
         component={Link}
+        href='#services'
+        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
+          'text-primary': intersections.features
+        })}
+      >
+        {dictionary.menuServices}
+      </Typography>
+
+      <Typography
+        color='text.primary'
+        component={Link}
+        href='#faq'
+        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
+          'text-primary': intersections.faq
+        })}
+      >
+        {dictionary.menuFaq}
+      </Typography>
+      <Typography
+        color='text.primary'
+        component={Link}
+        href='#contact-us'
+        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
+          'text-primary': intersections['contact-us']
+        })}
+      >
+        {dictionary.menuContact}
+      </Typography>
+      <Typography
+        color='text.primary'
+        component={Link}
         href='/front-pages/landing-page'
         className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
           'text-primary':
@@ -82,38 +113,7 @@ const FrontMenu = props => {
             pathname === '/front-pages/landing-page'
         })}
       >
-        Home
-      </Typography>
-      <Typography
-        color='text.primary'
-        component={Link}
-        href='/front-pages/landing-page#features'
-        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
-          'text-primary': intersections.features
-        })}
-      >
-        Services
-      </Typography>
-
-      <Typography
-        color='text.primary'
-        component={Link}
-        href='/front-pages/landing-page#faq'
-        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
-          'text-primary': intersections.faq
-        })}
-      >
-        FAQ
-      </Typography>
-      <Typography
-        color='text.primary'
-        component={Link}
-        href='/front-pages/landing-page#contact-us'
-        className={classnames('font-medium plb-3 pli-1.5 hover:text-primary', {
-          'text-primary': intersections['contact-us']
-        })}
-      >
-        Contact us
+        {dictionary.menuStartBtn}
       </Typography>
     </Wrapper>
   )

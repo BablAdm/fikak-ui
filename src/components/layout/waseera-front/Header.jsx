@@ -7,6 +7,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 
 // MUI Imports
+import { useParams } from 'next/navigation'
+
 import Button from '@mui/material/Button'
 import IconButton from '@mui/material/IconButton'
 import useMediaQuery from '@mui/material/useMediaQuery'
@@ -16,18 +18,25 @@ import useScrollTrigger from '@mui/material/useScrollTrigger'
 import classnames from 'classnames'
 
 // Component Imports
+import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
 import Logo from '@components/layout/shared/Logo'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
 import CustomIconButton from '@core/components/mui/IconButton'
+
+import { frontLayoutClasses } from '@layouts/utils/layoutClasses'
+
 import FrontMenu from './FrontMenu'
 
+// Next Imports
 // Util Imports
-import { frontLayoutClasses } from '@layouts/utils/layoutClasses'
 
 // Styles Imports
 import styles from './styles.module.css'
 
-const Header = ({ mode }) => {
+// Util Imports
+import { getLocalizedUrl } from '@/utils/i18n'
+
+const Header = ({ mode, dictionary }) => {
   // States
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
@@ -40,6 +49,16 @@ const Header = ({ mode }) => {
     disableHysteresis: true
   })
 
+  const { lang: locale } = useParams()
+
+  const urlLanding = getLocalizedUrl('landing-page', locale)
+
+  const handleRedirect = () => {
+    const urlLogin = getLocalizedUrl('login', locale)
+
+    location.replace(urlLogin)
+  }
+
   return (
     <header className={classnames(frontLayoutClasses.header, styles.header)}>
       <div className={classnames(frontLayoutClasses.navbar, styles.navbar, { [styles.headerScrolled]: trigger })}>
@@ -49,41 +68,44 @@ const Header = ({ mode }) => {
               <IconButton onClick={() => setIsDrawerOpen(true)} className='-mis-2'>
                 <i className='ri-menu-line' />
               </IconButton>
-              <Link href='/front-pages/landing-page'>
+              <Link href={urlLanding}>
                 <Logo />
               </Link>
-              <FrontMenu mode={mode} isDrawerOpen={isDrawerOpen} setIsDrawerOpen={setIsDrawerOpen} />
+              <FrontMenu
+                mode={mode}
+                dictionary={dictionary}
+                isDrawerOpen={isDrawerOpen}
+                setIsDrawerOpen={setIsDrawerOpen}
+              />
             </div>
           ) : (
             <div className='flex items-center gap-10'>
-              <Link href='/front-pages/landing-page'>
+              <Link href={urlLanding}>
                 <Logo />
               </Link>
-              <FrontMenu mode={mode} isDrawerOpen={isDrawerOpen} setIsDrawerOpen={setIsDrawerOpen} />
+              <FrontMenu
+                mode={mode}
+                dictionary={dictionary}
+                isDrawerOpen={isDrawerOpen}
+                setIsDrawerOpen={setIsDrawerOpen}
+              />
             </div>
           )}
           <div className='flex items-center gap-2 sm:gap-4'>
+            <LanguageDropdown />
             <ModeDropdown />
             {isBelowLgScreen ? (
-              <CustomIconButton
-                component={Link}
-                variant='contained'
-                href='https://1.envato.market/materialize_admin'
-                color='primary'
-                target='_blank'
-              >
+              <CustomIconButton variant='contained' onClick={handleRedirect} color='primary'>
                 <i className='ri-key-2-fill text-xl' />
               </CustomIconButton>
             ) : (
               <Button
-                component={Link}
                 variant='contained'
-                href='https://1.envato.market/materialize_admin'
                 startIcon={<i className='ri-key-2-fill text-xl' />}
                 className='whitespace-nowrap'
-                target='_blank'
+                onClick={handleRedirect}
               >
-                Sign In
+                {dictionary.login}
               </Button>
             )}
           </div>
