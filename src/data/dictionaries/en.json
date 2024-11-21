@@ -281,7 +281,7 @@
     "kycSubTitle": "Your KYC Result",
     "deedTitle": "Deed Information",
     "deedSubTitle": "Your deed ID",
-    "banklTitle": "Bank Information",
+    "bankTitle": "Bank Information",
     "bankSubTitle": "Your bank information ID",
     "statusTitle": "Eligibility Status",
     "statusSubTitle": "Your Eligibility check status"

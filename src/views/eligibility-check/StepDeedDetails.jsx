@@ -6,14 +6,13 @@ import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { styled } from '@mui/material/styles'
 
 // MUI Imports
 import TabContext from '@mui/lab/TabContext'
 import TabPanel from '@mui/lab/TabPanel'
-import Tab from '@mui/material/Tab'
-import FormControlLabel from '@mui/material/FormControlLabel'
 import Checkbox from '@mui/material/Checkbox'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Tab from '@mui/material/Tab'
 
 // MUI Imports
 import Fab from '@mui/material/Fab'
@@ -28,7 +27,7 @@ import CustomTabList from '@core/components/mui/TabList'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-import { getDeedDetailsData, getUserLastDeed } from '@/services/eligibility-check/useDeedDetailsData'
+import { getDeedDetailsData, getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
 
 const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
   const [deedDetails, setDeedDetails] = useState({
@@ -40,7 +39,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
-        const deedData = await getUserLastDeed('NEW')
+        const deedData = await getUserLastActiveDeed()
 
         setDeedDetails(deedData.message)
         setDeedId(deedDetails.deed_number)

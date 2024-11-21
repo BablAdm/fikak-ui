@@ -27,7 +27,7 @@ import StepKYC from './stepKYC'
 
 import StepBankDetails from './StepBankDetails'
 
-import { getUserLastDeed, updateDeedRequestStep } from '@/services/eligibility-check/useDeedDetailsData'
+import { getUserLastActiveDeed, updateDeedRequestStep } from '@/services/eligibility-check/useDeedDetailsData'
 
 const getStepContent = (steps, step, handleNext, handlePrev, dictionary) => {
   const Tag =
@@ -90,7 +90,7 @@ const EligibilityCheck = ({ dictionary }) => {
     const fetchCurrentDeedData = async () => {
       try {
         //debugger
-        const deedData = await getUserLastDeed('NEW')
+        const deedData = await getUserLastActiveDeed()
 
         setDeedDetails(deedData.message)
 
