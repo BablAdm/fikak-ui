@@ -1,4 +1,5 @@
 import axios from 'axios'
+
 import frappeClient from '../frappeClient'
 
 export const getDeedDetailsData = async deedId => {
@@ -35,7 +36,9 @@ export const updateDeedRequestStep = async (deed_id, wizard_step) => {
         wizard_step: wizard_step
       }
     }
+
     debugger
+
     const response = await frappeClient.post(
       '/api/method/fikak_app.fikak_api.integrations_watheq_api.update_deed_doc',
       data
@@ -51,40 +54,28 @@ export const updateDeedRequestStep = async (deed_id, wizard_step) => {
 export const getDeedList = async (filters, globalFilter, page, size, sorting) => {
   try {
     var response = null,
-      order = ''
+      order_direction = '',
+      order_by = ''
+
     if (sorting != null && sorting.length > 0) {
-      var dir = sorting[0].desc ? 'desc' : 'asc'
-      order = sorting[0].id + '|' + dir
+      order_direction = sorting[0].desc ? -1 : 1
+      order_by = sorting[0].id
     }
 
-    if (process.env.NEXT_PUBLIC_IS_DEV === '1') {
-      const fakeClient = axios.create({
-        baseURL: process.env.NEXT_PUBLIC_FAKEAPI_BASE_URL
-      })
-      /*
-      response = await fakeClient.get(
-        'deedinquirydata/api/v1/listDeedResult?offsetPage=' + page + '&pageSize=' + size + order + filterApllied
-      )
-      */
+    response = await frappeClient.get('api/method/fikak_app.fikak_api.deeds_api.get_deeds_list', {
+      params: {
+        offset: page,
+        page_size: size,
+        order_direction: order_direction,
+        order_by: order_by,
+        global_filter: globalFilter,
+        request_status_filter: filters.isEligible,
+        split_filter: filters.isSplit,
+        loan_filter: filters.isLoanBBA
+      }
+    })
 
-      response = await fakeClient.post('deedinquirydata/api/v1/listDeedResult', {
-        offsetPage: page,
-        pageSize: size,
-        order: order,
-        globalFilter: globalFilter,
-        statusFilter: filters
-      })
-    } else {
-      response = await frappeClient.post('deedinquirydata/api/v1/listDeedResult', {
-        offsetPage: page,
-        pageSize: size,
-        order: order,
-        globalFilter: globalFilter,
-        filters: filters
-      })
-    }
-
-    return response.data
+    return response.data.message
   } catch (error) {
     console.error(error)
     throw new Error(error)

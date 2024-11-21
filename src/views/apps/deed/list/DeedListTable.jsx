@@ -38,10 +38,13 @@ import {
 } from '@tanstack/react-table'
 import classnames from 'classnames'
 
+import OptionMenu from '@core/components/option-menu'
+
+import tableStyles from '@core/styles/table.module.css'
+
 import { getDeedList } from '@/services/eligibility-check/useDeedDetailsData'
 
 // Component Imports
-import OptionMenu from '@core/components/option-menu'
 import AddDeedDrawer from './AddDeedDrawer'
 import TableFilters from './TableFilters'
 
@@ -49,7 +52,6 @@ import TableFilters from './TableFilters'
 import { getLocalizedUrl } from '@/utils/i18n'
 
 // Style Imports
-import tableStyles from '@core/styles/table.module.css'
 
 // Styled Components
 const Icon = styled('i')({})
@@ -96,9 +98,9 @@ const deedRoleObj = {
 }
 
 const deedStatusObj = {
-  active: 'success',
-  inactive: 'warning',
-  pending: 'secondary'
+  1: 'success',
+  0: 'warning',
+  null: 'secondary'
 }
 
 // Column Definitions
@@ -127,10 +129,11 @@ const DeedListTable = () => {
 
       const response = await getDeedList(filters, globalFilter, pageIndex, pageSize, sorting)
 
-      const { data, resultSize } = response
+      const { data, meta } = response
 
+      console.log('data', response)
       setData(data)
-      setTotal(resultSize.total) // Update total results
+      setTotal(meta.total_items) // Update total results
     } catch (error) {
       console.error('Error fetching data:', error)
     } finally {
@@ -215,7 +218,7 @@ const DeedListTable = () => {
               <Typography color='text.primary' className='font-medium'>
                 {row.original.last_price_registred} SAR
               </Typography>
-              <Typography variant='body2'> Bursa Equitiy Price : {row.original.bursa_equitiy_price} SAR </Typography>
+              <Typography variant='body2'> Bursa Equitiy Price : {row.original.bursa_price} SAR </Typography>
             </div>
           </div>
         )
@@ -227,9 +230,9 @@ const DeedListTable = () => {
             <div className='flex flex-col'>
               <Chip
                 variant='tonal'
-                label={row.original.deed_split}
+                label={deedStatusObj[row.original.split_eligibility]}
                 size='small'
-                color={deedStatusObj[row.original.deed_split]}
+                color={deedStatusObj[row.original.split_eligibility]}
                 className='capitalize'
               />
               <Typography variant='body2'> Equity Percent : {row.original.equity_percent} %</Typography>
@@ -249,7 +252,7 @@ const DeedListTable = () => {
                 color={deedStatusObj[row.original.deed_status]}
                 className='capitalize'
               />
-              <Typography variant='body2'> Loan BBA : {row.original.loan_BBA} SAR</Typography>
+              <Typography variant='body2'> Loan BBA : {row.original.loan_bba} SAR</Typography>
             </div>
           </div>
         )

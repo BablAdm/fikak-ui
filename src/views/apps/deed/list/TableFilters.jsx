@@ -28,9 +28,11 @@ const TableFilters = ({ setFilters }) => {
     if (isEligible && isEligible !== '') {
       filters.isEligible = isEligible
     }
+
     if (isSplit && isSplit !== '') {
       filters.isSplit = isSplit
     }
+
     if (isLoanBBA && isLoanBBA !== '') {
       filters.isLoanBBA = isLoanBBA
     }
@@ -54,13 +56,14 @@ const TableFilters = ({ setFilters }) => {
               inputProps={{ placeholder: 'Eligibility Request Status' }}
             >
               <MenuItem value=''>All status</MenuItem>
-              <MenuItem value='new'>No requested yet</MenuItem>
-              <MenuItem value='eligible'>Eligible</MenuItem>
-              <MenuItem value='not_eligible'>Not Eligible</MenuItem>
+              <MenuItem value='NEW'>No requested yet</MenuItem>
+              <MenuItem value='Eligible For Split'>Eligible For Split</MenuItem>
+              <MenuItem value='Eligible For Loan'>Eligible For Loan</MenuItem>
+              <MenuItem value='Not Eligible'>Not Eligible</MenuItem>
             </Select>
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={4}>
+        {/* <Grid item xs={12} sm={4}>
           <FormControl fullWidth>
             <InputLabel id='isSplit-select'>Split by Mortgage status</InputLabel>
             <Select
@@ -73,9 +76,8 @@ const TableFilters = ({ setFilters }) => {
               inputProps={{ placeholder: 'Split by Mortgage status' }}
             >
               <MenuItem value=''>All status</MenuItem>
-              <MenuItem value='inactive'>Inactive</MenuItem>
-              <MenuItem value='pending'>Pending</MenuItem>
-              <MenuItem value='active'>Active</MenuItem>
+              <MenuItem value='eligible'>Eligible</MenuItem>
+              <MenuItem value='not_eligible'>Not Eligible</MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -92,12 +94,11 @@ const TableFilters = ({ setFilters }) => {
               inputProps={{ placeholder: 'Loan BBA Status' }}
             >
               <MenuItem value=''>All status</MenuItem>
-              <MenuItem value='inactive'>Inactive</MenuItem>
-              <MenuItem value='pending'>Pending</MenuItem>
-              <MenuItem value='active'>Active</MenuItem>
+              <MenuItem value='eligible'>Eligible</MenuItem>
+              <MenuItem value='not_eligible'>Not Eligible</MenuItem>
             </Select>
           </FormControl>
-        </Grid>
+        </Grid> */}
       </Grid>
     </CardContent>
   )
