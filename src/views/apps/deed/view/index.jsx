@@ -34,7 +34,7 @@ import CustomTabList from '@core/components/mui/TabList'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-import { getUserLastDeed } from '@/services/eligibility-check/useDeedDetailsData' // getDeedDetailsData,
+import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'; // getDeedDetailsData,
 
 const DeedDetails = ({ deedNumber, dictionary }) => {
   // Hooks
@@ -53,7 +53,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
       try {
         debugger
         //const result = await getDeedDetailsData(deedNumber)
-        const result = await getUserLastDeed('NEW')
+        const result = await getUserLastActiveDeed( )
         setDeedDetails(result.message)
         setDeedId(deedNumber)
       } catch (error) {

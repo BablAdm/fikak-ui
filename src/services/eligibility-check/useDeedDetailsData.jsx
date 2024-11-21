@@ -14,10 +14,10 @@ export const getDeedDetailsData = async deedId => {
   }
 }
 
-export const getUserLastDeed = async status => {
+export const getUserLastActiveDeed = async () => {
   try {
     const response = await frappeClient.get(
-      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_user_last_deed?status=' + status
+      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_user_last_active_deed'
     )
 
     return response.data
