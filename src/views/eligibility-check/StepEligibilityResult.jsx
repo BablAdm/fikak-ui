@@ -1,7 +1,6 @@
 // React Imports
 import { useEffect, useState } from 'react'
 // MUI Imports
-import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 import Grid from '@mui/material/Grid'
@@ -11,7 +10,9 @@ import { styled } from '@mui/material/styles'
 import DirectionalIcon from '@components/DirectionalIcon'
 
 // Component Imports
-import { getEligibilityResult } from '@/services/eligibility-check/useEligibilityResult'
+import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
+
+import ResultDeedList from './ResultDeedList'
 // Styled Component Imports
 
 const Content = styled(Typography, {
@@ -24,30 +25,36 @@ const Content = styled(Typography, {
 
 const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps, dictionary }) => {
   // States
-  const [eligibilityResult, setEligibilityResult] = useState(null)
+  // const [eligibilityResult, setEligibilityResult] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [split, setSplit] = useState(false)
-  const [loan, setLoan] = useState(false)
+  // const [split, setSplit] = useState(false)
+  // const [loan, setLoan] = useState(false)
+  const [requestId, setRequestID] = useState(null)
 
-  const fetchEligibilityResult = async () => {
+  const fetchCurrentDeed = async () => {
     try {
       setLoading(true)
-      const response = await getEligibilityResult()
-      var resultData = response.message.data
-      const { split_eligibility, loan_eligibility } = resultData
-      setSplit(split_eligibility)
-      setLoan(loan_eligibility)
-      setEligibilityResult(resultData)
+      const deedData = await getUserLastActiveDeed()
+      const currentDeed = deedData.message
+      const requestId = currentDeed.request_id //'h9cscqkstp'
+      setRequestID(requestId)
+      //const response = await getEligibilityResult(requestId)
+      //var resultData = response.message.data
+      //const { split_eligibility, loan_eligibility } = resultData
+      //setSplit(split_eligibility)
+      //setLoan(loan_eligibility)
+      //setEligibilityResult(resultData)
       setLoading(false)
     } catch (error) {
       console.log(error)
-      setEligibilityResult([])
+      // setEligibilityResult([])
     } finally {
-      // setLoading(false) // Stop loading after data is fetched or an error occurs
+      setLoading(false) // Stop loading after data is fetched or an error occurs
     }
   }
+
   useEffect(() => {
-    fetchEligibilityResult()
+    fetchCurrentDeed()
   }, [])
 
   return (
@@ -70,9 +77,9 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
               <CircularProgress />
             </Content>
           </Grid>
-
-          <br></br>
-          <Grid item xs={12} hidden={split || loan}>
+          <ResultDeedList requestId={requestId}></ResultDeedList>
+          {/*<br></br>
+           <Grid item xs={12} hidden={split || loan}>
             <Alert severity='error'> {dictionary.elStatus.notel}</Alert>
           </Grid>
           <Grid item xs={12} hidden={!split}>
@@ -80,20 +87,20 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
           </Grid>
           <Grid item xs={12} hidden={!loan}>
             <Alert severity='success'>{dictionary.elStatus.fullel} </Alert>
-          </Grid>
+          </Grid> */}
         </div>
       </Grid>
       <Grid item xs={12}>
         {/* Choos Services block */}
 
-        <div className='flex gap-4 items-center '>
+        {/* <div className='flex gap-4 items-center '>
           <Button variant='contained' disabled={!split} startIcon={<i className='ri-split-cells-horizontal' />}>
             {dictionary.elStatus.split}
           </Button>
           <Button variant='contained' disabled={!loan} startIcon={<i className='ri-exchange-dollar-line' />}>
             {dictionary.elStatus.loan}
           </Button>
-        </div>
+        </div> */}
       </Grid>
       <Grid item xs={10}>
         <div className='flex items-center justify-between'>
