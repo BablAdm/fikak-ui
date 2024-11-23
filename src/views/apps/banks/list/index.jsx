@@ -2,6 +2,7 @@
 import Grid from '@mui/material/Grid'
 
 // Component Imports
+import BankListTable from './BankListTable'
 
 const BankList = () => {
   return (
@@ -11,7 +12,7 @@ const BankList = () => {
       </Grid>
 
       <Grid item xs={12}>
-        <div>TODO</div>
+        <BankListTable />
       </Grid>
     </Grid>
   )
