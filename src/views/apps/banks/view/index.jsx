@@ -43,7 +43,6 @@ const BankDetails = ({ bankDetailsId, dictionary }) => {
   const fetchData = async () => {
     try {
       // setIsLoading(true)
-      debugger
       const response = await getMyBankAccount(bankId)
 
       const { data, meta } = response.message

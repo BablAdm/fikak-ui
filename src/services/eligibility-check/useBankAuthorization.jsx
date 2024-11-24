@@ -35,6 +35,7 @@ export const getMyBankAccount = async idBank => {
     throw new Error(error)
   }
 }
+
 export const getIntentStatus = async intentId => {
   try {
     const response = await frappeClient.get(
