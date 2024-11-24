@@ -8,7 +8,7 @@ import { useTheme } from '@mui/material/styles'
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
 // Component Imports
-import { Menu, MenuItem } from '@menu/vertical-menu'
+import { Menu, MenuItem, SubMenu } from '@menu/vertical-menu'
 
 // import { GenerateVerticalMenu } from '@components/GenerateMenu'
 // Hook Imports
@@ -70,9 +70,17 @@ const VerticalMenu = ({ dictionary, scrollMenu }) => {
         <MenuItem icon={<i className='ri-bank-line' />} href={getLocalizedUrl('banks', locale)}>
           {dictionary['navigation'].bankAccountsList}
         </MenuItem>
-        <MenuItem icon={<i className='ri-bill-line' />} href={getLocalizedUrl('el-requests', locale)}>
-          {dictionary['navigation'].requestsList}
-        </MenuItem>
+        <SubMenu label={dictionary['navigation'].requestsList} icon={<i className='ri-bill-line' />}>
+          <MenuItem icon={<i className='ri-checkbox-circle-fill' />} href={getLocalizedUrl('el-requests', locale)}>
+            {dictionary['navigation'].requestsEl}
+          </MenuItem>
+          <MenuItem icon={<i className='ri-pie-chart-2-line' />} href={getLocalizedUrl('split', locale)}>
+            {dictionary['navigation'].requestsSplit}
+          </MenuItem>
+          <MenuItem icon={<i className='ri-exchange-dollar-line' />} href={getLocalizedUrl('abl', locale)}>
+            {dictionary['navigation'].requestsABL}
+          </MenuItem>
+        </SubMenu>
       </Menu>
     </ScrollWrapper>
   )
