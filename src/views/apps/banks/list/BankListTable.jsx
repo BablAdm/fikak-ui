@@ -217,7 +217,10 @@ const BankListTable = () => {
               <i className='ri-delete-bin-7-line text-textSecondary' />
             </IconButton>
             <IconButton size='small'>
-              <Link href={getLocalizedUrl('/banks/view/' + row.original.bank_number, locale)} className='flex'>
+              <Link
+                href={getLocalizedUrl('/banks/view/' + row.original.bank_account_details_id, locale)}
+                className='flex'
+              >
                 <i className='ri-eye-line text-textSecondary' />
               </Link>
             </IconButton>

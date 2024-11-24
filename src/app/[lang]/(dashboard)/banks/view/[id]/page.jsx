@@ -1,11 +1,11 @@
-import DeedDetails from '@views/apps/deed/view'
+import BankDetails from '@views/apps/banks/view'
 
 import { getDictionary } from '@/utils/getDictionary'
 
-const DeedView = async ({ params }) => {
+const BankAccountView = async ({ params }) => {
   const { id } = params
   const dictionary = await getDictionary(params.lang)
-  return <DeedDetails deedNumber={id} dictionary={dictionary}></DeedDetails>
+  return <BankDetails bankDetailsId={id} dictionary={dictionary}></BankDetails>
 }
 
-export default DeedView
+export default BankAccountView
