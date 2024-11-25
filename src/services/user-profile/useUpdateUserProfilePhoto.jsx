@@ -7,7 +7,7 @@ export const uploadUserPhoto = async file => {
 
   try {
     const response = await frappeClient.post(
-      'api/method/fikak_app.fikak_api.user_profile_api.update_user_photo',
+      '/api/method/fikak_app.fikak_api.user_profile_api.update_user_photo',
       formData,
       {
         headers: {
