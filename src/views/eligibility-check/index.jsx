@@ -3,6 +3,8 @@
 // React Imports
 import { useEffect, useState } from 'react'
 
+import { useSearchParams } from 'next/navigation'
+
 // MUI Imports
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -27,9 +29,9 @@ import StepKYC from './stepKYC'
 
 import StepBankDetails from './StepBankDetails'
 
-import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
+import { getUserEligibilityCheckSteps } from '@/services/eligibility-check/useDeedDetailsData'
 
-const getStepContent = (steps, step, handleNext, handlePrev, dictionary) => {
+const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId) => {
   const Tag =
     step === 0
       ? StepPersonalDetails
@@ -41,7 +43,16 @@ const getStepContent = (steps, step, handleNext, handlePrev, dictionary) => {
             ? StepBankDetails
             : StepEligibilityResult
 
-  return <Tag activeStep={step} handleNext={handleNext} handlePrev={handlePrev} steps={steps} dictionary={dictionary} />
+  return (
+    <Tag
+      activeStep={step}
+      handleNext={handleNext}
+      handlePrev={handlePrev}
+      steps={steps}
+      dictionary={dictionary}
+      paramDeedId={deedId}
+    />
+  )
 }
 
 // Styled Components
@@ -79,26 +90,31 @@ const EligibilityCheck = ({ dictionary }) => {
   // States
   var step = 0
 
-  const [deedDetails, setDeedDetails] = useState({
-    deedDetails: {}
-  })
-
   const [activeStep, setActiveStep] = useState(step)
   const [maxStep, setMaxStep] = useState(0)
   const [isKYCSubmitted, setIsKYCSubmitted] = useState(false)
+  const [deedId, setDeedId] = useState(null)
+  const searchParams = useSearchParams()
+
+  if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
 
   // Get the last context of user request ( last deed and wizard step)
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
         //debugger
-        const deedData = await getUserLastActiveDeed()
-
-        setDeedDetails(deedData.message)
+        const deedData = await getUserEligibilityCheckSteps(deedId)
 
         if (deedData?.message?.wizard_step) {
           setActiveStep(deedData.message.wizard_step)
           setMaxStep(deedData.message.wizard_step)
+        } else {
+          if (deedData?.message?.is_kyc_submitted) {
+            setActiveStep(2)
+          }
+        }
+
+        if (deedData?.message?.is_kyc_submitted) {
           setIsKYCSubmitted(deedData.message.is_kyc_submitted)
         }
       } catch (error) {
@@ -172,7 +188,7 @@ const EligibilityCheck = ({ dictionary }) => {
       </CardContent>
 
       <CardContent className='flex-1 pbs-5'>
-        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary)}
+        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary, deedId)}
       </CardContent>
     </Card>
   )

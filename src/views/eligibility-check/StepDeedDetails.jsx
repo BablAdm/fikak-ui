@@ -29,7 +29,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getDeedDetailsData, getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
 
-const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
+const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary, paramDeedId }) => {
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
@@ -40,14 +40,15 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
-        const deedData = await getUserLastActiveDeed()
+        const deedData = await getUserLastActiveDeed(paramDeedId)
 
         if (deedDetails && deedDetails.deed_number != null) {
           setCreateRequest(0)
         }
 
+        console.log('fffff : ', deedData.message.deed_number)
         setDeedDetails(deedData.message)
-        setDeedId(deedDetails.deed_number)
+        setDeedId(deedData.message.deed_number)
       } catch (error) {
         console.log(error)
       } finally {
@@ -123,6 +124,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
               label={dictionary.deed.deed_number}
               onChange={e => setDeedId(e.target.value)}
               value={deedId}
+              disabled={paramDeedId}
               aria-readonly='true'
               {...(error !== null && {
                 error: true,

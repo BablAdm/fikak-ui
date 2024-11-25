@@ -25,7 +25,12 @@ const nextConfig = {
         locale: false
       }
     ]
-  }
+  },
+  reactStrictMode: false
 }
+
+// module.exports = {
+//   reactStrictMode: false
+// }
 
 export default nextConfig
