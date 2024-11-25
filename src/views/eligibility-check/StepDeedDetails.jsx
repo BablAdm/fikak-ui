@@ -46,7 +46,6 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
           setCreateRequest(0)
         }
 
-        console.log('fffff : ', deedData.message.deed_number)
         setDeedDetails(deedData.message)
         setDeedId(deedData.message.deed_number)
       } catch (error) {
