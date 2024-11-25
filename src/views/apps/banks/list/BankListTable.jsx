@@ -93,7 +93,7 @@ const bankStatusObj = {
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-const BankListTable = () => {
+const BankListTable = ({ dictionary, refresh, setRefresh }) => {
   // States
   const [addBankOpen, setAddBankOpen] = useState(false)
   const [rowSelection, setRowSelection] = useState({})
@@ -131,8 +131,11 @@ const BankListTable = () => {
 
   // Fetch data when the component mounts or pagination changes
   useEffect(() => {
-    fetchData()
-  }, [sorting, globalFilter, filters, page, pageSize])
+    if (refresh) {
+      fetchData()
+      setRefresh(false)
+    }
+  }, [sorting, globalFilter, filters, page, pageSize, refresh])
 
   // Handle pagination
   const handlePageChange = (event, newPage) => {
@@ -213,11 +216,14 @@ const BankListTable = () => {
         header: 'Action',
         cell: ({ row }) => (
           <div className='flex items-center gap-0.5'>
-            <IconButton size='small' onClick={() => setData(data?.filter(product => product.id !== row.original.id))}>
+            {/* <IconButton size='small' onClick={() => setData(data?.filter(product => product.id !== row.original.id))}>
               <i className='ri-delete-bin-7-line text-textSecondary' />
-            </IconButton>
+            </IconButton> */}
             <IconButton size='small'>
-              <Link href={getLocalizedUrl('/banks/view/' + row.original.bank_number, locale)} className='flex'>
+              <Link
+                href={getLocalizedUrl('/banks/view/' + row.original.bank_account_details_id, locale)}
+                className='flex'
+              >
                 <i className='ri-eye-line text-textSecondary' />
               </Link>
             </IconButton>
@@ -295,9 +301,9 @@ const BankListTable = () => {
               placeholder='Search Bank'
               className='max-sm:is-full'
             />
-            <Button variant='contained' onClick={() => setAddBankOpen(!addBankOpen)} className='max-sm:is-full'>
+            {/* <Button variant='contained' onClick={() => setAddBankOpen(!addBankOpen)} className='max-sm:is-full'>
               Add New Bank
-            </Button>
+            </Button> */}
           </div>
         </div>
         <div className='overflow-x-auto'>

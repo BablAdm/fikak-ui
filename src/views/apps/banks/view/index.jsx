@@ -18,15 +18,8 @@ import Typography from '@mui/material/Typography'
 // Next Imports
 
 // MUI Imports
-import TabContext from '@mui/lab/TabContext'
-import TabPanel from '@mui/lab/TabPanel'
-import Checkbox from '@mui/material/Checkbox'
-import FormControlLabel from '@mui/material/FormControlLabel'
-import Tab from '@mui/material/Tab'
 
 // Util Imports
-import CustomTabList from '@core/components/mui/TabList'
-
 import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getLocalizedUrl } from '@/utils/i18n'
@@ -39,44 +32,42 @@ import { getLocalizedUrl } from '@/utils/i18n'
 
 // Component Imports
 
-import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData' // getDeedDetailsData,
+import { getMyBankAccount } from '@/services/eligibility-check/useBankAuthorization'
 
-const DeedDetails = ({ deedNumber, dictionary }) => {
+const BankDetails = ({ bankDetailsId, dictionary }) => {
   // Hooks
   const { lang: locale } = useParams()
 
-  const [deedDetails, setDeedDetails] = useState({
-    deedDetails: {}
+  const [bankDetails, setBankDetails] = useState({
+    bankDetails: {}
   })
 
-  // States
-  const [value, setValue] = useState('1')
+  const [bankId, setBankId] = useState(bankDetailsId)
 
-  const [error, setErrorState] = useState(null)
+  // Fetch data from the server
+  const fetchData = async () => {
+    try {
+      // setIsLoading(true)
+      const response = await getMyBankAccount(bankId)
 
-  useEffect(() => {
-    const fetchCurrentDeedData = async () => {
-      try {
-        //const result = await getDeedDetailsData(deedNumber)
-        const result = await getUserLastActiveDeed()
+      const { data, meta } = response.message
 
-        setDeedDetails(result.message)
-        setDeedId(deedNumber)
-      } catch (error) {
-        console.log(error)
-      } finally {
-        // setLoading(false) // Stop loading after data is fetched or an error occurs
-      }
+      console.log('data', response)
+
+      setBankDetails(data)
+
+      // setTotal(meta.total_items) // Update total results
+    } catch (error) {
+      console.error('Error fetching data:', error)
+    } finally {
+      //setIsLoading(false)
     }
-
-    fetchCurrentDeedData()
-  }, [])
-
-  const [deedId, setDeedId] = useState('')
-
-  const handleChange = (event, newValue) => {
-    setValue(newValue)
   }
+
+  // Fetch data when the component mounts or pagination changes
+  useEffect(() => {
+    fetchData()
+  }, [])
 
   return (
     <Card>
@@ -85,325 +76,87 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
           <Grid item xs={12}>
             <div className='mbe-5'>
               <Typography variant='h4' className='mbe-1'>
-                <i class='ri-map-pin-5-fill text-[28px]'></i> {dictionary.deed.deedInformation}
+                <i class='ri-bank-line text-[28px]'></i> {dictionary.bank.details}
               </Typography>
             </div>
           </Grid>
 
-          <Grid item xs={12} hidden={deedDetails?.deed_number == null}>
-            <TabContext value={value}>
-              <CustomTabList pill='true' onChange={handleChange} aria-label='customized tabs example'>
-                <Tab
-                  value='1'
-                  label={dictionary.deed.Details}
-                  icon={<i className='ri-home-line' />}
-                  iconPosition='start'
+          <Grid item xs={12} hidden={bankDetails?.bank_provider == null}>
+            <Grid container spacing={6}>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.account_holder_name}
+                  placeholder={dictionary.bank.account_holder_name}
+                  aria-readonly='true'
+                  value={bankDetails?.account_holder_name}
                 />
-                <Tab
-                  value='2'
-                  label={dictionary.deed.Informations}
-                  icon={<i className='ri-information-fill' />}
-                  iconPosition='start'
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.account_description}
+                  placeholder={dictionary.bank.account_description}
+                  aria-readonly='true'
+                  value={bankDetails?.account_description}
                 />
-                <Tab
-                  value='3'
-                  label={dictionary.deed.Limits}
-                  icon={<i className='ri-global-line' />}
-                  iconPosition='start'
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.account_id}
+                  placeholder={dictionary.bank.account_id}
+                  aria-readonly='true'
+                  value={bankDetails?.account_id}
                 />
-              </CustomTabList>
-              <TabPanel value='1'>
-                <Grid item xs={12}>
-                  <div className='mbe-5'>
-                    <Typography> {dictionary.deed.detailSection}</Typography>
-                  </div>
-                </Grid>
-                <Grid container spacing={6}>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_number}
-                      placeholder={dictionary.deed.deed_number}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_number}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_serial}
-                      placeholder={dictionary.deed.deed_serial}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_serial}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_date}
-                      placeholder={dictionary.deed.deed_date}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_date}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.detailSection}
-                      placeholder={dictionary.deed.detailSection}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_text}
-                    />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <div className='mbe-5'>
-                      <Typography>{dictionary.deed.courtDetailsSection}</Typography>
-                    </div>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_source}
-                      placeholder={dictionary.deed.deed_source}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_source}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_city}
-                      placeholder={dictionary.deed.deed_city}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_city}
-                    />
-                  </Grid>
-                </Grid>
-              </TabPanel>
-              <TabPanel value='2'>
-                <Grid container spacing={4}>
-                  <Grid item xs={12}>
-                    <div className='mbe-5'>
-                      <Typography> {dictionary.deed.Informations}</Typography>
-                    </div>
-                  </Grid>
-                  <Grid item xs={12} md={4}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_status}
-                      placeholder={dictionary.deed.deed_status}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_status}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={4}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_area}
-                      placeholder={dictionary.deed.deed_area}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_area}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={4}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.deed_area_text}
-                      placeholder={dictionary.deed.deed_area_text}
-                      aria-readonly='true'
-                      value={deedDetails?.deed_area_text}
-                    />
-                  </Grid>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.account_product_type}
+                  placeholder={dictionary.bank.account_product_type}
+                  aria-readonly='true'
+                  value={bankDetails?.account_product_type}
+                />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.bank_provider}
+                  placeholder={dictionary.bank.bank_provider}
+                  aria-readonly='true'
+                  value={bankDetails?.bank_provider}
+                />
+              </Grid>
 
-                  <Grid item xs={12} md={3}>
-                    <FormControlLabel
-                      label={dictionary.deed.is_real_estate_constrained}
-                      control={
-                        <Checkbox defaultChecked={deedDetails?.is_real_estate_constrained} name='color-primary' />
-                      }
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={3}>
-                    <FormControlLabel
-                      label={dictionary.deed.is_real_estate_halted}
-                      control={<Checkbox defaultChecked={deedDetails?.is_real_estate_halted} name='color-primary' />}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={3}>
-                    <FormControlLabel
-                      label={dictionary.deed.is_real_estate_testamented}
-                      control={
-                        <Checkbox defaultChecked={deedDetails?.is_real_estate_testamented} name='color-primary' />
-                      }
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={3}>
-                    <FormControlLabel
-                      label={dictionary.deed.is_real_estate_mortgaged}
-                      control={<Checkbox defaultChecked={deedDetails?.is_real_estate_mortgaged} name='color-primary' />}
-                    />
-                  </Grid>
-                </Grid>
-              </TabPanel>
-              <TabPanel value='3'>
-                <Grid container spacing={6}>
-                  <Grid item xs={12}>
-                    <div className='mbe-5'>
-                      <Typography> {dictionary.deed.deed_limite_sections_ns}</Typography>
-                    </div>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.north_limit_name}
-                      placeholder={dictionary.deed.north_limit_name}
-                      aria-readonly='true'
-                      value={deedDetails?.north_limit_name}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.north_limit_description}
-                      placeholder={dictionary.deed.north_limit_description}
-                      aria-readonly='true'
-                      value={deedDetails?.north_limit_description}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.north_limit_length}
-                      placeholder={dictionary.deed.north_limit_length}
-                      aria-readonly='true'
-                      value={deedDetails?.north_limit_length}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.north_limit_length_char}
-                      placeholder={dictionary.deed.north_limit_length_char}
-                      aria-readonly='true'
-                      value={deedDetails?.north_limit_length_char}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.south_limit_name}
-                      placeholder={dictionary.deed.south_limit_name}
-                      aria-readonly='true'
-                      value={deedDetails?.south_limit_name}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.south_limit_description}
-                      placeholder={dictionary.deed.south_limit_description}
-                      aria-readonly='true'
-                      value={deedDetails?.south_limit_description}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.south_limit_length}
-                      placeholder={dictionary.deed.south_limit_length}
-                      aria-readonly='true'
-                      value={deedDetails?.south_limit_length}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.south_limit_length_char}
-                      placeholder={dictionary.deed.south_limit_length_char}
-                      aria-readonly='true'
-                      value={deedDetails?.south_limit_length_char}
-                    />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <div className='mbe-5'>
-                      <Typography> {dictionary.deed.deed_limite_sections_ew}</Typography>
-                    </div>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.east_limit_name}
-                      placeholder={dictionary.deed.east_limit_name}
-                      aria-readonly='true'
-                      value={deedDetails?.east_limit_name}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.east_limit_description}
-                      placeholder={dictionary.deed.east_limit_description}
-                      aria-readonly='true'
-                      value={deedDetails?.east_limit_description}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.east_limit_length}
-                      placeholder={dictionary.deed.east_limit_length}
-                      aria-readonly='true'
-                      value={deedDetails?.east_limit_length}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.east_limit_length_char}
-                      placeholder={dictionary.deed.east_limit_length_char}
-                      aria-readonly='true'
-                      value={deedDetails?.east_limit_length_char}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.west_limit_name}
-                      placeholder={dictionary.deed.west_limit_name}
-                      aria-readonly='true'
-                      value={deedDetails?.west_limit_name}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.west_limit_description}
-                      placeholder={dictionary.deed.west_limit_description}
-                      aria-readonly='true'
-                      value={deedDetails?.west_limit_description}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.west_limit_length}
-                      placeholder={dictionary.deed.west_limit_length}
-                      aria-readonly='true'
-                      value={deedDetails?.west_limit_length}
-                    />
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label={dictionary.deed.west_limit_length_char}
-                      placeholder={dictionary.deed.west_limit_length_char}
-                      aria-readonly='true'
-                      value={deedDetails?.west_limit_length_char}
-                    />
-                  </Grid>
-                </Grid>
-              </TabPanel>
-            </TabContext>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.last_updated_date_time}
+                  placeholder={dictionary.bank.last_updated_date_time}
+                  aria-readonly='true'
+                  value={bankDetails?.last_updated_date_time}
+                />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.last_balances_update_datetime}
+                  placeholder={dictionary.bank.last_balances_update_datetime}
+                  aria-readonly='true'
+                  value={bankDetails?.last_balances_update_datetime}
+                />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label={dictionary.bank.last_account_update_date_time}
+                  placeholder={dictionary.bank.last_account_update_date_time}
+                  aria-readonly='true'
+                  value={bankDetails?.last_account_update_date_time}
+                />
+              </Grid>
+            </Grid>
           </Grid>
           <Grid item xs={12}>
             <div className='flex items-center justify-between'>
@@ -412,7 +165,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                 color='secondary'
                 startIcon={<DirectionalIcon ltrIconClass='ri-list-view' rtlIconClass='ri-list-view' />}
               >
-                <Link href={getLocalizedUrl('/deeds/', locale)} className='flex'>
+                <Link href={getLocalizedUrl('/banks/', locale)} className='flex'>
                   {dictionary.global.previous}
                 </Link>
               </Button>
@@ -424,4 +177,4 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
   )
 }
 
-export default DeedDetails
+export default BankDetails
