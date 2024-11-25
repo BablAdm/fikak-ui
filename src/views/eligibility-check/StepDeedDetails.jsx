@@ -6,14 +6,13 @@ import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { styled } from '@mui/material/styles'
 
 // MUI Imports
 import TabContext from '@mui/lab/TabContext'
 import TabPanel from '@mui/lab/TabPanel'
-import Tab from '@mui/material/Tab'
-import FormControlLabel from '@mui/material/FormControlLabel'
 import Checkbox from '@mui/material/Checkbox'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import Tab from '@mui/material/Tab'
 
 // MUI Imports
 import Fab from '@mui/material/Fab'
@@ -28,19 +27,24 @@ import CustomTabList from '@core/components/mui/TabList'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-import { getDeedDetailsData, getUserLastDeed } from '@/services/eligibility-check/useDeedDetailsData'
+import { getDeedDetailsData, getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
 
 const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
 
+  const [createRequest, setCreateRequest] = useState(1)
   const [error, setErrorState] = useState(null)
 
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
-        const deedData = await getUserLastDeed('NEW')
+        const deedData = await getUserLastActiveDeed()
+
+        if (deedDetails && deedDetails.deed_number != null) {
+          setCreateRequest(0)
+        }
 
         setDeedDetails(deedData.message)
         setDeedId(deedDetails.deed_number)
@@ -79,7 +83,10 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
 
     // Fetch questions data on component mount
     const fetchData = async () => {
-      const result = await getDeedDetailsData(deedId)
+      // TODO : We should check case activeRequest exist and user change the deedId
+      // TODO : in this cas we should create a new request
+      // TODO : in the backend we should check if active request by current deed exist
+      const result = await getDeedDetailsData(deedId, createRequest)
 
       setDeedDetails(result.message)
     }

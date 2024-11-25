@@ -3,13 +3,12 @@ import { useParams } from 'next/navigation'
 
 // MUI Imports
 import { useTheme } from '@mui/material/styles'
-import Chip from '@mui/material/Chip'
 
 // Third-party Imports
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
 // Component Imports
-import { Menu, SubMenu, MenuItem, MenuSection } from '@menu/vertical-menu'
+import { Menu, MenuItem, SubMenu } from '@menu/vertical-menu'
 
 // import { GenerateVerticalMenu } from '@components/GenerateMenu'
 // Hook Imports
@@ -21,6 +20,9 @@ import StyledVerticalNavExpandIcon from '@menu/styles/vertical/StyledVerticalNav
 // Style Imports
 import menuItemStyles from '@core/styles/vertical/menuItemStyles'
 import menuSectionStyles from '@core/styles/vertical/menuSectionStyles'
+
+// Util Imports
+import { getLocalizedUrl } from '@/utils/i18n'
 
 const RenderExpandIcon = ({ open, transitionDuration }) => (
   <StyledVerticalNavExpandIcon open={open} transitionDuration={transitionDuration}>
@@ -62,15 +64,23 @@ const VerticalMenu = ({ dictionary, scrollMenu }) => {
         renderExpandedMenuItemIcon={{ icon: <i className='ri-circle-fill' /> }}
         menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
       >
-        <MenuItem icon={<i className='ri-checkbox-multiple-line' />} href='#'>
+        <MenuItem icon={<i className='ri-checkbox-multiple-line' />} href={getLocalizedUrl('deeds', locale)}>
           {dictionary['navigation'].deedsList}
         </MenuItem>
-        <MenuItem icon={<i className='ri-bank-line' />} href='#'>
+        <MenuItem icon={<i className='ri-bank-line' />} href={getLocalizedUrl('banks', locale)}>
           {dictionary['navigation'].bankAccountsList}
         </MenuItem>
-        <MenuItem icon={<i className='ri-bill-line' />} href='#'>
-          {dictionary['navigation'].requestsList}
-        </MenuItem>
+        <SubMenu label={dictionary['navigation'].requestsList} icon={<i className='ri-bill-line' />}>
+          <MenuItem icon={<i className='ri-checkbox-circle-fill' />} href={getLocalizedUrl('el-requests', locale)}>
+            {dictionary['navigation'].requestsEl}
+          </MenuItem>
+          <MenuItem icon={<i className='ri-pie-chart-2-line' />} href={getLocalizedUrl('split', locale)}>
+            {dictionary['navigation'].requestsSplit}
+          </MenuItem>
+          <MenuItem icon={<i className='ri-exchange-dollar-line' />} href={getLocalizedUrl('abl', locale)}>
+            {dictionary['navigation'].requestsABL}
+          </MenuItem>
+        </SubMenu>
       </Menu>
     </ScrollWrapper>
   )

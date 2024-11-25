@@ -1,9 +1,12 @@
 import frappeClient from '../frappeClient'
 
-export const getDeedDetailsData = async deedId => {
+export const getDeedDetailsData = async (deedId, createRequest) => {
   try {
     const response = await frappeClient.get(
-      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_deed_data?deed_id=' + deedId
+      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_deed_data?deed_id=' +
+        deedId +
+        '&create_request=' +
+        createRequest
     )
 
     return response.data
@@ -13,10 +16,10 @@ export const getDeedDetailsData = async deedId => {
   }
 }
 
-export const getUserLastDeed = async status => {
+export const getUserLastActiveDeed = async () => {
   try {
     const response = await frappeClient.get(
-      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_user_last_deed?status=' + status
+      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_user_last_active_deed'
     )
 
     return response.data
@@ -34,13 +37,46 @@ export const updateDeedRequestStep = async (deed_id, wizard_step) => {
         wizard_step: wizard_step
       }
     }
+
     debugger
+
     const response = await frappeClient.post(
       '/api/method/fikak_app.fikak_api.integrations_watheq_api.update_deed_doc',
       data
     )
 
     return response.data
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}
+
+export const getDeedList = async (filters, globalFilter, page, size, sorting) => {
+  try {
+    var response = null,
+      order_direction = '',
+      order_by = ''
+
+    if (sorting != null && sorting.length > 0) {
+      order_direction = sorting[0].desc ? -1 : 1
+      order_by = sorting[0].id
+    }
+
+    response = await frappeClient.get('api/method/fikak_app.fikak_api.deeds_api.get_deeds_list', {
+      params: {
+        offset: page,
+        page_size: size,
+        order_direction: order_direction,
+        order_by: order_by,
+        global_filter: globalFilter,
+        request_status_filter: filters.isEligible,
+        split_filter: filters.isSplit,
+        loan_filter: filters.isLoanBBA
+      }
+    })
+
+    return response.data.message
   } catch (error) {
     console.error(error)
     throw new Error(error)
