@@ -34,15 +34,16 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
     deedDetails: {}
   })
 
-  const [createRequest, setCreateRequest] = useState(true)
+  const [createRequest, setCreateRequest] = useState(1)
   const [error, setErrorState] = useState(null)
 
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
         const deedData = await getUserLastActiveDeed()
-        if (deedData != null) {
-          setCreateRequest(false)
+
+        if (deedDetails && deedDetails.deed_number != null) {
+          setCreateRequest(0)
         }
 
         setDeedDetails(deedData.message)

@@ -5,7 +5,7 @@ export const getDeedDetailsData = async (deedId, createRequest) => {
     const response = await frappeClient.get(
       '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_deed_data?deed_id=' +
         deedId +
-        '&create_request' +
+        '&create_request=' +
         createRequest
     )
 
