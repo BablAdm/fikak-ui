@@ -98,7 +98,7 @@ export const getDeedList = async (filters, globalFilter, page, size, sorting) =>
 
     let offset = page * size
 
-    response = await frappeClient.get('api/method/fikak_app.fikak_api.deeds_api.get_deeds_list', {
+    response = await frappeClient.get('/api/method/fikak_app.fikak_api.deeds_api.get_deeds_list', {
       params: {
         offset: offset,
         page_size: size,
