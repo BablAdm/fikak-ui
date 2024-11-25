@@ -1,3 +1,7 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+
 // MUI Imports
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -10,35 +14,68 @@ import classnames from 'classnames'
 // Component Imports
 import CustomAvatar from '@core/components/mui/Avatar'
 
-// Vars
-const data = [
-  {
-    title: 10,
-    subtitle: 'Deed',
-    icon: 'ri-building-4-line',
-    color: 'primary'
-  },
-  {
-    title: 2,
-    subtitle: 'Not Eligible',
-    icon: 'ri-forbid-line',
-    color: 'error'
-  },
-  {
-    title: 1,
-    subtitle: 'Split Mortgage',
-    icon: 'ri-pie-chart-2-line',
-    color: 'info'
-  },
-  {
-    title: '7',
-    subtitle: 'Asset-Backed Loan',
-    icon: 'ri-exchange-dollar-line',
-    color: 'success'
-  }
-]
+import Loader from '@core/components/loader'
+
+import { getDeedsStats } from '@/services/eligibility-check/useDeedDetailsData'
 
 const DeedListCards = () => {
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  const [deedStats, setDeedStats] = useState({
+    all_deeds_number: 0,
+    not_eligible: 0,
+    eligible_for_loan: 0,
+    eligible_for_split: 0,
+    pending: 0
+  })
+
+  useEffect(() => {
+    const fetchDeedStats = async () => {
+      try {
+        const response = await getDeedsStats()
+
+        setDeedStats(response)
+      } catch (error) {
+        console.log(error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchDeedStats()
+  }, [])
+
+  if (loading) return <Loader visible={loading} />
+
+  // Vars
+  const data = [
+    {
+      title: deedStats.all_deeds_number,
+      subtitle: 'Deed',
+      icon: 'ri-building-4-line',
+      color: 'primary'
+    },
+    {
+      title: deedStats.not_eligible,
+      subtitle: 'Not Eligible',
+      icon: 'ri-forbid-line',
+      color: 'error'
+    },
+    {
+      title: deedStats.eligible_for_split,
+      subtitle: 'Split Mortgage',
+      icon: 'ri-pie-chart-2-line',
+      color: 'info'
+    },
+    {
+      title: deedStats.eligible_for_loan,
+      subtitle: 'Asset-Backed Loan',
+      icon: 'ri-exchange-dollar-line',
+      color: 'success'
+    }
+  ]
+
   return (
     <Card>
       <CardContent>

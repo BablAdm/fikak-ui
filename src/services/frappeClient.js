@@ -4,9 +4,19 @@ import axios from 'axios'
 import Cookies from 'js-cookie'
 import { toast } from 'react-toastify'
 
+import { setupCache } from 'axios-cache-interceptor'
+
 const frappeClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_FRAPPE_BASE_URL, // Frappe base URL
   withCredentials: true // Send cookies to maintain Frappe session
+})
+
+// Apply the cache interceptor to the Axios instance
+setupCache(frappeClient, {
+  // Cache configuration options
+  ttl: 1000 * 60 * 5, // Time-to-live for cache entries (e.g., 5 minutes)
+  methods: ['get'] // Cache only GET requests by default
+  // Additional options can be configured as needed
 })
 
 // Add a request interceptor

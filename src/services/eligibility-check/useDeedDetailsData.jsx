@@ -34,6 +34,16 @@ export const getUserEligibilityCheckSteps = async (deed_id = null) => {
   }
 }
 
+export const getDeedsStats = async () => {
+  try {
+    const response = await frappeClient.get('/api/method/fikak_app.fikak_api.deeds_api.get_deeds_stats')
+
+    return response.data.message
+  } catch (error) {
+    throw new Error(error)
+  }
+}
+
 export const getUserLastActiveDeed = async (deed_id = null) => {
   try {
     const response = await frappeClient.get(
