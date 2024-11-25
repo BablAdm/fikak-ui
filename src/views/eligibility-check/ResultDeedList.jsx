@@ -99,7 +99,6 @@ const columnHelper = createColumnHelper()
 
 const ResultDeedList = ({ requestId }) => {
   // States
-  const [addDeedOpen, setAddDeedOpen] = useState(false)
   const [rowSelection, setRowSelection] = useState({})
   const [data, setData] = useState([]) //(...[tableData])
   // const [filteredData, setFilteredData] = useState(data)
@@ -109,7 +108,6 @@ const ResultDeedList = ({ requestId }) => {
   const [sorting, setSorting] = useState([]) // Sorting state
   const [globalFilter, setGlobalFilter] = useState('')
   const [filters, setFilters] = useState({})
-  const [pageIndex, setPageIndex] = useState(0) // Current page index
   const [pageSize, setPageSize] = useState(10) // Rows per page
   const [isLoading, setIsLoading] = useState(false) // Loading state
 
@@ -123,7 +121,6 @@ const ResultDeedList = ({ requestId }) => {
 
         const { data, meta } = response.message
 
-        console.log('data', response)
         setData(data)
         setTotal(meta.total_items) // Update total results
       }

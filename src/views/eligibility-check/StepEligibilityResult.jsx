@@ -1,11 +1,13 @@
 // React Imports
 import { useEffect, useState } from 'react'
+
 // MUI Imports
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
@@ -13,6 +15,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
 
 import ResultDeedList from './ResultDeedList'
+
 // Styled Component Imports
 
 const Content = styled(Typography, {
@@ -23,10 +26,19 @@ const Content = styled(Typography, {
   textAlign: 'center'
 }))
 
-const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedCheck, steps, dictionary }) => {
+const StepEligibilityResult = ({
+  activeStep,
+  handleNext,
+  handlePrev,
+  handleDeedCheck,
+  steps,
+  dictionary,
+  paramDeedId
+}) => {
   // States
   // const [eligibilityResult, setEligibilityResult] = useState(null)
   const [loading, setLoading] = useState(true)
+
   // const [split, setSplit] = useState(false)
   // const [loan, setLoan] = useState(false)
   const [requestId, setRequestID] = useState(null)
@@ -34,20 +46,15 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
   const fetchCurrentDeed = async () => {
     try {
       setLoading(true)
-      const deedData = await getUserLastActiveDeed()
+      const deedData = await getUserLastActiveDeed(paramDeedId)
       const currentDeed = deedData.message
       const requestId = currentDeed.request_id //'h9cscqkstp'
+
       setRequestID(requestId)
-      //const response = await getEligibilityResult(requestId)
-      //var resultData = response.message.data
-      //const { split_eligibility, loan_eligibility } = resultData
-      //setSplit(split_eligibility)
-      //setLoan(loan_eligibility)
-      //setEligibilityResult(resultData)
+
       setLoading(false)
     } catch (error) {
       console.log(error)
-      // setEligibilityResult([])
     } finally {
       setLoading(false) // Stop loading after data is fetched or an error occurs
     }
@@ -77,31 +84,10 @@ const StepEligibilityResult = ({ activeStep, handleNext, handlePrev, handleDeedC
               <CircularProgress />
             </Content>
           </Grid>
-          <ResultDeedList requestId={requestId}></ResultDeedList>
-          {/*<br></br>
-           <Grid item xs={12} hidden={split || loan}>
-            <Alert severity='error'> {dictionary.elStatus.notel}</Alert>
-          </Grid>
-          <Grid item xs={12} hidden={!split}>
-            <Alert severity='warning'>{dictionary.elStatus.el}</Alert>
-          </Grid>
-          <Grid item xs={12} hidden={!loan}>
-            <Alert severity='success'>{dictionary.elStatus.fullel} </Alert>
-          </Grid> */}
+          <ResultDeedList requestId={requestId} paramDeedId={paramDeedId}></ResultDeedList>
         </div>
       </Grid>
-      <Grid item xs={12}>
-        {/* Choos Services block */}
-
-        {/* <div className='flex gap-4 items-center '>
-          <Button variant='contained' disabled={!split} startIcon={<i className='ri-split-cells-horizontal' />}>
-            {dictionary.elStatus.split}
-          </Button>
-          <Button variant='contained' disabled={!loan} startIcon={<i className='ri-exchange-dollar-line' />}>
-            {dictionary.elStatus.loan}
-          </Button>
-        </div> */}
-      </Grid>
+      <Grid item xs={12}></Grid>
       <Grid item xs={10}>
         <div className='flex items-center justify-between'>
           <Button
