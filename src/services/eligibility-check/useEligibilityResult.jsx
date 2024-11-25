@@ -39,7 +39,6 @@ export const getEligibilityResult = async (requestId, filters, globalFilter, pag
 
 export const getEligibilityRequests = async requestId => {
   try {
-    debugger
     const response = await frappeClient.get(
       '/api/method/fikak_app.fikak_api.eligibility_request_api.get_eligiblity_request_list',
       {
