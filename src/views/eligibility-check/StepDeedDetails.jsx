@@ -34,12 +34,16 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
     deedDetails: {}
   })
 
+  const [createRequest, setCreateRequest] = useState(true)
   const [error, setErrorState] = useState(null)
 
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
         const deedData = await getUserLastActiveDeed()
+        if (deedData != null) {
+          setCreateRequest(false)
+        }
 
         setDeedDetails(deedData.message)
         setDeedId(deedDetails.deed_number)
@@ -78,7 +82,10 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
 
     // Fetch questions data on component mount
     const fetchData = async () => {
-      const result = await getDeedDetailsData(deedId)
+      // TODO : We should check case activeRequest exist and user change the deedId
+      // TODO : in this cas we should create a new request
+      // TODO : in the backend we should check if active request by current deed exist
+      const result = await getDeedDetailsData(deedId, createRequest)
 
       setDeedDetails(result.message)
     }

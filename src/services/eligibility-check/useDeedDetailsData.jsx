@@ -1,11 +1,12 @@
-import axios from 'axios'
-
 import frappeClient from '../frappeClient'
 
-export const getDeedDetailsData = async deedId => {
+export const getDeedDetailsData = async (deedId, createRequest) => {
   try {
     const response = await frappeClient.get(
-      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_deed_data?deed_id=' + deedId
+      '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_deed_data?deed_id=' +
+        deedId +
+        '&create_request' +
+        createRequest
     )
 
     return response.data
