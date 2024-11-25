@@ -230,7 +230,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   <Typography> {dictionary.deed.Informations}</Typography>
                 </div>
               </Grid>
-              <Grid item xs={12} md={4}>
+              <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.deed_status}
@@ -239,7 +239,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.deed_status}
                 />
               </Grid>
-              <Grid item xs={12} md={4}>
+              <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.deed_area}
@@ -248,37 +248,31 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.deed_area}
                 />
               </Grid>
-              <Grid item xs={12} md={4}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.deed_area_text}
-                  placeholder={dictionary.deed.deed_area_text}
-                  aria-readonly='true'
-                  value={deedDetails?.deed_area_text}
-                />
-              </Grid>
-
               <Grid item xs={12} md={3}>
                 <FormControlLabel
                   label={dictionary.deed.is_real_estate_constrained}
+                  disabled
                   control={<Checkbox defaultChecked={deedDetails?.is_real_estate_constrained} name='color-primary' />}
                 />
               </Grid>
               <Grid item xs={12} md={3}>
                 <FormControlLabel
                   label={dictionary.deed.is_real_estate_halted}
+                  disabled
                   control={<Checkbox defaultChecked={deedDetails?.is_real_estate_halted} name='color-primary' />}
                 />
               </Grid>
               <Grid item xs={12} md={3}>
                 <FormControlLabel
                   label={dictionary.deed.is_real_estate_testamented}
+                  disabled
                   control={<Checkbox defaultChecked={deedDetails?.is_real_estate_testamented} name='color-primary' />}
                 />
               </Grid>
               <Grid item xs={12} md={3}>
                 <FormControlLabel
                   label={dictionary.deed.is_real_estate_mortgaged}
+                  disabled
                   control={<Checkbox defaultChecked={deedDetails?.is_real_estate_mortgaged} name='color-primary' />}
                 />
               </Grid>
@@ -291,16 +285,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   <Typography> {dictionary.deed.deed_limite_sections_ns}</Typography>
                 </div>
               </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.north_limit_name}
-                  placeholder={dictionary.deed.north_limit_name}
-                  aria-readonly='true'
-                  value={deedDetails?.north_limit_name}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
+
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.north_limit_description}
@@ -309,7 +295,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.north_limit_description}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.north_limit_length}
@@ -318,25 +304,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.north_limit_length}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.north_limit_length_char}
-                  placeholder={dictionary.deed.north_limit_length_char}
-                  aria-readonly='true'
-                  value={deedDetails?.north_limit_length_char}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.south_limit_name}
-                  placeholder={dictionary.deed.south_limit_name}
-                  aria-readonly='true'
-                  value={deedDetails?.south_limit_name}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
+
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.south_limit_description}
@@ -345,7 +314,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.south_limit_description}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.south_limit_length}
@@ -354,30 +323,13 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.south_limit_length}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.south_limit_length_char}
-                  placeholder={dictionary.deed.south_limit_length_char}
-                  aria-readonly='true'
-                  value={deedDetails?.south_limit_length_char}
-                />
-              </Grid>
               <Grid item xs={12}>
                 <div className='mbe-5'>
                   <Typography> {dictionary.deed.deed_limite_sections_ew}</Typography>
                 </div>
               </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.east_limit_name}
-                  placeholder={dictionary.deed.east_limit_name}
-                  aria-readonly='true'
-                  value={deedDetails?.east_limit_name}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
+
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.east_limit_description}
@@ -386,7 +338,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.east_limit_description}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.east_limit_length}
@@ -395,25 +347,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.east_limit_length}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.east_limit_length_char}
-                  placeholder={dictionary.deed.east_limit_length_char}
-                  aria-readonly='true'
-                  value={deedDetails?.east_limit_length_char}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.west_limit_name}
-                  placeholder={dictionary.deed.west_limit_name}
-                  aria-readonly='true'
-                  value={deedDetails?.west_limit_name}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
+
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.west_limit_description}
@@ -422,22 +357,13 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value={deedDetails?.west_limit_description}
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={3}>
                 <TextField
                   fullWidth
                   label={dictionary.deed.west_limit_length}
                   placeholder={dictionary.deed.west_limit_length}
                   aria-readonly='true'
                   value={deedDetails?.west_limit_length}
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label={dictionary.deed.west_limit_length_char}
-                  placeholder={dictionary.deed.west_limit_length_char}
-                  aria-readonly='true'
-                  value={deedDetails?.west_limit_length_char}
                 />
               </Grid>
             </Grid>
@@ -459,6 +385,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
             variant='contained'
             color={activeStep === steps.length - 1 ? 'success' : 'primary'}
             onClick={handleNext}
+            disabled={deedDetails?.deed_number == null}
             endIcon={
               activeStep === steps.length - 1 ? (
                 <i className='ri-check-line' />

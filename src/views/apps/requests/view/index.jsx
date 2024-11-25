@@ -1,8 +1,13 @@
 'use client'
+
 // React Imports
 import { useEffect, useState } from 'react'
 
 // MUI IMports
+import Link from 'next/link'
+
+import { useParams } from 'next/navigation'
+
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -11,8 +16,6 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
 // Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
 // MUI Imports
 import TabContext from '@mui/lab/TabContext'
@@ -22,17 +25,19 @@ import FormControlLabel from '@mui/material/FormControlLabel'
 import Tab from '@mui/material/Tab'
 
 // Util Imports
+import CustomTabList from '@core/components/mui/TabList'
+
+import DirectionalIcon from '@components/DirectionalIcon'
+
 import { getLocalizedUrl } from '@/utils/i18n'
 
 // Component Imports
-import CustomTabList from '@core/components/mui/TabList'
 
 // MUI Imports
 
 // Component Imports
 
 // Component Imports
-import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData' // getDeedDetailsData,
 
@@ -43,6 +48,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
+
   // States
   const [value, setValue] = useState('1')
 
@@ -51,9 +57,9 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
-        debugger
-        //const result = await getDeedDetailsData(deedNumber)
+        $ //const result = await getDeedDetailsData(deedNumber)
         const result = await getUserLastActiveDeed()
+
         setDeedDetails(result.message)
         setDeedId(deedNumber)
       } catch (error) {

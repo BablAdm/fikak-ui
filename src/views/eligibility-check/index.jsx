@@ -27,7 +27,7 @@ import StepKYC from './stepKYC'
 
 import StepBankDetails from './StepBankDetails'
 
-import { getUserLastActiveDeed, updateDeedRequestStep } from '@/services/eligibility-check/useDeedDetailsData'
+import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
 
 const getStepContent = (steps, step, handleNext, handlePrev, dictionary) => {
   const Tag =
@@ -84,6 +84,8 @@ const EligibilityCheck = ({ dictionary }) => {
   })
 
   const [activeStep, setActiveStep] = useState(step)
+  const [maxStep, setMaxStep] = useState(0)
+  const [isKYCSubmitted, setIsKYCSubmitted] = useState(false)
 
   // Get the last context of user request ( last deed and wizard step)
   useEffect(() => {
@@ -96,6 +98,8 @@ const EligibilityCheck = ({ dictionary }) => {
 
         if (deedData?.message?.wizard_step) {
           setActiveStep(deedData.message.wizard_step)
+          setMaxStep(deedData.message.wizard_step)
+          setIsKYCSubmitted(deedData.message.is_kyc_submitted)
         }
       } catch (error) {
         console.log(error)
@@ -107,34 +111,39 @@ const EligibilityCheck = ({ dictionary }) => {
     fetchCurrentDeedData()
   }, [])
 
-  const moveDeedRequestToNextStep = async wizard_step => {
-    try {
-      const deedData = await updateDeedRequestStep(deedDetails.deed_number, wizard_step)
-    } catch (error) {
-      console.log(error)
-    } finally {
-      // setLoading(false) // Stop loading after data is fetched or an error occurs
-    }
-  }
-
   const handleNext = () => {
     if (activeStep !== steps.length - 1) {
       setActiveStep(activeStep + 1)
     } else {
       alert('Submitted..!!')
     }
-
-    var step = activeStep + 1
-
-    if (step > 2) {
-      // Update the deed request setup wizard status after step 2
-      moveDeedRequestToNextStep(step)
-    }
   }
 
   const handlePrev = () => {
     if (activeStep !== 0) {
       setActiveStep(activeStep - 1)
+    }
+  }
+
+  const handleSetActiveStep = step => {
+    if (maxStep) {
+      setActiveStep(step)
+
+      if (step <= maxStep + 1 || maxStep == 3) {
+        setActiveStep(step)
+      } else {
+        setActiveStep(maxStep + 1)
+      }
+    } else {
+      if (step <= 2) {
+        setActiveStep(step)
+      } else {
+        if (isKYCSubmitted) {
+          setActiveStep(2)
+        } else {
+          setActiveStep(1)
+        }
+      }
     }
   }
 
@@ -145,7 +154,7 @@ const EligibilityCheck = ({ dictionary }) => {
           <Stepper activeStep={activeStep} connector={<ConnectorHeight />} orientation='vertical'>
             {steps.map((step, index) => {
               return (
-                <Step key={index} onClick={() => setActiveStep(index)}>
+                <Step key={index} onClick={() => handleSetActiveStep(index)}>
                   <StepLabel className='p-0' StepIconComponent={StepperCustomDot}>
                     <div className='step-label cursor-pointer'>
                       <Typography className='step-number'>{`0${index + 1}`}</Typography>

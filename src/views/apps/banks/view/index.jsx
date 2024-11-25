@@ -1,8 +1,13 @@
 'use client'
+
 // React Imports
 import { useEffect, useState } from 'react'
 
 // MUI IMports
+import Link from 'next/link'
+
+import { useParams } from 'next/navigation'
+
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -11,12 +16,12 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
 // Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
 // MUI Imports
 
 // Util Imports
+import DirectionalIcon from '@components/DirectionalIcon'
+
 import { getLocalizedUrl } from '@/utils/i18n'
 
 // Component Imports
@@ -26,7 +31,6 @@ import { getLocalizedUrl } from '@/utils/i18n'
 // Component Imports
 
 // Component Imports
-import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getMyBankAccount } from '@/services/eligibility-check/useBankAuthorization'
 
@@ -37,6 +41,7 @@ const BankDetails = ({ bankDetailsId, dictionary }) => {
   const [bankDetails, setBankDetails] = useState({
     bankDetails: {}
   })
+
   const [bankId, setBankId] = useState(bankDetailsId)
 
   // Fetch data from the server
@@ -50,6 +55,7 @@ const BankDetails = ({ bankDetailsId, dictionary }) => {
       console.log('data', response)
 
       setBankDetails(data)
+
       // setTotal(meta.total_items) // Update total results
     } catch (error) {
       console.error('Error fetching data:', error)

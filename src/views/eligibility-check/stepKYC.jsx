@@ -102,6 +102,7 @@ const StepKYC = ({ activeStep, handleNext, handlePrev, steps, dictionary }) => {
             variant='contained'
             color={activeStep === steps.length - 1 ? 'success' : 'primary'}
             onClick={handleNext}
+            disabled={kycInfo.kyc_submission_id === null}
             endIcon={
               activeStep === steps.length - 1 ? (
                 <i className='ri-check-line' />

@@ -1,58 +1,67 @@
 // MUI Imports
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
 import Grid from '@mui/material/Grid'
+import Typography from '@mui/material/Typography'
+
+// Third-party Imports
+import classnames from 'classnames'
 
 // Component Imports
-import HorizontalWithSubtitle from '@components/card-statistics/HorizontalWithSubtitle'
+import CustomAvatar from '@core/components/mui/Avatar'
 
 // Vars
 const data = [
   {
-    title: 'Deed',
-    stats: '10',
-    avatarIcon: 'ri-building-4-line',
-    avatarColor: 'primary',
-    trend: 'positive',
-    trendNumber: '29%',
-    subtitle: 'Total Deed'
+    title: 10,
+    subtitle: 'Deed',
+    icon: 'ri-building-4-line'
   },
   {
-    title: 'Not Eligible',
-    stats: '2',
-    avatarIcon: 'ri-checkbox-circle-fill',
-    avatarColor: 'error',
-    trend: 'positive',
-    trendNumber: '18%',
-    subtitle: 'Last week analytics'
+    title: 2,
+    subtitle: 'Not Eligible',
+    icon: 'ri-checkbox-circle-fill'
   },
   {
-    title: 'Split Mortgage',
-    stats: '1',
-    avatarIcon: 'ri-pie-chart-2-line',
-    avatarColor: 'warning',
-    trend: 'negative',
-    trendNumber: '14%',
-    subtitle: 'Last week analytics'
+    title: 1,
+    subtitle: 'Split Mortgage',
+    icon: 'ri-pie-chart-2-line'
   },
   {
-    title: 'Asset-Backed Loan',
-    stats: '7',
-    avatarIcon: 'ri-exchange-dollar-line',
-    avatarColor: 'success',
-    trend: 'positive',
-    trendNumber: '42%',
-    subtitle: 'Last week analytics'
+    title: '7',
+    subtitle: 'Asset-Backed Loan',
+    icon: 'ri-exchange-dollar-line'
   }
 ]
 
 const DeedListCards = () => {
   return (
-    <Grid container spacing={6}>
-      {data.map((item, i) => (
-        <Grid key={i} item xs={12} sm={6} md={3}>
-          <HorizontalWithSubtitle {...item} />
+    <Card>
+      <CardContent>
+        <Grid container spacing={6}>
+          {data.map((item, index) => (
+            <Grid
+              item
+              xs={12}
+              sm={6}
+              md={3}
+              key={index}
+              className='sm:[&:nth-of-type(odd)>div]:pie-6 sm:[&:nth-of-type(odd)>div]:border-ie md:[&:not(:last-child)>div]:pie-6 md:[&:not(:last-child)>div]:border-ie'
+            >
+              <div className='flex justify-between'>
+                <div className='flex flex-col'>
+                  <Typography variant='h4'>{item.title}</Typography>
+                  <Typography>{item.subtitle}</Typography>
+                </div>
+                <CustomAvatar variant='rounded' size={42}>
+                  <i className={classnames('text-[26px]', item.icon)} />
+                </CustomAvatar>
+              </div>
+            </Grid>
+          ))}
         </Grid>
-      ))}
-    </Grid>
+      </CardContent>
+    </Card>
   )
 }
 
