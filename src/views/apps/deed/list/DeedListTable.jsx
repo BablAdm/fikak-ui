@@ -16,11 +16,13 @@ import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
+import { Tooltip } from '@mui/material'
+import Fab from '@mui/material/Fab'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+import Switch from '@mui/material/Switch'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -89,18 +91,12 @@ const DebouncedInput = ({ value: initialValue, onChange, debounce = 500, ...prop
 }
 
 // Vars
-const deedRoleObj = {
-  admin: { icon: 'ri-vip-crown-line', color: 'error' },
-  author: { icon: 'ri-computer-line', color: 'warning' },
-  editor: { icon: 'ri-edit-box-line', color: 'info' },
-  maintainer: { icon: 'ri-pie-chart-2-line', color: 'success' },
-  subscriber: { icon: 'ri-user-3-line', color: 'primary' }
-}
-
-const deedStatusObj = {
-  1: 'success',
-  0: 'warning',
-  null: 'secondary'
+const requestStatus = {
+  PENDING: 'secondary',
+  'Not Eligible': 'error',
+  'Eligible For Loan': 'success',
+  'Eligible For Split': 'info',
+  'Not Requested Yet': 'warning'
 }
 
 // Column Definitions
@@ -118,7 +114,6 @@ const DeedListTable = () => {
   const [sorting, setSorting] = useState([]) // Sorting state
   const [globalFilter, setGlobalFilter] = useState('')
   const [filters, setFilters] = useState({})
-  const [pageIndex, setPageIndex] = useState(0) // Current page index
   const [pageSize, setPageSize] = useState(10) // Rows per page
   const [isLoading, setIsLoading] = useState(false) // Loading state
 
@@ -127,11 +122,10 @@ const DeedListTable = () => {
     try {
       setIsLoading(true)
 
-      const response = await getDeedList(filters, globalFilter, pageIndex, pageSize, sorting)
+      const response = await getDeedList(filters, globalFilter, page, pageSize, sorting)
 
       const { data, meta } = response
 
-      console.log('data', response)
       setData(data)
       setTotal(meta.total_items) // Update total results
     } catch (error) {
@@ -185,74 +179,69 @@ const DeedListTable = () => {
         )
       },
       columnHelper.accessor('deed_number', {
-        header: 'Deed number / Serial',
+        header: 'Deed number',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
                 {row.original.deed_number}
               </Typography>
-              <Typography variant='body2'>{row.original.deed_serial} </Typography>
+            </div>
+          </div>
+        )
+      }),
+      columnHelper.accessor('deed_serial', {
+        header: 'Deed Serial',
+        cell: ({ row }) => (
+          <div className='flex items-center gap-3'>
+            <div className='flex flex-col'>
+              <Typography color='text.primary' className='font-medium'>
+                {row.original.deed_serial}
+              </Typography>
             </div>
           </div>
         )
       }),
       columnHelper.accessor('adress', {
-        header: 'City / Area ',
+        header: 'Adress',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.deed_city}
+                {row.original.deed_city} - {row.original.deed_region}
               </Typography>
-              <Typography variant='body2'> Deed area : {row.original.deed_area} m2</Typography>
             </div>
           </div>
         )
       }),
-      columnHelper.accessor('price', {
-        header: 'Last Price Registred',
+      columnHelper.accessor('area', {
+        header: 'Area',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.last_price_registred} SAR
+                {row.original.deed_area}
               </Typography>
-              <Typography variant='body2'> Bursa Equitiy Price : {row.original.bursa_price} SAR </Typography>
             </div>
           </div>
         )
       }),
-      columnHelper.accessor('deed_split', {
-        header: 'Split',
+      columnHelper.accessor('has_mortgage', {
+        header: 'Has Mortgage',
+        cell: ({ row }) => <Switch defaultChecked={row.original.is_real_estate_mortgaged} disabled color='success' />
+      }),
+      columnHelper.accessor('Status', {
+        header: 'Request Status',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Chip
                 variant='tonal'
-                label={deedStatusObj[row.original.split_eligibility]}
+                label={row.original.status}
                 size='small'
-                color={deedStatusObj[row.original.split_eligibility]}
+                color={requestStatus[row.original.status]}
                 className='capitalize'
               />
-              <Typography variant='body2'> Equity Percent : {row.original.equity_percent} %</Typography>
-            </div>
-          </div>
-        )
-      }),
-      columnHelper.accessor('loan_BBA', {
-        header: 'Loan BBA',
-        cell: ({ row }) => (
-          <div className='flex items-center gap-3'>
-            <div className='flex flex-col'>
-              <Chip
-                variant='tonal'
-                label={row.original.deed_status}
-                size='small'
-                color={deedStatusObj[row.original.deed_status]}
-                className='capitalize'
-              />
-              <Typography variant='body2'> Loan BBA : {row.original.loan_bba} SAR</Typography>
             </div>
           </div>
         )
@@ -261,28 +250,72 @@ const DeedListTable = () => {
       columnHelper.accessor('action', {
         header: 'Action',
         cell: ({ row }) => (
-          <div className='flex items-center gap-0.5'>
-            <IconButton size='small' onClick={() => setData(data?.filter(product => product.id !== row.original.id))}>
+          <div className='flex gap-4 items-center flex-wrap'>
+            {row.original.status === 'Eligible For Split' && (
+              <Tooltip title='Split Service' arrow>
+                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i className='ri-pie-chart-2-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
+            {row.original.status === 'Eligible For Loan' && (
+              <Tooltip title='Asset-Backed Loan Service' arrow>
+                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i className='ri-exchange-dollar-line' />
+                </Fab>
+              </Tooltip>
+            )}
+            {row.original.status === 'PENDING' && (
+              <Tooltip title='View Request' arrow>
+                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i className='ri-file-list-line' />
+                </Fab>
+              </Tooltip>
+            )}
+            {row.original.status === 'Not Eligible' && (
+              <Tooltip title='Not Eligible' arrow>
+                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i className='ri-forbid-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
+            {row.original.status === 'Not Requested Yet' && (
+              <Tooltip title='Add Request' arrow>
+                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i className='ri-file-add-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
+            <Tooltip title='Delete Deed' arrow>
+              <Fab
+                color='error'
+                aria-label='delete'
+                size='small'
+                onClick={() => setData(data?.filter(deed => deed.id !== row.original.id))}
+              >
+                <i className='ri-delete-bin-7-line' />
+              </Fab>
+            </Tooltip>
+            <Tooltip title='View Deed' arrow>
+              <Fab color='info' aria-label='view' size='small'>
+                <Link href={getLocalizedUrl('/deeds/view/' + row.original.deed_number, locale)} className='flex'>
+                  <i className='ri-eye-line' />
+                </Link>
+              </Fab>
+            </Tooltip>
+
+            {/* <IconButton size='small' onClick={() => setData(data?.filter(product => product.id !== row.original.id))}>
               <i className='ri-delete-bin-7-line text-textSecondary' />
             </IconButton>
-            <IconButton size='small'>
+
+            <CustomIconButton aria-label='capture screenshot' color='success' variant='contained'>
               <Link href={getLocalizedUrl('/deeds/view/' + row.original.deed_number, locale)} className='flex'>
                 <i className='ri-eye-line text-textSecondary' />
               </Link>
-            </IconButton>
-            <OptionMenu
-              iconClassName='text-textSecondary'
-              options={[
-                // {
-                //   text: 'Download',
-                //   icon: 'ri-download-line'
-                // },
-                {
-                  text: 'Request Eligibility',
-                  icon: 'ri-edit-box-line'
-                }
-              ]}
-            />
+            </CustomIconButton> */}
           </div>
         ),
         enableSorting: false
@@ -425,16 +458,12 @@ const DeedListTable = () => {
           className='border-bs'
           // count={table.getFilteredRowModel().rows.length}
           count={total} // Total results
-          // page={table.getState().pagination.pageIndex}
           //rowsPerPage={table.getState().pagination.pageSize}
           rowsPerPage={pageSize} // Rows per page
           page={page} // Current page
           SelectProps={{
             inputProps: { 'aria-label': 'rows per page' }
           }}
-          /*onPageChange={(_, page) => {
-            table.setPageIndex(page)
-          }}*/
           onPageChange={handlePageChange} // Handle page change
           /*onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}*/
           onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page

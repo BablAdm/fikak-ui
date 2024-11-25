@@ -28,29 +28,6 @@ export const getUserLastActiveDeed = async () => {
   }
 }
 
-export const updateDeedRequestStep = async (deed_id, wizard_step) => {
-  try {
-    const data = {
-      deed_id: deed_id,
-      updates: {
-        wizard_step: wizard_step
-      }
-    }
-
-    debugger
-
-    const response = await frappeClient.post(
-      '/api/method/fikak_app.fikak_api.integrations_watheq_api.update_deed_doc',
-      data
-    )
-
-    return response.data
-  } catch (error) {
-    console.error(error)
-    throw new Error(error)
-  }
-}
-
 export const getDeedList = async (filters, globalFilter, page, size, sorting) => {
   try {
     var response = null,
@@ -62,9 +39,11 @@ export const getDeedList = async (filters, globalFilter, page, size, sorting) =>
       order_by = sorting[0].id
     }
 
+    let offset = page * size
+
     response = await frappeClient.get('api/method/fikak_app.fikak_api.deeds_api.get_deeds_list', {
       params: {
-        offset: page,
+        offset: offset,
         page_size: size,
         order_direction: order_direction,
         order_by: order_by,

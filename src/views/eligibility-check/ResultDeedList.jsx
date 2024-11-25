@@ -3,22 +3,21 @@
 // React Imports
 import { useEffect, useMemo, useState } from 'react'
 
-// Next Imports
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import TableFilters from '@views/apps/deed/list/TableFilters'
 
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardHeader from '@mui/material/CardHeader'
+import Divider from '@mui/material/Divider'
 import Checkbox from '@mui/material/Checkbox'
 import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+import Tooltip from '@mui/material/Tooltip'
+import Fab from '@mui/material/Fab'
+import Button from '@mui/material/Button'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -36,20 +35,10 @@ import {
 } from '@tanstack/react-table'
 import classnames from 'classnames'
 
-import OptionMenu from '@core/components/option-menu'
-
 import tableStyles from '@core/styles/table.module.css'
 
 // Component Imports
 import { getEligibilityResult } from '@/services/eligibility-check/useEligibilityResult'
-
-// Util Imports
-import { getLocalizedUrl } from '@/utils/i18n'
-
-// Style Imports
-
-// Styled Components
-const Icon = styled('i')({})
 
 const fuzzyFilter = (row, columnId, value, addMeta) => {
   // Rank the item
@@ -84,18 +73,25 @@ const DebouncedInput = ({ value: initialValue, onChange, debounce = 500, ...prop
 }
 
 // Vars
-const deedRoleObj = {
-  admin: { icon: 'ri-vip-crown-line', color: 'error' },
-  author: { icon: 'ri-computer-line', color: 'warning' },
-  editor: { icon: 'ri-edit-box-line', color: 'info' },
-  maintainer: { icon: 'ri-pie-chart-2-line', color: 'success' },
-  subscriber: { icon: 'ri-user-3-line', color: 'primary' }
+
+const requestStatus = {
+  PENDING: 'secondary',
+  'Not Eligible': 'error',
+  'Eligible For Loan': 'success',
+  'Eligible For Split': 'info',
+  'Not Requested Yet': 'warning'
 }
 
-const deedStatusObj = {
-  1: 'success',
-  0: 'warning',
-  null: 'secondary'
+const styles = {
+  customFab: {
+    width: '30px',
+    height: '30px',
+    minHeight: '30px',
+    fontSize: '14px'
+  },
+  icon: {
+    fontSize: '16px'
+  }
 }
 
 // Column Definitions
@@ -123,8 +119,7 @@ const ResultDeedList = ({ requestId }) => {
       setIsLoading(true)
 
       if (requestId != null) {
-        debugger
-        const response = await getEligibilityResult(requestId)
+        const response = await getEligibilityResult(requestId, filters, globalFilter, page, pageSize, sorting)
 
         const { data, meta } = response.message
 
@@ -158,7 +153,6 @@ const ResultDeedList = ({ requestId }) => {
   }
 
   // Hooks
-  const { lang: locale } = useParams()
 
   const columns = useMemo(
     () => [
@@ -223,66 +217,57 @@ const ResultDeedList = ({ requestId }) => {
           </div>
         )
       }),
-      columnHelper.accessor('deed_split', {
-        header: 'Split',
+      columnHelper.accessor('Status', {
+        header: 'Request Status',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Chip
                 variant='tonal'
-                label={deedStatusObj[row.original.split_eligibility]}
+                label={row.original.status}
                 size='small'
-                color={deedStatusObj[row.original.split_eligibility]}
+                color={requestStatus[row.original.status]}
                 className='capitalize'
               />
-              <Typography variant='body2'> Equity Percent : {row.original.equity_percent} %</Typography>
             </div>
           </div>
         )
       }),
-      columnHelper.accessor('loan_BBA', {
-        header: 'Loan BBA',
-        cell: ({ row }) => (
-          <div className='flex items-center gap-3'>
-            <div className='flex flex-col'>
-              <Chip
-                variant='tonal'
-                label={row.original.deed_status}
-                size='small'
-                color={deedStatusObj[row.original.deed_status]}
-                className='capitalize'
-              />
-              <Typography variant='body2'> Loan BBA : {row.original.loan_bba} SAR</Typography>
-            </div>
-          </div>
-        )
-      }),
-
       columnHelper.accessor('action', {
         header: 'Action',
         cell: ({ row }) => (
-          <div className='flex items-center gap-0.5'>
-            <IconButton size='small' onClick={() => setData(data?.filter(product => product.id !== row.original.id))}>
-              <i className='ri-delete-bin-7-line text-textSecondary' />
-            </IconButton>
-            <IconButton size='small'>
-              <Link href={getLocalizedUrl('/deeds/view/' + row.original.deed_number, locale)} className='flex'>
-                <i className='ri-eye-line text-textSecondary' />
-              </Link>
-            </IconButton>
-            <OptionMenu
-              iconClassName='text-textSecondary'
-              options={[
-                // {
-                //   text: 'Download',
-                //   icon: 'ri-download-line'
-                // },
-                {
-                  text: 'Request Eligibility',
-                  icon: 'ri-edit-box-line'
-                }
-              ]}
-            />
+          <div className='flex gap-4 items-center flex-wrap'>
+            {row.original.status === 'Eligible For Split' && (
+              <Tooltip title='Split Service' arrow>
+                <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i style={styles.icon} className='ri-pie-chart-2-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
+            {row.original.status === 'Eligible For Loan' && (
+              <Tooltip title='Asset-Backed Loan Service' arrow>
+                <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i style={styles.icon} className='ri-exchange-dollar-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
+            {row.original.status === 'Not Eligible' && (
+              <Tooltip title='Not Eligible' arrow>
+                <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i style={styles.icon} className='ri-forbid-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
+            {row.original.status === 'Not Requested Yet' && (
+              <Tooltip title='Add Request' arrow>
+                <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i style={styles.icon} className='ri-file-add-line' />
+                </Fab>
+              </Tooltip>
+            )}
           </div>
         ),
         enableSorting: false
@@ -325,8 +310,30 @@ const ResultDeedList = ({ requestId }) => {
 
   return (
     <>
-      <Card>
-        <CardHeader title='Filters' className='pbe-4' />
+      <div>
+        <TableFilters setFilters={setFilters} />
+        <Divider />
+        <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
+          <Button
+            color='secondary'
+            variant='outlined'
+            startIcon={<i className='ri-upload-2-line' />}
+            className='max-sm:is-full'
+          >
+            Export
+          </Button>
+          <div className='flex items-center gap-x-4 max-sm:gap-y-4 flex-col max-sm:is-full sm:flex-row'>
+            <DebouncedInput
+              value={globalFilter ?? ''}
+              onChange={value => setGlobalFilter(String(value))}
+              placeholder='Search Deed'
+              className='max-sm:is-full'
+            />
+            <Button variant='contained' onClick={() => setAddDeedOpen(!addDeedOpen)} className='max-sm:is-full'>
+              Add New Deed
+            </Button>
+          </div>
+        </div>
 
         <div className='overflow-x-auto'>
           <table className={tableStyles.table}>
@@ -398,26 +405,19 @@ const ResultDeedList = ({ requestId }) => {
           </table>
         </div>
         <TablePagination
-          rowsPerPageOptions={[10, 25, 50]}
+          rowsPerPageOptions={[2, 4, 10, 25, 50]}
           component='div'
           className='border-bs'
-          // count={table.getFilteredRowModel().rows.length}
           count={total} // Total results
-          // page={table.getState().pagination.pageIndex}
-          //rowsPerPage={table.getState().pagination.pageSize}
           rowsPerPage={pageSize} // Rows per page
           page={page} // Current page
           SelectProps={{
             inputProps: { 'aria-label': 'rows per page' }
           }}
-          /*onPageChange={(_, page) => {
-            table.setPageIndex(page)
-          }}*/
           onPageChange={handlePageChange} // Handle page change
-          /*onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}*/
           onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
         />
-      </Card>
+      </div>
     </>
   )
 }

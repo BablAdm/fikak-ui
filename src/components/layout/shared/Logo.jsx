@@ -64,8 +64,12 @@ const Logo = ({ color }) => {
       {/* <MaterializeLogo /> */}
       <Image
         src='/images/pages/Logo-wite.png'
-        width={168}
-        height={70}
+        width={isHovered ? 168 : 40}
+        height={isHovered ? 70 : 20}
+        sx={{
+          transition: 'width 0.3s ease, height 0.3s ease',
+          marginBottom: '20px'
+        }}
         className='hidden md:block'
         alt='Screenshots of the dashboard project showing desktop version'
       />
