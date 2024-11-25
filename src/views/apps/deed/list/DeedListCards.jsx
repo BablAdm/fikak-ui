@@ -15,22 +15,26 @@ const data = [
   {
     title: 10,
     subtitle: 'Deed',
-    icon: 'ri-building-4-line'
+    icon: 'ri-building-4-line',
+    color: 'primary'
   },
   {
     title: 2,
     subtitle: 'Not Eligible',
-    icon: 'ri-checkbox-circle-fill'
+    icon: 'ri-forbid-line',
+    color: 'error'
   },
   {
     title: 1,
     subtitle: 'Split Mortgage',
-    icon: 'ri-pie-chart-2-line'
+    icon: 'ri-pie-chart-2-line',
+    color: 'info'
   },
   {
     title: '7',
     subtitle: 'Asset-Backed Loan',
-    icon: 'ri-exchange-dollar-line'
+    icon: 'ri-exchange-dollar-line',
+    color: 'success'
   }
 ]
 
@@ -53,7 +57,7 @@ const DeedListCards = () => {
                   <Typography variant='h4'>{item.title}</Typography>
                   <Typography>{item.subtitle}</Typography>
                 </div>
-                <CustomAvatar variant='rounded' size={42}>
+                <CustomAvatar color={item.color} variant='rounded' size={42}>
                   <i className={classnames('text-[26px]', item.icon)} />
                 </CustomAvatar>
               </div>

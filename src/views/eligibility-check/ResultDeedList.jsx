@@ -329,9 +329,6 @@ const ResultDeedList = ({ requestId }) => {
               placeholder='Search Deed'
               className='max-sm:is-full'
             />
-            <Button variant='contained' onClick={() => setAddDeedOpen(!addDeedOpen)} className='max-sm:is-full'>
-              Add New Deed
-            </Button>
           </div>
         </div>
 

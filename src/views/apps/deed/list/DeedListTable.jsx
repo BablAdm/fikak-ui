@@ -269,7 +269,12 @@ const DeedListTable = () => {
             {row.original.status === 'PENDING' && (
               <Tooltip title='View Request' arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
-                  <i className='ri-file-list-line' />
+                  <Link
+                    href={getLocalizedUrl('/eligibility-check?deed_id=' + row.original.deed_id, locale)}
+                    className='flex'
+                  >
+                    <i className='ri-file-list-line' />
+                  </Link>
                 </Fab>
               </Tooltip>
             )}
@@ -284,7 +289,12 @@ const DeedListTable = () => {
             {row.original.status === 'Not Requested Yet' && (
               <Tooltip title='Add Request' arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
-                  <i className='ri-file-add-line' />
+                  <Link
+                    href={getLocalizedUrl('/eligibility-check?deed_id=' + row.original.deed_id, locale)}
+                    className='flex'
+                  >
+                    <i className='ri-file-add-line' />
+                  </Link>
                 </Fab>
               </Tooltip>
             )}
