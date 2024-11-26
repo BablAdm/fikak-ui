@@ -14,6 +14,7 @@ import CardHeader from '@mui/material/CardHeader'
 import Checkbox from '@mui/material/Checkbox'
 import Fab from '@mui/material/Fab'
 import Tooltip from '@mui/material/Tooltip'
+import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
@@ -101,6 +102,13 @@ const steps = {
   2: 'Deed Details',
   3: 'Bank Details',
   4: 'Eligibility Result'
+// Vars
+const requestStatus = {
+  PENDING: 'secondary',
+  'Not Eligible': 'error',
+  'Eligible For Loan': 'success',
+  'Eligible For Split': 'info',
+  'Not Requested Yet': 'warning'
 }
 
 // Column Definitions
@@ -202,11 +210,35 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
       }),
       columnHelper.accessor('request_id', {
         header: 'Number Of Deeds',
+      columnHelper.accessor('request_deeds', {
+        header: 'Request Deed',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
                 {row.original.requested_deeds}
+                {row.original.requested_deeds.map((item, index) => (
+                  <div key={index} className='flex items-center justify-between gap-4 mlb-4'>
+                    <div className='flex flex-grow items-center gap-5'>
+                      <div className='flex-grow'>
+                        <Link href={getLocalizedUrl('/deeds/view/' + item.deed_name, locale)} className='flex'>
+                          <Typography className='font-medium' color='text.primary'>
+                            {item.deed_number}
+                          </Typography>
+                        </Link>
+                      </div>
+                      <div>
+                        <Chip
+                          variant='tonal'
+                          label={item.deed_status}
+                          size='small'
+                          color={requestStatus[item.deed_status]}
+                          className='capitalize'
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </Typography>
             </div>
           </div>
@@ -214,16 +246,21 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
       }),
       columnHelper.accessor('request_data', {
         header: 'Request Date ',
+      columnHelper.accessor('account_description', {
+        header: 'Request Date ',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
+                {row.original.submission_date}
                 {row.original.submission_date}
               </Typography>
             </div>
           </div>
         )
       }),
+      columnHelper.accessor('wizard_step', {
+        header: 'Wizard Step',
       columnHelper.accessor('wizard_step', {
         header: 'Wizard Step',
         cell: ({ row }) => (
