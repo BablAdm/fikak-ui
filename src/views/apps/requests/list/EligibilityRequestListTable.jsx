@@ -12,6 +12,8 @@ import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import Checkbox from '@mui/material/Checkbox'
+import Fab from '@mui/material/Fab'
+import Tooltip from '@mui/material/Tooltip'
 import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
@@ -86,12 +88,12 @@ const DebouncedInput = ({ value: initialValue, onChange, debounce = 500, ...prop
 }
 
 // Vars
-const requestStatus = {
-  PENDING: 'secondary',
-  'Not Eligible': 'error',
-  'Eligible For Loan': 'success',
-  'Eligible For Split': 'info',
-  'Not Requested Yet': 'warning'
+const steps = {
+  0: 'Personal Details',
+  1: 'KYC',
+  2: 'Deed Details',
+  3: 'Bank Details',
+  4: 'Eligibility Result'
 }
 
 // Column Definitions
@@ -122,9 +124,9 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
 
       const { data, meta } = response.message
 
-      console.log('data', response)
       setData(data)
       setTotal(data.length)
+
       // setTotal(meta.total_items) // Update total results
     } catch (error) {
       console.error('Error fetching data:', error)
@@ -179,40 +181,31 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
           />
         )
       },
-      columnHelper.accessor('request_deeds', {
-        header: 'Request Deed',
+      columnHelper.accessor('request_id', {
+        header: 'Request ID',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.requested_deeds.map((item, index) => (
-                  <div key={index} className='flex items-center justify-between gap-4 mlb-4'>
-                    <div className='flex flex-grow items-center gap-5'>
-                      <div className='flex-grow'>
-                        <Link href={getLocalizedUrl('/deeds/view/' + item.deed_name, locale)} className='flex'>
-                          <Typography className='font-medium' color='text.primary'>
-                            {item.deed_number}
-                          </Typography>
-                        </Link>
-                      </div>
-                      <div>
-                        <Chip
-                          variant='tonal'
-                          label={item.deed_status}
-                          size='small'
-                          color={requestStatus[item.deed_status]}
-                          className='capitalize'
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                {row.original.request_id}
               </Typography>
             </div>
           </div>
         )
       }),
-      columnHelper.accessor('account_description', {
+      columnHelper.accessor('request_id', {
+        header: 'Number Of Deeds',
+        cell: ({ row }) => (
+          <div className='flex items-center gap-3'>
+            <div className='flex flex-col'>
+              <Typography color='text.primary' className='font-medium'>
+                {row.original.requested_deeds}
+              </Typography>
+            </div>
+          </div>
+        )
+      }),
+      columnHelper.accessor('request_date', {
         header: 'Request Date ',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
@@ -230,7 +223,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.wizard_step}
+                {steps[row.original.wizard_step]}
               </Typography>
             </div>
           </div>
@@ -241,14 +234,16 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
         header: 'Action',
         cell: ({ row }) => (
           <div className='flex items-center gap-0.5'>
-            <IconButton size='small'>
-              <Link
-                href={getLocalizedUrl('/eligibility-check/?id_request=' + row.original.name, locale)}
-                className='flex'
-              >
-                <i className='ri-eye-line text-textSecondary' />
-              </Link>
-            </IconButton>
+            <Tooltip title='View Request' arrow>
+              <Fab color='secondary' aria-label='edit' size='small'>
+                <Link
+                  href={getLocalizedUrl('/eligibility-check?request_id=' + row.original.request_id, locale)}
+                  className='flex'
+                >
+                  <i className='ri-file-list-line' />
+                </Link>
+              </Fab>
+            </Tooltip>
           </div>
         ),
         enableSorting: false
@@ -402,6 +397,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
           }}
           //onPageChange={handlePageChange} // Handle page change
           onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
+
           //onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
         />
       </Card>

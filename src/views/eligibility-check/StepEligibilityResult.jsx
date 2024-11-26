@@ -12,7 +12,7 @@ import { styled } from '@mui/material/styles'
 import DirectionalIcon from '@components/DirectionalIcon'
 
 // Component Imports
-import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
+import { getUserEligibilityCheckSteps } from '@/services/eligibility-check/useDeedDetailsData'
 
 import ResultDeedList from './ResultDeedList'
 
@@ -33,7 +33,8 @@ const StepEligibilityResult = ({
   handleDeedCheck,
   steps,
   dictionary,
-  paramDeedId
+  paramDeedId,
+  paramRequestId
 }) => {
   // States
   // const [eligibilityResult, setEligibilityResult] = useState(null)
@@ -46,11 +47,15 @@ const StepEligibilityResult = ({
   const fetchCurrentDeed = async () => {
     try {
       setLoading(true)
-      const deedData = await getUserLastActiveDeed(paramDeedId)
-      const currentDeed = deedData.message
-      const requestId = currentDeed.request_id //'h9cscqkstp'
 
-      setRequestID(requestId)
+      if (paramRequestId) {
+        setRequestID(paramRequestId)
+      } else {
+        const deedData = await getUserEligibilityCheckSteps(paramDeedId, paramRequestId)
+        const currentDeed = deedData.message
+
+        setRequestID(currentDeed.request_id)
+      }
 
       setLoading(false)
     } catch (error) {

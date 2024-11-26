@@ -16,13 +16,14 @@ export const getDeedDetailsData = async (deedId, createRequest) => {
   }
 }
 
-export const getUserEligibilityCheckSteps = async (deed_id = null) => {
+export const getUserEligibilityCheckSteps = async (deed_id = null, request_id = null) => {
   try {
     const response = await frappeClient.get(
       '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_user_eligibility_check_steps',
       {
         params: {
-          deed_id: deed_id
+          deed_id: deed_id,
+          request_id: request_id
         }
       }
     )
@@ -44,13 +45,14 @@ export const getDeedsStats = async () => {
   }
 }
 
-export const getUserLastActiveDeed = async (deed_id = null) => {
+export const getUserLastActiveDeed = async (deed_id = null, request_id = null) => {
   try {
     const response = await frappeClient.get(
       '/api/method/fikak_app.fikak_api.integrations_watheq_api.get_user_last_active_deed',
       {
         params: {
-          deed_id: deed_id
+          deed_id: deed_id,
+          request_id: request_id
         }
       }
     )
