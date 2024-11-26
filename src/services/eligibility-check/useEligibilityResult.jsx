@@ -32,7 +32,6 @@ export const getEligibilityResult = async (requestId, filters, globalFilter, pag
 
     return response.data
   } catch (error) {
-    console.error(error)
     throw new Error(error)
   }
 }

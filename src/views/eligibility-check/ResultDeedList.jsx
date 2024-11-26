@@ -234,6 +234,14 @@ const ResultDeedList = ({ requestId }) => {
         header: 'Action',
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
+            {row.original.status === 'PENDING' && (
+              <Tooltip title='Pending' arrow>
+                <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <i style={styles.icon} className='ri-time-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
             {row.original.status === 'Eligible For Split' && (
               <Tooltip title='Split Service' arrow>
                 <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
