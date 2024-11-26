@@ -1,0 +1,200 @@
+'use client'
+
+// React Imports
+import { useEffect, useState } from 'react'
+
+import { useSearchParams } from 'next/navigation'
+
+// MUI Imports
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import Step from '@mui/material/Step'
+import StepConnector from '@mui/material/StepConnector'
+import StepLabel from '@mui/material/StepLabel'
+import Stepper from '@mui/material/Stepper'
+import Typography from '@mui/material/Typography'
+import { styled } from '@mui/material/styles'
+
+// Component Imports
+import StepperCustomDot from '@components/stepper-dot'
+
+import StepperWrapper from '@core/styles/stepper'
+
+import PaymentStep from './PaymentStep'
+import SplitServiceResult from './SplitServiceResult'
+import ConditionsAndTerms from './ConditionsAndTerms'
+import EvaluationStep from './EvaluationStep'
+
+// Styled Component Imports
+
+import EvaluationResultStep from './EvaluationResultStep'
+
+//import { getUserSplitServiceSteps } from '@/services/split-service-check/useDeedDetailsData'
+
+const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId) => {
+  const Tag =
+    step === 0
+      ? ConditionsAndTerms
+      : step === 1
+        ? EvaluationStep
+        : step === 2
+          ? PaymentStep
+          : step === 3
+            ? EvaluationResultStep
+            : SplitServiceResult
+
+  return (
+    <Tag
+      activeStep={step}
+      handleNext={handleNext}
+      handlePrev={handlePrev}
+      steps={steps}
+      dictionary={dictionary}
+      paramDeedId={deedId}
+    />
+  )
+}
+
+// Styled Components
+const ConnectorHeight = styled(StepConnector)(() => ({
+  '& .MuiStepConnector-line': {
+    minHeight: 20
+  }
+}))
+
+const SplitService = ({ dictionary }) => {
+  // Vars
+  const steps = [
+    {
+      title: dictionary.split_service.conditions_title,
+      subtitle: dictionary.split_service.conditions_sub_title
+    },
+    {
+      title: dictionary.split_service.evaluation_title,
+      subtitle: dictionary.split_service.evaluation_sub_title
+    },
+    {
+      title: dictionary.split_service.payment_title,
+      subtitle: dictionary.split_service.payment_sub_title
+    },
+    {
+      title: dictionary.split_service.evaluation_result,
+      subtitle: dictionary.split_service.evaluation_result_sub_title
+    },
+    {
+      title: dictionary.split_service.split_service_result_title,
+      subtitle: dictionary.split_service.split_service_result_sub_title
+    }
+  ]
+
+  // States
+  var step = 0
+
+  const [activeStep, setActiveStep] = useState(step)
+  const [maxStep, setMaxStep] = useState(0)
+  const [isKYCSubmitted, setIsKYCSubmitted] = useState(false)
+  const [deedId, setDeedId] = useState(null)
+
+  const searchParams = useSearchParams()
+
+  if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
+
+  // Get the last context of user request ( last deed and wizard step)
+  useEffect(() => {
+    const fetchCurrentDeedData = async () => {
+      try {
+        //debugger
+        // const deedData = await getUserSplitServiceSteps(deedId, requestId)
+        // if (deedData?.message?.wizard_step) {
+        //   setActiveStep(deedData.message.wizard_step)
+        //   setMaxStep(deedData.message.wizard_step)
+        // } else {
+        //   if (deedData?.message?.is_kyc_submitted) {
+        //     setActiveStep(2)
+        //   }
+        // }
+        // if (deedData?.message?.is_kyc_submitted) {
+        //   setIsKYCSubmitted(deedData.message.is_kyc_submitted)
+        // }
+      } catch (error) {
+        console.log(error)
+      } finally {
+        // setLoading(false) // Stop loading after data is fetched or an error occurs
+      }
+    }
+
+    fetchCurrentDeedData()
+  }, [])
+
+  const handleNext = () => {
+    if (activeStep !== steps.length - 1) {
+      setActiveStep(activeStep + 1)
+    } else {
+      alert('Submitted..!!')
+    }
+  }
+
+  const handlePrev = () => {
+    if (activeStep !== 0) {
+      setActiveStep(activeStep - 1)
+    }
+  }
+
+  const handleSetActiveStep = step => {
+    setActiveStep(step)
+
+    return
+
+    if (maxStep) {
+      setActiveStep(step)
+
+      if (step <= maxStep + 1 || maxStep == 3) {
+        setActiveStep(step)
+      } else {
+        setActiveStep(maxStep + 1)
+      }
+    } else {
+      if (step <= 2) {
+        setActiveStep(step)
+      } else {
+        if (isKYCSubmitted) {
+          setActiveStep(2)
+        } else {
+          setActiveStep(1)
+        }
+      }
+    }
+  }
+
+  return (
+    <Card className='flex flex-col lg:flex-row'>
+      <CardContent className='max-lg:border-be lg:border-ie lg:min-is-[300px]'>
+        <StepperWrapper className='bs-full'>
+          <Stepper activeStep={activeStep} connector={<ConnectorHeight />} orientation='vertical'>
+            {steps.map((step, index) => {
+              return (
+                <Step key={index} onClick={() => handleSetActiveStep(index)}>
+                  <StepLabel className='p-0' StepIconComponent={StepperCustomDot}>
+                    <div className='step-label cursor-pointer'>
+                      <Typography className='step-number'>{`0${index + 1}`}</Typography>
+                      <div>
+                        <Typography className='step-title'>{step.title}</Typography>
+                        <Typography className='step-subtitle'>{step.subtitle}</Typography>
+                      </div>
+                    </div>
+                  </StepLabel>
+                </Step>
+              )
+            })}
+          </Stepper>
+        </StepperWrapper>
+      </CardContent>
+
+      <CardContent className='flex-1 pbs-5'>
+        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary, deedId)}
+      </CardContent>
+    </Card>
+  )
+}
+
+export default SplitService

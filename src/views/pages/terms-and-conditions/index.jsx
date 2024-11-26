@@ -13,13 +13,13 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 
+import Loader from '@core/components/loader'
+
 import { getTermsAndConditions } from '@/services/terms_and_conditions/useGetTermsAndConditions'
 
 import { submitTermsAndConditions } from '@/services/terms_and_conditions/useSubmitTermsAndConditions'
 
 import { getLocalizedUrl } from '@/utils/i18n'
-
-import Loader from '@core/components/loader'
 
 const TermsAndConditions = () => {
   const [termsAndConditions, setTermsAndConditions] = useState({
@@ -85,7 +85,6 @@ const TermsAndConditions = () => {
                 {termsAndConditions.title}
               </Typography>
               <Box sx={{ marginBottom: '1.5rem' }}>
-                <Typography variant='h6'>{termsAndConditions.title}</Typography>
                 <Box sx={{ marginTop: '1rem' }} dangerouslySetInnerHTML={{ __html: termsAndConditions.conditions }} />
               </Box>
               {/* Agreement Form */}
