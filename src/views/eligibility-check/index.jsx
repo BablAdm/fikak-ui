@@ -31,7 +31,7 @@ import StepBankDetails from './StepBankDetails'
 
 import { getUserEligibilityCheckSteps } from '@/services/eligibility-check/useDeedDetailsData'
 
-const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId) => {
+const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId, requestId) => {
   const Tag =
     step === 0
       ? StepPersonalDetails
@@ -51,6 +51,7 @@ const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId)
       steps={steps}
       dictionary={dictionary}
       paramDeedId={deedId}
+      paramRequestId={requestId}
     />
   )
 }
@@ -94,16 +95,19 @@ const EligibilityCheck = ({ dictionary }) => {
   const [maxStep, setMaxStep] = useState(0)
   const [isKYCSubmitted, setIsKYCSubmitted] = useState(false)
   const [deedId, setDeedId] = useState(null)
+  const [requestId, setRequestID] = useState(null)
+
   const searchParams = useSearchParams()
 
   if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
+  if (!requestId && searchParams.get('request_id')) setRequestID(searchParams.get('request_id'))
 
   // Get the last context of user request ( last deed and wizard step)
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
         //debugger
-        const deedData = await getUserEligibilityCheckSteps(deedId)
+        const deedData = await getUserEligibilityCheckSteps(deedId, requestId)
 
         if (deedData?.message?.wizard_step) {
           setActiveStep(deedData.message.wizard_step)
@@ -188,7 +192,7 @@ const EligibilityCheck = ({ dictionary }) => {
       </CardContent>
 
       <CardContent className='flex-1 pbs-5'>
-        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary, deedId)}
+        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary, deedId, requestId)}
       </CardContent>
     </Card>
   )
