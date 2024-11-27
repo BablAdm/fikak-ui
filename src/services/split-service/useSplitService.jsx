@@ -15,3 +15,21 @@ export const submitEvaluationRequest = async deedId => {
     throw new Error(error)
   }
 }
+
+export const getSplitServiceStatus = async deedId => {
+  try {
+    const response = await frappeClient.get(
+      '/api/method/fikak_app.fikak_api.split_service_api.get_deed_split_service_status',
+      {
+        params: {
+          deed_id: deedId
+        }
+      }
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}

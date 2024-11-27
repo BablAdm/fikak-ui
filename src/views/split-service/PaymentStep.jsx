@@ -1,5 +1,92 @@
-const PaymentStep = () => {
-  return <div>PaymentStep</div>
+import { Grid } from '@mui/material'
+
+import Button from '@mui/material/Button'
+import CardContent from '@mui/material/CardContent'
+import Divider from '@mui/material/Divider'
+import Typography from '@mui/material/Typography'
+
+import HyperpayForm from '../hyperpay'
+import DirectionalIcon from '@/components/DirectionalIcon'
+import PaymentSuccess from './components/PaymentSuccess'
+
+const PaymentStep = ({
+  activeStep,
+  handleNext,
+  handlePrev,
+  steps,
+  dictionary,
+  paramDeedId,
+  setIsConditionSubmitted,
+  requestStatus,
+  isConditionSubmitted,
+  splitServiceRequest
+}) => {
+  return (
+    <Grid container spacing={6}>
+      <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
+        {!['Waiting For Payment', 'Pending'].includes(requestStatus) ? (
+          <PaymentSuccess />
+        ) : (
+          <HyperpayForm deed_id={paramDeedId} split_service_request={splitServiceRequest} />
+        )}
+      </Grid>
+      <Grid item xs={6}>
+        <Grid item md={12} lg={12}>
+          <CardContent className='flex flex-col gap-8 sm:p-8'>
+            <div className='flex flex-col gap-2'>
+              <Typography variant='h4'>Order Summary</Typography>
+              <Typography>It can help you manage and service orders before, during, and after fulfillment.</Typography>
+            </div>
+            <div className='flex flex-col gap-5'>
+              <div>
+                <div className='flex gap-2 items-center justify-between mbe-2'>
+                  <Typography>Subscription</Typography>
+                  <Typography color='text.primary' className='font-medium'>
+                    1000 SAR
+                  </Typography>
+                </div>
+                <Divider className='mlb-4' />
+                <div className='flex gap-2 items-center justify-between'>
+                  <Typography>Total</Typography>
+                  <Typography color='text.primary' className='font-medium'>
+                    1000 SAR
+                  </Typography>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Grid>
+      </Grid>
+      <Grid item xs={12}>
+        <div className='flex items-center justify-between'>
+          <Button
+            variant='outlined'
+            color='secondary'
+            disabled={activeStep === 0}
+            onClick={handlePrev}
+            startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
+          >
+            {dictionary.global.previous}
+          </Button>
+          <Button
+            variant='contained'
+            color={activeStep === steps.length - 1 ? 'success' : 'primary'}
+            onClick={handleNext}
+            disabled={['Pending', 'Waiting For Payment'].includes(requestStatus)}
+            endIcon={
+              activeStep === steps.length - 1 ? (
+                <i className='ri-check-line' />
+              ) : (
+                <DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />
+              )
+            }
+          >
+            {dictionary.global.next}
+          </Button>
+        </div>
+      </Grid>
+    </Grid>
+  )
 }
 
 export default PaymentStep

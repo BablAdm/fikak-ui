@@ -1,14 +1,44 @@
 import frappeClient from '../frappeClient'
 
-export const processPayment = async deedName => {
+export const getPaymentMethods = async () => {
   try {
     const response = await frappeClient.get(
-      'api/method/fikak_app.fikak_api.integration_hyperpay_api.initiate_widget_integration_payment',
+      'api/method/fikak_app.fikak_api.integration_hyperpay_api.get_payment_methods'
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}
+
+export const getPaymentStatus = async (deedId, checkoutId) => {
+  try {
+    const response = await frappeClient.get(
+      'api/method/fikak_app.fikak_api.integration_hyperpay_api.get_payment_status',
       {
         params: {
-          deed_name: deedName,
-          amount: 1000
+          deed_id: deedId,
+          checkout_id: checkoutId
         }
+      }
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}
+
+export const processPayment = async (deedId, split_service_request) => {
+  try {
+    const response = await frappeClient.post(
+      'api/method/fikak_app.fikak_api.integration_hyperpay_api.initiate_widget_integration_payment',
+      {
+        deed_id: deedId,
+        split_service_request: split_service_request
       }
     )
 

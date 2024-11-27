@@ -29,9 +29,20 @@ import EvaluationStep from './EvaluationStep'
 
 import EvaluationResultStep from './EvaluationResultStep'
 
-//import { getUserSplitServiceSteps } from '@/services/split-service-check/useDeedDetailsData'
+import { getSplitServiceStatus } from '@/services/split-service/useSplitService'
 
-const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId) => {
+const getStepContent = (
+  steps,
+  step,
+  handleNext,
+  handlePrev,
+  dictionary,
+  deedId,
+  setIsConditionSubmitted,
+  requestStatus,
+  isConditionSubmitted,
+  splitServiceRequest
+) => {
   const Tag =
     step === 0
       ? ConditionsAndTerms
@@ -51,6 +62,10 @@ const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId)
       steps={steps}
       dictionary={dictionary}
       paramDeedId={deedId}
+      setIsConditionSubmitted={setIsConditionSubmitted}
+      requestStatus={requestStatus}
+      isConditionSubmitted={isConditionSubmitted}
+      splitServiceRequest={splitServiceRequest}
     />
   )
 }
@@ -91,10 +106,10 @@ const SplitService = ({ dictionary }) => {
   var step = 0
 
   const [activeStep, setActiveStep] = useState(step)
-  const [maxStep, setMaxStep] = useState(0)
-  const [isKYCSubmitted, setIsKYCSubmitted] = useState(false)
+  const [isConditionSubmitted, setIsConditionSubmitted] = useState(false)
   const [deedId, setDeedId] = useState(null)
-
+  const [requestStatus, setRequestStatus] = useState(false)
+  const [splitServiceRequest, setSplitServiceRequest] = useState(null)
   const searchParams = useSearchParams()
 
   if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
@@ -103,19 +118,11 @@ const SplitService = ({ dictionary }) => {
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
-        //debugger
-        // const deedData = await getUserSplitServiceSteps(deedId, requestId)
-        // if (deedData?.message?.wizard_step) {
-        //   setActiveStep(deedData.message.wizard_step)
-        //   setMaxStep(deedData.message.wizard_step)
-        // } else {
-        //   if (deedData?.message?.is_kyc_submitted) {
-        //     setActiveStep(2)
-        //   }
-        // }
-        // if (deedData?.message?.is_kyc_submitted) {
-        //   setIsKYCSubmitted(deedData.message.is_kyc_submitted)
-        // }
+        const response = await getSplitServiceStatus(deedId)
+        const status = response.message.data
+
+        setRequestStatus(status.split_service_status)
+        setSplitServiceRequest(status.split_service_request)
       } catch (error) {
         console.log(error)
       } finally {
@@ -141,29 +148,27 @@ const SplitService = ({ dictionary }) => {
   }
 
   const handleSetActiveStep = step => {
-    setActiveStep(step)
+    if (!isConditionSubmitted) {
+      setActiveStep(0)
 
-    return
-
-    if (maxStep) {
-      setActiveStep(step)
-
-      if (step <= maxStep + 1 || maxStep == 3) {
-        setActiveStep(step)
-      } else {
-        setActiveStep(maxStep + 1)
-      }
-    } else {
-      if (step <= 2) {
-        setActiveStep(step)
-      } else {
-        if (isKYCSubmitted) {
-          setActiveStep(2)
-        } else {
-          setActiveStep(1)
-        }
-      }
+      return
     }
+
+    if (step > 1 && requestStatus === false) {
+      return
+    }
+
+    console.log(requestStatus, step)
+
+    if (step > 2 && requestStatus !== 'Paid') {
+      return
+    }
+
+    if (step > 3 && !['Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus)) {
+      return
+    }
+
+    setActiveStep(step)
   }
 
   return (
@@ -191,7 +196,18 @@ const SplitService = ({ dictionary }) => {
       </CardContent>
 
       <CardContent className='flex-1 pbs-5'>
-        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary, deedId)}
+        {getStepContent(
+          steps,
+          activeStep,
+          handleNext,
+          handlePrev,
+          dictionary,
+          deedId,
+          setIsConditionSubmitted,
+          requestStatus,
+          isConditionSubmitted,
+          splitServiceRequest
+        )}
       </CardContent>
     </Card>
   )
