@@ -3,17 +3,15 @@
 // MUI Imports
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
+
 // MUI Imports
 
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
+
 // Component Imports
 
-// import CopyPastPayment from './CopyPast'
-import CopyPastPaymentFixed from './CopyPastFixed'
-//import dynamic from 'next/dynamic'
-//const CopyPastPaymentFixed = dynamic(() => import('./payment'), { ssr: false })
-//const Payment = dynamic(() => import('./payment'), { ssr: false })
+import CopyPastPayment from './CopyPast'
 
 const HyperpayForm = ({ deedName }) => {
   return (
@@ -29,8 +27,7 @@ const HyperpayForm = ({ deedName }) => {
           </Grid>
 
           <Grid item xs={12} ssr='false'>
-            {/* <CopyPastPayment deedName={deedName}></CopyPastPayment> */}
-            <CopyPastPaymentFixed id={deedName}></CopyPastPaymentFixed>
+            <CopyPastPayment id={deedName}></CopyPastPayment>
           </Grid>
         </Grid>
       </CardContent>
