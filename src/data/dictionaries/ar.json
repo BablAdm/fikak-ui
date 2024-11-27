@@ -11,6 +11,23 @@
     "id_start_digit_error": "يجب أن يبدأ رقم الهوية الوطنية بالرقم 1 أو أن يبدأ رقم الإقامة بالرقم 2.",
     "deed_number_length_error": "يجب أن يكون رقم الصك مكونًا من 12 رقمًا بالضبط"
   },
+  "split_service": {
+    "conditions_title": "الشروط والأحكام",
+    "conditions_sub_title": "اقرأ الشروط جيدًا",
+    "evaluation_title": "التقييم",
+    "evaluation_sub_title": "أدخل المعلومات المطلوبة",
+    "payment_title": "الدفع",
+    "payment_sub_title": "أدخل بيانات الدفع",
+    "evaluation_result": "نتيجة التقييم",
+    "evaluation_result_sub_title": "راجع نتيجة التقييم",
+    "split_service_result_title": "نتيجة التقسيم",
+    "split_service_result_sub_title": "راجع النتيجة النهائية",
+    "evaluation": {
+      "agree": "يرجى التأكيد قبل المتابعة",
+      "payment_button": "إذهب للدفع",
+      "message": "شكرًا لاهتمامك بخدماتنا. لمواصلة الإجراءات، من الضروري البدء في تقييم صكك للتأكد من أنه يلبي المعايير المطلوبة. يعد هذا التقييم خطوة أساسية في العملية ويترتب عليه تكلفة قدرها 1000 ريال سعودي. إذا كنت توافق على المتابعة، يرجى تأكيد البدء في التقييم"
+    }
+  },
   "elgibilityCheck": "التحقق من الأهلية",
   "global": {
     "logout": "تسجيل الخروج",

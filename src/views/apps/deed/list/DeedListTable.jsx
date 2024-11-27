@@ -254,7 +254,12 @@ const DeedListTable = () => {
             {row.original.status === 'Eligible For Split' && (
               <Tooltip title='Split Service' arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
-                  <i className='ri-pie-chart-2-line' />
+                  <Link
+                    href={getLocalizedUrl('/split-service?deed_id=' + row.original.deed_id, locale)}
+                    className='flex'
+                  >
+                    <i className='ri-pie-chart-2-line' />
+                  </Link>
                 </Fab>
               </Tooltip>
             )}

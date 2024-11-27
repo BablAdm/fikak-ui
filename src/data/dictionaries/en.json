@@ -11,6 +11,23 @@
     "id_start_digit_error": "National ID must start with 1 or Iqama ID must start with 2.",
     "deed_number_length_error": "Deed number must be exactly 12 digits."
   },
+  "split_service": {
+    "conditions_title": "Conditions & Terms",
+    "conditions_sub_title": "Read terms carefully",
+    "evaluation_title": "Evaluation",
+    "evaluation_sub_title": "Provide information required",
+    "payment_title": "Payment",
+    "payment_sub_title": "Enter payment details",
+    "evaluation_result": "Evaluation Result",
+    "evaluation_result_sub_title": "Review evaluation result",
+    "split_service_result_title": "Split Result",
+    "split_service_result_sub_title": "Review final result",
+    "evaluation": {
+      "agree": "Please confirm before proceeding",
+      "payment_button": "proceed to payment",
+      "message": "Thank you for your interest in our services. To proceed further, it is necessary to initiate an evaluation of your deed to ensure it meets the required criteria. This evaluation is an essential step in the process and involves a cost of 1,000 SAR. If you agree to proceed, please confirm to start the evaluation"
+    }
+  },
   "elgibilityCheck": "Eligibility Check",
   "global": {
     "logout": "Logout",
