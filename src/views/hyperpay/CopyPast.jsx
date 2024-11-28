@@ -4,19 +4,35 @@
 import { useEffect, useState } from 'react'
 
 // Component Imports
-import { processPayment } from '@/services/payments/useHyperpay'
+import { processPayment, getPaymentMethods } from '@/services/payments/useHyperpay'
 
-const CopyPastPayment = () => {
+const CopyPastPayment = ({ deed_id, split_service_request }) => {
   const [isLoaded, setIsLoaded] = useState(false)
+  const [paymentMethods, setPaymentMethods] = useState('')
+  const [callback, setCallback] = useState('')
+
+  const baseUrl = `${window.location.origin}`
+  const language = typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : null
+
+  console.log('baseUrl', baseUrl, 'language', language)
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const deedName = 'test'
-        const response = await processPayment(deedName)
-        const { id, integrity } = response.message.data
+        const response = await processPayment(deed_id, split_service_request)
+        const { id, integrity, callbackUrl } = response.message.data
+
+        console.log('id', id, callbackUrl)
 
         if (id) {
+          setCallback(baseUrl + '/ar/' + callbackUrl)
+          console.log('callbackUrl', baseUrl + '/ar/' + callbackUrl)
+          const response = await getPaymentMethods()
+
+          const paymentMethods = response.message.data.map(method => method.method_code).join(' ')
+
+          setPaymentMethods(paymentMethods)
+
           // Dynamically load the payment widget script
           const script = document.createElement('script')
 
@@ -51,9 +67,9 @@ const CopyPastPayment = () => {
     <div>
       {isLoaded ? (
         <form
-          action='http://localhost:3000/' // Replace with your actual endpoint
+          action={callback} // Replace with your actual endpoint
           className='paymentWidgets'
-          data-brands='VISA MASTER AMEX'
+          data-brands={paymentMethods}
         ></form>
       ) : (
         <p>Loading payment widget...</p>

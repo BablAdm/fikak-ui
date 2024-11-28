@@ -20,7 +20,6 @@ import { getDeedsStats } from '@/services/eligibility-check/useDeedDetailsData'
 
 const DeedListCards = () => {
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
 
   const [deedStats, setDeedStats] = useState({
     all_deeds_number: 0,

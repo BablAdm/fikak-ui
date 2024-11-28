@@ -13,25 +13,21 @@ import Typography from '@mui/material/Typography'
 
 import CopyPastPayment from './CopyPast'
 
-const HyperpayForm = ({ deedName }) => {
+const HyperpayForm = ({ deed_id, split_service_request }) => {
   return (
-    <Card className='flex flex-col lg:flex-row'>
-      <CardContent className='flex-1 pbs-5'>
-        <Grid container spacing={6}>
-          <Grid item xs={12}>
-            <div className='mbe-5'>
-              <Typography variant='h4' className='mbe-1'>
-                <i className='ri-bank-line text-[28px]'></i> Complete Your Payment
-              </Typography>
-            </div>
-          </Grid>
+    <Grid container spacing={6}>
+      <Grid item xs={12}>
+        <div className='mbe-5'>
+          <Typography variant='h4' className='mbe-1'>
+            <i className='ri-bank-line text-[28px]'></i> Complete Your Payment
+          </Typography>
+        </div>
+      </Grid>
 
-          <Grid item xs={12} ssr='false'>
-            <CopyPastPayment id={deedName}></CopyPastPayment>
-          </Grid>
-        </Grid>
-      </CardContent>
-    </Card>
+      <Grid item xs={12} ssr='false'>
+        <CopyPastPayment deed_id={deed_id} split_service_request={split_service_request}></CopyPastPayment>
+      </Grid>
+    </Grid>
   )
 }
 
