@@ -15,11 +15,13 @@ import Checkbox from '@mui/material/Checkbox'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+
+import Fab from '@mui/material/Fab'
+import Tooltip from '@mui/material/Tooltip'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -121,6 +123,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
       console.log('data', response)
       setData(data)
       setTotal(data.length)
+
       // setTotal(meta.total_items) // Update total results
     } catch (error) {
       console.error('Error fetching data:', error)
@@ -216,30 +219,16 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
         header: dictionary.deedList.action,
         cell: ({ row }) => (
           <div className='flex items-center gap-0.5'>
-            {/* <IconButton size='small' onClick={() => setData(data?.filter(product => product.id !== row.original.id))}>
-              <i className='ri-delete-bin-7-line text-textSecondary' />
-            </IconButton> */}
-            <IconButton size='small'>
-              <Link
-                href={getLocalizedUrl('/banks/view/' + row.original.bank_account_details_id, locale)}
-                className='flex'
-              >
-                <i className='ri-eye-line text-textSecondary' />
-              </Link>
-            </IconButton>
-            {/* <OptionMenu
-              iconClassName='text-textSecondary'
-              options={[
-                // {
-                //   text: 'Download',
-                //   icon: 'ri-download-line'
-                // },
-                {
-                  text: 'Request Eligibility',
-                  icon: 'ri-edit-box-line'
-                }
-              ]}
-            /> */}
+            <Tooltip title='View Bnak Details' arrow>
+              <Fab color='secondary' aria-label='edit' size='small'>
+                <Link
+                  href={getLocalizedUrl('/banks/view/' + row.original.bank_account_details_id, locale)}
+                  className='flex'
+                >
+                  <i className='ri-eye-line' />
+                </Link>
+              </Fab>
+            </Tooltip>
           </div>
         ),
         enableSorting: false
@@ -393,6 +382,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
           }}
           //onPageChange={handlePageChange} // Handle page change
           onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
+
           //onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
         />
       </Card>

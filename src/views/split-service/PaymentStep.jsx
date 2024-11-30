@@ -22,7 +22,12 @@ const PaymentStep = ({
   splitServiceRequest
 }) => {
   return (
-    <Grid container spacing={6}>
+    <Grid container>
+      <Grid item xs={12} className='flex flex-col gap-6'>
+        <Typography variant='h4' className='mbe-1'>
+          <i className='ri-secure-payment-fill text-[28px]'></i> {dictionary.split_service.payment_title}
+        </Typography>
+      </Grid>
       <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
         {!['Waiting For Payment', 'Pending'].includes(requestStatus) ? (
           <PaymentSuccess />
