@@ -51,9 +51,9 @@ const TableFilters = ({ setFilters, dictionary }) => {
               id='select-isEligible'
               value={isEligible}
               onChange={e => setIsEligible(e.target.value)}
-              label='Eligibility Request Status'
+              label={dictionary.deedList.eligibility_request_status}
               labelId='isEligible-select'
-              inputProps={{ placeholder: 'Eligibility Request Status' }}
+              inputProps={{ placeholder: dictionary.deedList.eligibility_request_status }}
             >
               <MenuItem value=''>{dictionary.deedList.all_status}</MenuItem>
               <MenuItem value='NEW'>{dictionary.deedList.no_requested_yet}</MenuItem>
