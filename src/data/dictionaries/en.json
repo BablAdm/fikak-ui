@@ -425,5 +425,14 @@
     "request_date": "Request Date",
     "wizard_step": "Wizard Step",
     "search_eligibility_request": "Search Eligibility Request"
+  },
+  "elresult": {
+    "deed_number": "Deed / Serial",
+    "adress": "City / Area",
+    "price": "Deed / Bursa Price",
+    "possible_loan": "Max Possible Loan",
+    "Equity": "Equity",
+    "Status": "Request Status",
+    "action": "Action"
   }
 }
