@@ -9,19 +9,18 @@ import { useParams } from 'next/navigation'
 import TableFilters from '@views/apps/deed/list/TableFilters'
 
 // MUI Imports
-import Divider from '@mui/material/Divider'
+import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
 import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
+import Divider from '@mui/material/Divider'
+import Fab from '@mui/material/Fab'
 import Grid from '@mui/material/Grid'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
 import Tooltip from '@mui/material/Tooltip'
-import Fab from '@mui/material/Fab'
-import Button from '@mui/material/Button'
-
 import LinearProgress from '@mui/material/LinearProgress'
 
 // Third-party Imports
@@ -104,7 +103,7 @@ const styles = {
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-const ResultDeedList = ({ requestId }) => {
+const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
   // States
   const [rowSelection, setRowSelection] = useState({})
   const [data, setData] = useState([]) //(...[tableData])
@@ -368,7 +367,7 @@ const ResultDeedList = ({ requestId }) => {
   return (
     <>
       <div>
-        <TableFilters setFilters={setFilters} />
+        <TableFilters setFilters={setFilters} dictionary={dictionary} />
         <Divider />
         <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
           <Button

@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 
 // MUI Imports
+import { Tooltip } from '@mui/material'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
@@ -15,14 +16,13 @@ import Checkbox from '@mui/material/Checkbox'
 import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
-import Grid from '@mui/material/Grid'
-import { Tooltip } from '@mui/material'
 import Fab from '@mui/material/Fab'
+import Grid from '@mui/material/Grid'
+import Switch from '@mui/material/Switch'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
-import Switch from '@mui/material/Switch'
 import tableStyles from '@core/styles/table.module.css'
 
 // Third-party Imports
@@ -99,7 +99,7 @@ const requestStatus = {
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-const DeedListTable = () => {
+const DeedListTable = ({ dictionary }) => {
   // States
   const [addDeedOpen, setAddDeedOpen] = useState(false)
   const [rowSelection, setRowSelection] = useState({})
@@ -176,7 +176,7 @@ const DeedListTable = () => {
         )
       },
       columnHelper.accessor('deed_number', {
-        header: 'Deed number',
+        header: dictionary.deed.deed_number,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -188,7 +188,7 @@ const DeedListTable = () => {
         )
       }),
       columnHelper.accessor('deed_serial', {
-        header: 'Deed Serial',
+        header: dictionary.deed.deed_serial,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -200,7 +200,7 @@ const DeedListTable = () => {
         )
       }),
       columnHelper.accessor('adress', {
-        header: 'Adress',
+        header: dictionary.deedList.adress,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -212,7 +212,7 @@ const DeedListTable = () => {
         )
       }),
       columnHelper.accessor('area', {
-        header: 'Area',
+        header: dictionary.deed.deed_area,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -224,11 +224,11 @@ const DeedListTable = () => {
         )
       }),
       columnHelper.accessor('has_mortgage', {
-        header: 'Has Mortgage',
+        header: dictionary.deedList.has_mortgage,
         cell: ({ row }) => <Switch defaultChecked={row.original.is_real_estate_mortgaged} disabled color='success' />
       }),
       columnHelper.accessor('Status', {
-        header: 'Request Status',
+        header: dictionary.deedList.Status,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -245,11 +245,11 @@ const DeedListTable = () => {
       }),
 
       columnHelper.accessor('action', {
-        header: 'Action',
+        header: dictionary.deedList.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
             {row.original.status === 'Eligible For Split' && (
-              <Tooltip title='Split Service' arrow>
+              <Tooltip title={dictionary.deedList.split_service} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
                     href={getLocalizedUrl('/split-service?deed_id=' + row.original.deed_id, locale)}
@@ -262,14 +262,14 @@ const DeedListTable = () => {
             )}
 
             {row.original.status === 'Eligible For Loan' && (
-              <Tooltip title='Asset-Backed Loan Service' arrow>
+              <Tooltip title={dictionary.deedList.a_b_l} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <i className='ri-exchange-dollar-line' />
                 </Fab>
               </Tooltip>
             )}
             {row.original.status === 'PENDING' && (
-              <Tooltip title='View Request' arrow>
+              <Tooltip title={dictionary.deedList.view_request} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
                     href={getLocalizedUrl('/eligibility-check?deed_id=' + row.original.deed_id, locale)}
@@ -281,7 +281,7 @@ const DeedListTable = () => {
               </Tooltip>
             )}
             {row.original.status === 'Not Eligible' && (
-              <Tooltip title='Not Eligible' arrow>
+              <Tooltip title={dictionary.deedList.not_eligible} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <i className='ri-forbid-line' />
                 </Fab>
@@ -289,7 +289,7 @@ const DeedListTable = () => {
             )}
 
             {row.original.status === 'Not Requested Yet' && (
-              <Tooltip title='Add Request' arrow>
+              <Tooltip title={dictionary.deedList.add_request} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
                     href={getLocalizedUrl('/eligibility-check?deed_id=' + row.original.deed_id, locale)}
@@ -301,7 +301,7 @@ const DeedListTable = () => {
               </Tooltip>
             )}
 
-            <Tooltip title='Delete Deed' arrow>
+            <Tooltip title={dictionary.deedList.delete_deed} arrow>
               <Fab
                 color='error'
                 aria-label='delete'
@@ -311,7 +311,7 @@ const DeedListTable = () => {
                 <i className='ri-delete-bin-7-line' />
               </Fab>
             </Tooltip>
-            <Tooltip title='View Deed' arrow>
+            <Tooltip title={dictionary.deedList.view_deed} arrow>
               <Fab color='info' aria-label='view' size='small'>
                 <Link href={getLocalizedUrl('/deeds/view/' + row.original.deed_number, locale)} className='flex'>
                   <i className='ri-eye-line' />
@@ -371,8 +371,8 @@ const DeedListTable = () => {
   return (
     <>
       <Card>
-        <CardHeader title='Filters' className='pbe-4' />
-        <TableFilters setFilters={setFilters} />
+        <CardHeader title={dictionary.deedList.filters} className='pbe-4' />
+        <TableFilters setFilters={setFilters} dictionary={dictionary} />
         <Divider />
         <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
           <Button
@@ -381,17 +381,17 @@ const DeedListTable = () => {
             startIcon={<i className='ri-upload-2-line' />}
             className='max-sm:is-full'
           >
-            Export
+            {dictionary.deedList.export}
           </Button>
           <div className='flex items-center gap-x-4 max-sm:gap-y-4 flex-col max-sm:is-full sm:flex-row'>
             <DebouncedInput
               value={globalFilter ?? ''}
               onChange={value => setGlobalFilter(String(value))}
-              placeholder='Search Deed'
+              placeholder={dictionary.deedList.search_deed}
               className='max-sm:is-full'
             />
             <Button variant='contained' onClick={() => setAddDeedOpen(!addDeedOpen)} className='max-sm:is-full'>
-              Add New Deed
+              {dictionary.deedList.add_new_deed}
             </Button>
           </div>
         </div>
@@ -429,7 +429,7 @@ const DeedListTable = () => {
                 <tr>
                   <td colSpan={columns.length} style={{ textAlign: 'center' }}>
                     <br></br>
-                    Loading...
+                    {dictionary.deedList.loading}
                     <br></br>
                     <br></br>
                     <Grid item xs={12}>
@@ -442,7 +442,7 @@ const DeedListTable = () => {
               <tbody>
                 <tr>
                   <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
-                    No data available
+                    {dictionary.deedList.no_data}
                   </td>
                 </tr>
               </tbody>
@@ -474,7 +474,7 @@ const DeedListTable = () => {
           rowsPerPage={pageSize} // Rows per page
           page={page} // Current page
           SelectProps={{
-            inputProps: { 'aria-label': 'rows per page' }
+            inputProps: { 'aria-label': dictionary.deedList.row_per_page }
           }}
           onPageChange={handlePageChange} // Handle page change
           /*onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}*/

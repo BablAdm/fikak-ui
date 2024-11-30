@@ -1,5 +1,5 @@
+import { getDictionary } from '@/utils/getDictionary'
 import DeedList from '@views/apps/deed/list'
-
 // Data Imports
 //import { getDeedData } from '@/app/server/actions'
 
@@ -17,8 +17,8 @@ const DeedListing = async ({ params }) => {
   // Vars
   // const data = await getDeedData()
   // deedData={data}
-
-  return <DeedList />
+  const dictionary = await getDictionary(params.lang)
+  return <DeedList dictionary={dictionary} />
 }
 
 export default DeedListing

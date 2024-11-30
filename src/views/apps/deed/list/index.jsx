@@ -5,15 +5,15 @@ import Grid from '@mui/material/Grid'
 import DeedListCards from './DeedListCards'
 import DeedListTable from './DeedListTable'
 
-const DeedList = () => {
+const DeedList = ({ dictionary }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
-        <DeedListCards />
+        <DeedListCards dictionary={dictionary} />
       </Grid>
 
       <Grid item xs={12}>
-        <DeedListTable />
+        <DeedListTable dictionary={dictionary} />
       </Grid>
     </Grid>
   )

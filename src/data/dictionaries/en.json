@@ -382,5 +382,48 @@
     "fullel": "According to the given data You are : FULL ELIGIBLE For Asset-Backed Loan",
     "split": "Split Mortgage",
     "loan": "Asset-Backed Loan"
+  },
+  "deedStats": {
+    "all_deeds_number": "Deed",
+    "not_eligible": "Not Eligible",
+    "eligible_for_split": "Split Mortgage",
+    "eligible_for_loan": "Asset-Backed Loan"
+  },
+  "deedList": {
+    "adress": "Adress",
+    "has_mortgage": "Has Mortgage",
+    "Status": "Request Status",
+    "action": "Action",
+    "add_new_deed": "Add New Deed",
+    "loading": "Loading...",
+    "no_data": "No data available",
+    "row_per_page": "rows per page",
+    "export": "Export",
+    "delete_deed": "Delete Deed",
+    "view_deed": "View Deed",
+    "add_request": "Add Request",
+    "view_request": "View Request",
+    "not_eligible": "Not Eligible",
+    "a_b_l": "Asset-Backed Loan Service",
+    "split_service": "Split Service",
+    "filters": "Filters",
+    "search_deed": "Search Deed",
+    "eligibility_request_status": "Eligibility Request Status",
+    "all_status": "All status",
+    "no_requested_yet": "No requested yet",
+    "eligible_for_split": "Eligible For Split",
+    "eligible_for_loan": "Eligible For Loan"
+  },
+  "bankList": {
+    "account_description": "Account Description",
+    "search_bank": "Search Bank",
+    "add_new_bank": "Add new Bank Account"
+  },
+  "elRequestList": {
+    "request_id": "Request Id",
+    "number_od_deeds": "Number of deeds",
+    "request_date": "Request Date",
+    "wizard_step": "Wizard Step",
+    "search_eligibility_request": "Search Eligibility Request"
   }
 }

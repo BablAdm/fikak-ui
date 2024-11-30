@@ -179,7 +179,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
         )
       },
       columnHelper.accessor('bank_name', {
-        header: 'Bank name',
+        header: dictionary.bank.bank_name,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -191,7 +191,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
         )
       }),
       columnHelper.accessor('account_description', {
-        header: 'Account description ',
+        header: dictionary.bank.account_description,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -203,7 +203,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
         )
       }),
       columnHelper.accessor('currency', {
-        header: 'Currency',
+        header: dictionary.bank.currency,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -216,7 +216,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
       }),
 
       columnHelper.accessor('action', {
-        header: 'Action',
+        header: dictionary.deedList.action,
         cell: ({ row }) => (
           <div className='flex items-center gap-0.5'>
             <Tooltip title='View Bnak Details' arrow>
@@ -272,7 +272,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
   return (
     <>
       <Card>
-        <CardHeader title='Filters' className='pbe-4' />
+        <CardHeader title={dictionary.deedList.filters} className='pbe-4' />
         <Divider />
         <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
           <Button
@@ -281,13 +281,13 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
             startIcon={<i className='ri-upload-2-line' />}
             className='max-sm:is-full'
           >
-            Export
+            {dictionary.deedList.export}
           </Button>
           <div className='flex items-center gap-x-4 max-sm:gap-y-4 flex-col max-sm:is-full sm:flex-row'>
             <DebouncedInput
               value={globalFilter ?? ''}
               onChange={value => setGlobalFilter(String(value))}
-              placeholder='Search Bank'
+              placeholder={dictionary.bankList.search_bank}
               className='max-sm:is-full'
             />
             {/* <Button variant='contained' onClick={() => setAddBankOpen(!addBankOpen)} className='max-sm:is-full'>
@@ -329,7 +329,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
                 <tr>
                   <td colSpan={columns.length} style={{ textAlign: 'center' }}>
                     <br></br>
-                    Loading...
+                    {dictionary.deedList.loading}
                     <br></br>
                     <br></br>
                     <Grid item xs={12}>
@@ -342,7 +342,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
               <tbody>
                 <tr>
                   <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
-                    No data available
+                    {dictionary.deedList.no_data}
                   </td>
                 </tr>
               </tbody>
@@ -375,7 +375,7 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
           //rowsPerPage={pageSize} // Rows per page
           // page={page} // Current page
           SelectProps={{
-            inputProps: { 'aria-label': 'rows per page' }
+            inputProps: { 'aria-label': dictionary.deedList.row_per_page }
           }}
           onPageChange={(_, page) => {
             table.setPageIndex(page)
