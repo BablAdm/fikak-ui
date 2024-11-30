@@ -418,5 +418,12 @@
     "account_description": "Account Description",
     "search_bank": "Search Bank",
     "add_new_bank": "Add new Bank Account"
+  },
+  "elRequestList": {
+    "request_id": "Request Id",
+    "number_od_deeds": "Number of deeds",
+    "request_date": "Request Date",
+    "wizard_step": "Wizard Step",
+    "search_eligibility_request": "Search Eligibility Request"
   }
 }

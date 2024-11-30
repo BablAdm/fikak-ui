@@ -12,15 +12,13 @@ import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import Checkbox from '@mui/material/Checkbox'
-import Fab from '@mui/material/Fab'
-import Tooltip from '@mui/material/Tooltip'
-import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
+import Fab from '@mui/material/Fab'
 import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
+import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
@@ -182,7 +180,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
         )
       },
       columnHelper.accessor('request_id', {
-        header: 'Request ID',
+        header: dictionary.elRequestList.request_id,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -193,8 +191,8 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
           </div>
         )
       }),
-      columnHelper.accessor('request_id', {
-        header: 'Number Of Deeds',
+      columnHelper.accessor('number_od_deeds', {
+        header: dictionary.elRequestList.number_od_deeds,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -206,7 +204,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
         )
       }),
       columnHelper.accessor('request_date', {
-        header: 'Request Date ',
+        header: dictionary.elRequestList.request_date,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -218,7 +216,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
         )
       }),
       columnHelper.accessor('wizard_step', {
-        header: 'Wizard Step',
+        header: dictionary.elRequestList.wizard_step,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -231,7 +229,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
       }),
 
       columnHelper.accessor('action', {
-        header: 'Action',
+        header: dictionary.deedList.action,
         cell: ({ row }) => (
           <div className='flex items-center gap-0.5'>
             <Tooltip title='View Request' arrow>
@@ -287,7 +285,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
   return (
     <>
       <Card>
-        <CardHeader title='Filters' className='pbe-4' />
+        <CardHeader title={dictionary.deedList.filters} className='pbe-4' />
         <Divider />
         <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
           <Button
@@ -296,13 +294,13 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
             startIcon={<i className='ri-upload-2-line' />}
             className='max-sm:is-full'
           >
-            Export
+            {dictionary.deedList.export}
           </Button>
           <div className='flex items-center gap-x-4 max-sm:gap-y-4 flex-col max-sm:is-full sm:flex-row'>
             <DebouncedInput
               value={globalFilter ?? ''}
               onChange={value => setGlobalFilter(String(value))}
-              placeholder='Search EligibilityRequest'
+              placeholder={dictionary.elRequestList.search_eligibility_request}
               className='max-sm:is-full'
             />
             {/* <Button variant='contained' onClick={() => setAddEligibilityRequestOpen(!addEligibilityRequestOpen)} className='max-sm:is-full'>
@@ -344,7 +342,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
                 <tr>
                   <td colSpan={columns.length} style={{ textAlign: 'center' }}>
                     <br></br>
-                    Loading...
+                    {dictionary.deedList.loading}
                     <br></br>
                     <br></br>
                     <Grid item xs={12}>
@@ -357,7 +355,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
               <tbody>
                 <tr>
                   <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
-                    No data available
+                    {dictionary.deedList.no_data}
                   </td>
                 </tr>
               </tbody>
@@ -390,7 +388,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
           //rowsPerPage={pageSize} // Rows per page
           // page={page} // Current page
           SelectProps={{
-            inputProps: { 'aria-label': 'rows per page' }
+            inputProps: { 'aria-label': dictionary.deedList.row_per_page }
           }}
           onPageChange={(_, page) => {
             table.setPageIndex(page)
