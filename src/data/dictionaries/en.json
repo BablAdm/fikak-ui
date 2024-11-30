@@ -413,5 +413,10 @@
     "no_requested_yet": "No requested yet",
     "eligible_for_split": "Eligible For Split",
     "eligible_for_loan": "Eligible For Loan"
+  },
+  "bankList": {
+    "account_description": "Account Description",
+    "search_bank": "Search Bank",
+    "add_new_bank": "Add new Bank Account"
   }
 }

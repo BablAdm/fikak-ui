@@ -80,7 +80,7 @@ const AddBankDetails = ({ dictionary, setRefresh }) => {
           className='primary'
           startIcon={<i className='ri-check-line' />}
         >
-          Add new Bank
+          {dictionary.bankList.add_new_bank}
         </Button>
         <div hidden={loading == false}>
           <CircularProgress />

@@ -410,5 +410,10 @@
     "no_requested_yet": "لم يتم الطلب بعد",
     "eligible_for_split": "مؤهل للتقسيم",
     "eligible_for_loan": "مؤهل للحصول على قرض"
+  },
+  "bankList": {
+    "account_description": "وصف الحساب",
+    "search_bank": "بحث عن بنك",
+    "add_new_bank": "إضافة حساب بنكي جديد"
   }
 }
