@@ -20,8 +20,8 @@ import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
-import Tooltip from '@mui/material/Tooltip'
 import LinearProgress from '@mui/material/LinearProgress'
+import Tooltip from '@mui/material/Tooltip'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -193,7 +193,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
         )
       },
       columnHelper.accessor('deed_number', {
-        header: 'Deed / Serial',
+        header: dictionary.elresult.deed_number,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -206,7 +206,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
         )
       }),
       columnHelper.accessor('adress', {
-        header: 'City / Area ',
+        header: dictionary.elresult.adress,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -219,7 +219,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
         )
       }),
       columnHelper.accessor('price', {
-        header: 'Deed / Bursa Price',
+        header: dictionary.elresult.price,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -232,7 +232,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
         )
       }),
       columnHelper.accessor('possible_loan', {
-        header: 'Max Possible Loan',
+        header: dictionary.elresult.possible_loan,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -244,7 +244,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
         )
       }),
       columnHelper.accessor('Equity', {
-        header: 'Equity',
+        header: dictionary.elresult.Equity,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -260,7 +260,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
         )
       }),
       columnHelper.accessor('Status', {
-        header: 'Request Status',
+        header: dictionary.elresult.Status,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -277,7 +277,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
       }),
 
       columnHelper.accessor('action', {
-        header: 'Action',
+        header: dictionary.elresult.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
             {row.original.status === 'PENDING' && (
@@ -376,13 +376,13 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
             startIcon={<i className='ri-upload-2-line' />}
             className='max-sm:is-full'
           >
-            Export
+            {dictionary.deedList.export}
           </Button>
           <div className='flex items-center gap-x-4 max-sm:gap-y-4 flex-col max-sm:is-full sm:flex-row'>
             <DebouncedInput
               value={globalFilter ?? ''}
               onChange={value => setGlobalFilter(String(value))}
-              placeholder='Search Deed'
+              placeholder={dictionary.deedList.search_deed}
               className='max-sm:is-full'
             />
           </div>
@@ -422,7 +422,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
                 <tr>
                   <td colSpan={columns.length} style={{ textAlign: 'center' }}>
                     <br></br>
-                    Loading...
+                    {dictionary.deedList.loading}
                     <br></br>
                     <br></br>
                     <Grid item xs={12}>
@@ -435,7 +435,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
               <tbody>
                 <tr>
                   <td colSpan={table.getVisibleFlatColumns().length} className='text-center'>
-                    No data available
+                    {dictionary.deedList.no_data}
                   </td>
                 </tr>
               </tbody>
