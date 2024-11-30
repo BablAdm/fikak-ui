@@ -12,6 +12,7 @@
     "deed_number_length_error": "Deed number must be exactly 12 digits."
   },
   "split_service": {
+    "agree_to_terms": "I agree to the terms and conditions",
     "conditions_title": "Conditions & Terms",
     "conditions_sub_title": "Read terms carefully",
     "evaluation_title": "Evaluation",
@@ -31,7 +32,8 @@
       "order_summary": "Order Summary",
       "order_summary_subtitle": "It can help you manage and service orders before, during, and after fulfillment.",
       "total_amount": "Total",
-      "evaluation_price": "Evaluation Price"
+      "evaluation_price": "Evaluation Price",
+      "payment_success": "Thank you for your payment. Your transaction has been completed successfully."
     },
     "evaluation_result_step": {
       "deed_info": "Deed Information",
@@ -452,9 +454,12 @@
     "deed_number": "Deed / Serial",
     "adress": "City / Area",
     "price": "Deed / Bursa Price",
+    "evaluation_price": "Price / Evaluation Price",
     "possible_loan": "Max Possible Loan",
     "Equity": "Equity",
     "Status": "Request Status",
-    "action": "Action"
+    "action": "Action",
+    "eligibility_sccuess": "Congratulations! Your request has been successfully processed. Please review the results below.",
+    "not_eligible": "Sorry! Your request has been processed but you are not eligible for the service. Please review the results below."
   }
 }

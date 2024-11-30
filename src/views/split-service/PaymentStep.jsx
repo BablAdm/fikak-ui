@@ -30,7 +30,7 @@ const PaymentStep = ({
       </Grid>
       <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
         {!['Waiting For Payment', 'Pending', false].includes(requestStatus) ? (
-          <PaymentSuccess />
+          <PaymentSuccess dictionary={dictionary} />
         ) : (
           <HyperpayForm deed_id={paramDeedId} split_service_request={splitServiceRequest} />
         )}

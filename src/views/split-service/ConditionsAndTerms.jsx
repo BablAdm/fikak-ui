@@ -103,7 +103,7 @@ const ConditionsAndTerms = ({
                     color='primary'
                   />
                 }
-                label='I agree to the terms and conditions'
+                label={dictionary.split_service.agree_to_terms}
               />
               <Box sx={{ marginTop: '1rem' }}>
                 <Button type='submit' variant='contained' color='primary' disabled={!isChecked || isConditionSubmitted}>
