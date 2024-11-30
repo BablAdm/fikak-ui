@@ -29,7 +29,7 @@ const PaymentStep = ({
         </Typography>
       </Grid>
       <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
-        {!['Waiting For Payment', 'Pending'].includes(requestStatus) ? (
+        {!['Waiting For Payment', 'Pending', false].includes(requestStatus) ? (
           <PaymentSuccess />
         ) : (
           <HyperpayForm deed_id={paramDeedId} split_service_request={splitServiceRequest} />
@@ -39,20 +39,20 @@ const PaymentStep = ({
         <Grid item md={12} lg={12}>
           <CardContent className='flex flex-col gap-8 sm:p-8'>
             <div className='flex flex-col gap-2'>
-              <Typography variant='h4'>Order Summary</Typography>
-              <Typography>It can help you manage and service orders before, during, and after fulfillment.</Typography>
+              <Typography variant='h4'>{dictionary.split_service.payment.order_summary} </Typography>
+              <Typography>{dictionary.split_service.payment.order_summary_subtitle}</Typography>
             </div>
             <div className='flex flex-col gap-5'>
               <div>
                 <div className='flex gap-2 items-center justify-between mbe-2'>
-                  <Typography>Subscription</Typography>
+                  <Typography>{dictionary.split_service.payment.evaluation_price}</Typography>
                   <Typography color='text.primary' className='font-medium'>
                     1000 SAR
                   </Typography>
                 </div>
                 <Divider className='mlb-4' />
                 <div className='flex gap-2 items-center justify-between'>
-                  <Typography>Total</Typography>
+                  <Typography>{dictionary.split_service.payment.total_amount}</Typography>
                   <Typography color='text.primary' className='font-medium'>
                     1000 SAR
                   </Typography>

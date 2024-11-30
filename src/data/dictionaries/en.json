@@ -26,6 +26,28 @@
       "agree": "Please confirm before proceeding",
       "payment_button": "proceed to payment",
       "message": "Thank you for your interest in our services. To proceed further, it is necessary to initiate an evaluation of your deed to ensure it meets the required criteria. This evaluation is an essential step in the process and involves a cost of 1,000 SAR. If you agree to proceed, please confirm to start the evaluation"
+    },
+    "payment": {
+      "order_summary": "Order Summary",
+      "order_summary_subtitle": "It can help you manage and service orders before, during, and after fulfillment.",
+      "total_amount": "Total",
+      "evaluation_price": "Evaluation Price"
+    },
+    "evaluation_result_step": {
+      "deed_info": "Deed Information",
+      "evaluation_resume": "Evaluation Resume",
+      "date": "Date",
+      "total_amount": "Total Amount",
+      "unit_price": "Unit Price",
+      "evaluation_properties": "Evaluation Properties",
+      "type": "Type",
+      "adresse": "Address",
+      "area": "Area",
+      "name": "Name",
+      "value": "Value",
+      "note": "Note: This evaluation has been conducted by Nokhba Company. The evaluator has prepared this assessment based on the data provided for your deed. If you have any questions regarding the evaluation, please don’t hesitate to contact the evaluator by email: \"info@elite-co.net\".",
+      "print_note": "You can also print a PDF version of the report by clicking the \"Print Report\" button below.",
+      "print_report": "Print Report"
     }
   },
   "elgibilityCheck": "Eligibility Check",
