@@ -388,7 +388,7 @@
   },
   "deedList": {
     "adress": "العنوان",
-    "has_mortgage": "مُرهن",
+    "has_mortgage": "مرهون",
     "Status": "حالة الطلب",
     "action": "الإجراء",
     "add_new_deed": "إضافة صك جديد",
@@ -404,6 +404,11 @@
     "a_b_l": "خدمة القرض المضمون بالأصول",
     "split_service": "خدمة التقسيم",
     "filters": "الفلاتر",
-    "search_deed": "بحث عن صك"
+    "search_deed": "بحث عن صك",
+    "eligibility_request_status": "حالة طلب الأهلية",
+    "all_status": "جميع الحالات",
+    "no_requested_yet": "لم يتم الطلب بعد",
+    "eligible_for_split": "مؤهل للتقسيم",
+    "eligible_for_loan": "مؤهل للحصول على قرض"
   }
 }

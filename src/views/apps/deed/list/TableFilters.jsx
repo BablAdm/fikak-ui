@@ -9,7 +9,7 @@ import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 
-const TableFilters = ({ setFilters }) => {
+const TableFilters = ({ setFilters, dictionary }) => {
   // States
   const [isEligible, setIsEligible] = useState('')
   const [isSplit, setIsSplit] = useState('')
@@ -45,7 +45,7 @@ const TableFilters = ({ setFilters }) => {
       <Grid container spacing={5}>
         <Grid item xs={12} sm={4}>
           <FormControl fullWidth>
-            <InputLabel id='isEligible-select'>Eligibility Request Status</InputLabel>
+            <InputLabel id='isEligible-select'>{dictionary.deedList.eligibility_request_status}</InputLabel>
             <Select
               fullWidth
               id='select-isEligible'
@@ -55,11 +55,11 @@ const TableFilters = ({ setFilters }) => {
               labelId='isEligible-select'
               inputProps={{ placeholder: 'Eligibility Request Status' }}
             >
-              <MenuItem value=''>All status</MenuItem>
-              <MenuItem value='NEW'>No requested yet</MenuItem>
-              <MenuItem value='Eligible For Split'>Eligible For Split</MenuItem>
-              <MenuItem value='Eligible For Loan'>Eligible For Loan</MenuItem>
-              <MenuItem value='Not Eligible'>Not Eligible</MenuItem>
+              <MenuItem value=''>{dictionary.deedList.all_status}</MenuItem>
+              <MenuItem value='NEW'>{dictionary.deedList.no_requested_yet}</MenuItem>
+              <MenuItem value='Eligible For Split'>{dictionary.deedList.eligible_for_split}</MenuItem>
+              <MenuItem value='Eligible For Loan'>{dictionary.deedList.eligible_for_loan}</MenuItem>
+              <MenuItem value='Not Eligible'>{dictionary.deedList.not_eligible}</MenuItem>
             </Select>
           </FormControl>
         </Grid>

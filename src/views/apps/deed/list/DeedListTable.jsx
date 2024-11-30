@@ -373,7 +373,7 @@ const DeedListTable = ({ dictionary }) => {
     <>
       <Card>
         <CardHeader title={dictionary.deedList.filters} className='pbe-4' />
-        <TableFilters setFilters={setFilters} />
+        <TableFilters setFilters={setFilters} dictionary={dictionary} />
         <Divider />
         <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
           <Button

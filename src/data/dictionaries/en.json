@@ -407,6 +407,11 @@
     "a_b_l": "Asset-Backed Loan Service",
     "split_service": "Split Service",
     "filters": "Filters",
-    "search_deed": "Search Deed"
+    "search_deed": "Search Deed",
+    "eligibility_request_status": "Eligibility Request Status",
+    "all_status": "All status",
+    "no_requested_yet": "No requested yet",
+    "eligible_for_split": "Eligible For Split",
+    "eligible_for_loan": "Eligible For Loan"
   }
 }
