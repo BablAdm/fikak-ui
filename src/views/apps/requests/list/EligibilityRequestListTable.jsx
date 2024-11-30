@@ -14,11 +14,9 @@ import CardHeader from '@mui/material/CardHeader'
 import Checkbox from '@mui/material/Checkbox'
 import Fab from '@mui/material/Fab'
 import Tooltip from '@mui/material/Tooltip'
-import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
-import IconButton from '@mui/material/IconButton'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
@@ -51,9 +49,6 @@ import { getEligibilityRequests } from '@/services/eligibility-check/useEligibil
 import { getLocalizedUrl } from '@/utils/i18n'
 
 // Style Imports
-
-// Styled Components
-const Icon = styled('i')({})
 
 const fuzzyFilter = (row, columnId, value, addMeta) => {
   // Rank the item

@@ -14,19 +14,14 @@ const CopyPastPayment = ({ deed_id, split_service_request }) => {
   const baseUrl = `${window.location.origin}`
   const language = typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : null
 
-  console.log('baseUrl', baseUrl, 'language', language)
-
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await processPayment(deed_id, split_service_request)
         const { id, integrity, callbackUrl } = response.message.data
 
-        console.log('id', id, callbackUrl)
-
         if (id) {
           setCallback(baseUrl + '/ar/' + callbackUrl)
-          console.log('callbackUrl', baseUrl + '/ar/' + callbackUrl)
           const response = await getPaymentMethods()
 
           const paymentMethods = response.message.data.map(method => method.method_code).join(' ')

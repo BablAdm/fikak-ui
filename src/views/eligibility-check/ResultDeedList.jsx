@@ -3,6 +3,9 @@
 // React Imports
 import { useEffect, useMemo, useState } from 'react'
 
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
+
 import TableFilters from '@views/apps/deed/list/TableFilters'
 
 // MUI Imports
@@ -14,10 +17,12 @@ import Grid from '@mui/material/Grid'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { styled } from '@mui/material/styles'
+
 import Tooltip from '@mui/material/Tooltip'
 import Fab from '@mui/material/Fab'
 import Button from '@mui/material/Button'
+
+import LinearProgress from '@mui/material/LinearProgress'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -36,6 +41,8 @@ import {
 import classnames from 'classnames'
 
 import tableStyles from '@core/styles/table.module.css'
+
+import { getLocalizedUrl } from '@/utils/i18n'
 
 // Component Imports
 import { getEligibilityResult } from '@/services/eligibility-check/useEligibilityResult'
@@ -150,6 +157,17 @@ const ResultDeedList = ({ requestId }) => {
   }
 
   // Hooks
+  const { lang: locale } = useParams()
+
+  const formatNumbers = value => {
+    const formattedNumber = new Intl.NumberFormat('en-SA', {
+      style: 'currency',
+      currency: 'SAR',
+      minimumFractionDigits: 0 // No decimals
+    }).format(value)
+
+    return formattedNumber
+  }
 
   const columns = useMemo(
     () => [
@@ -176,7 +194,7 @@ const ResultDeedList = ({ requestId }) => {
         )
       },
       columnHelper.accessor('deed_number', {
-        header: 'Deed number / Serial',
+        header: 'Deed / Serial',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -196,20 +214,48 @@ const ResultDeedList = ({ requestId }) => {
               <Typography color='text.primary' className='font-medium'>
                 {row.original.deed_city}
               </Typography>
-              <Typography variant='body2'> Deed area : {row.original.deed_area} m2</Typography>
+              <Typography variant='body2'> {row.original.deed_area} m2</Typography>
             </div>
           </div>
         )
       }),
       columnHelper.accessor('price', {
-        header: 'Last Price Registred',
+        header: 'Deed / Bursa Price',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.last_price_registred} SAR
+                {formatNumbers(row.original.last_price_registred)}
               </Typography>
-              <Typography variant='body2'> Bursa Equitiy Price : {row.original.bursa_price} SAR </Typography>
+              <Typography variant='body2'> : {formatNumbers(row.original.bursa_price)} </Typography>
+            </div>
+          </div>
+        )
+      }),
+      columnHelper.accessor('possible_loan', {
+        header: 'Max Possible Loan',
+        cell: ({ row }) => (
+          <div className='flex items-center gap-3'>
+            <div className='flex flex-col'>
+              <Typography color='text.primary' className='font-medium'>
+                {formatNumbers(row.original.loan_amount.toFixed(0))} SAR
+              </Typography>
+            </div>
+          </div>
+        )
+      }),
+      columnHelper.accessor('Equity', {
+        header: 'Equity',
+        cell: ({ row }) => (
+          <div className='flex items-center gap-3'>
+            <div className='flex flex-col'>
+              <LinearProgress
+                color='primary'
+                value={row.original.equity_percent.toFixed(2) * 100}
+                variant='determinate'
+                className='is-20'
+              />
+              <Typography color='text.primary'>{`${row.original.equity_percent.toFixed(2) * 100}%`}</Typography>
             </div>
           </div>
         )
@@ -230,6 +276,7 @@ const ResultDeedList = ({ requestId }) => {
           </div>
         )
       }),
+
       columnHelper.accessor('action', {
         header: 'Action',
         cell: ({ row }) => (
@@ -244,8 +291,13 @@ const ResultDeedList = ({ requestId }) => {
 
             {row.original.status === 'Eligible For Split' && (
               <Tooltip title='Split Service' arrow>
-                <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
-                  <i style={styles.icon} className='ri-pie-chart-2-line' />
+                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                  <Link
+                    href={getLocalizedUrl('/split-service?deed_id=' + row.original.deed_id, locale)}
+                    className='flex'
+                  >
+                    <i className='ri-pie-chart-2-line' />
+                  </Link>
                 </Fab>
               </Tooltip>
             )}

@@ -121,6 +121,7 @@ const SplitService = ({ dictionary }) => {
         const response = await getSplitServiceStatus(deedId)
         const status = response.message.data
 
+        // setActiveStep(5)
         setRequestStatus(status.split_service_status)
         setSplitServiceRequest(status.split_service_request)
       } catch (error) {
@@ -164,9 +165,9 @@ const SplitService = ({ dictionary }) => {
       return
     }
 
-    if (step > 3 && !['Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus)) {
-      return
-    }
+    // if (step > 3 && !['Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus)) {
+    //   return
+    // }
 
     setActiveStep(step)
   }
