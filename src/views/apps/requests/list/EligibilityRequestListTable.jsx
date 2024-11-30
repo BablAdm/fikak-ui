@@ -12,15 +12,14 @@ import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import Checkbox from '@mui/material/Checkbox'
+import Tooltip from '@mui/material/Tooltip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 import Fab from '@mui/material/Fab'
 import Grid from '@mui/material/Grid'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
-import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
-import { styled } from '@mui/material/styles'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -49,9 +48,6 @@ import { getEligibilityRequests } from '@/services/eligibility-check/useEligibil
 import { getLocalizedUrl } from '@/utils/i18n'
 
 // Style Imports
-
-// Styled Components
-const Icon = styled('i')({})
 
 const fuzzyFilter = (row, columnId, value, addMeta) => {
   // Rank the item

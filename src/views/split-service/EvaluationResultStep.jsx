@@ -1,17 +1,21 @@
 'use client'
 
 // React Imports
-import DirectionalIcon from '@/components/DirectionalIcon'
+import { useEffect, useState } from 'react'
+
+import Image from 'next/image'
+
 import Button from '@mui/material/Button'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
-import Image from 'next/image'
-import { useEffect, useState } from 'react'
+
 // Component Imports
 
 // Style Imports
 import tableStyles from '@core/styles/table.module.css'
+
+import DirectionalIcon from '@/components/DirectionalIcon'
 import './print.css'
 
 import { getEvaluatorReport } from '@/services/evaluators/useEvaluatorReport'
@@ -62,6 +66,7 @@ const EvaluationResultStep = ({
   const [reportData, setReportData] = useState({}) //
   const [reportProps, setReportProps] = useState({}) //
   const [deedDetails, setDeedDetails] = useState({}) //
+
   if (requestStatus !== false && !isChecked) {
     setIsChecked(true)
   }
@@ -69,19 +74,21 @@ const EvaluationResultStep = ({
   const handleCheckboxChange = event => {
     setIsChecked(event.target.checked)
   }
+
   const generatePDF = () => {
     window.print()
   }
+
   useEffect(() => {
     // Fetch questions data on component mount
     const fetchData = async () => {
       const response = await getEvaluatorReport(paramDeedId)
-      debugger
+
       setReportData(response.message.report)
       setReportProps(response.message.report.report_props)
       setDeedDetails(response.message.report.deed_details)
-      setLoading(false)
     }
+
     fetchData()
   }, []) // Empty dependency array ensures this runs only once
 
@@ -148,11 +155,11 @@ const EvaluationResultStep = ({
                     </div>
                     <div className='flex items-center gap-4'>
                       <Typography className='min-is-[100px]'>Total Amount:</Typography>
-                      <Typography>{reportData?.evaluation_price} SAR</Typography>
+                      <Typography> {reportData?.evaluation_price * deedDetails.area} SAR</Typography>
                     </div>
                     <div className='flex items-center gap-4'>
-                      <Typography className='min-is-[100px]'>Unite price :</Typography>
-                      <Typography>100 SAR</Typography>
+                      <Typography className='min-is-[100px]'>Unit price :</Typography>
+                      <Typography>{reportData?.evaluation_price} SAR</Typography>
                     </div>
                   </div>
                 </div>

@@ -33,3 +33,21 @@ export const getSplitServiceStatus = async deedId => {
     throw new Error(error)
   }
 }
+
+export const getSplitServiceResult = async split_service_request_id => {
+  try {
+    const response = await frappeClient.get(
+      '/api/method/fikak_app.fikak_api.split_service_api.get_split_service_result',
+      {
+        params: {
+          split_service_request_id: split_service_request_id
+        }
+      }
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}

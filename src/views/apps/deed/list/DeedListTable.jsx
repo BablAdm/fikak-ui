@@ -23,6 +23,7 @@ import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+import tableStyles from '@core/styles/table.module.css'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -39,8 +40,6 @@ import {
   useReactTable
 } from '@tanstack/react-table'
 import classnames from 'classnames'
-
-import tableStyles from '@core/styles/table.module.css'
 
 import { getDeedList } from '@/services/eligibility-check/useDeedDetailsData'
 
