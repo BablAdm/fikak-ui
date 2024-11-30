@@ -89,7 +89,7 @@ const StepEligibilityResult = ({
               <CircularProgress />
             </Content>
           </Grid>
-          <ResultDeedList requestId={requestId} paramDeedId={paramDeedId}></ResultDeedList>
+          <ResultDeedList requestId={requestId} paramDeedId={paramDeedId} dictionary={dictionary}></ResultDeedList>
         </div>
       </Grid>
       <Grid item xs={12}></Grid>

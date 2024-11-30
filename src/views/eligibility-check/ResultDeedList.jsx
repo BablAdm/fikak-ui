@@ -6,18 +6,17 @@ import { useEffect, useMemo, useState } from 'react'
 import TableFilters from '@views/apps/deed/list/TableFilters'
 
 // MUI Imports
-import Divider from '@mui/material/Divider'
+import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
 import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
+import Divider from '@mui/material/Divider'
+import Fab from '@mui/material/Fab'
 import Grid from '@mui/material/Grid'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
-import Typography from '@mui/material/Typography'
-import { styled } from '@mui/material/styles'
 import Tooltip from '@mui/material/Tooltip'
-import Fab from '@mui/material/Fab'
-import Button from '@mui/material/Button'
+import Typography from '@mui/material/Typography'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -316,7 +315,7 @@ const ResultDeedList = ({ requestId }) => {
   return (
     <>
       <div>
-        <TableFilters setFilters={setFilters} />
+        <TableFilters setFilters={setFilters} dictionary={dictionary} />
         <Divider />
         <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
           <Button

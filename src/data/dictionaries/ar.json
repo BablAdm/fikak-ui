@@ -379,5 +379,48 @@
     "fullel": "بناءً على البيانات المقدمة، أنت: مؤهل بالكامل للحصول على قرض بضمان الأصول",
     "split": "تقسيم الرهن",
     "loan": "قرض بضمان الأصول"
+  },
+  "deedStats": {
+    "all_deeds_number": "الصكوك",
+    "not_eligible": "غير مؤهل",
+    "eligible_for_split": "رهن عقاري مقسم",
+    "eligible_for_loan": "قرض مضمون بالأصول"
+  },
+  "deedList": {
+    "adress": "العنوان",
+    "has_mortgage": "مرهون",
+    "Status": "حالة الطلب",
+    "action": "الإجراء",
+    "add_new_deed": "إضافة صك جديد",
+    "loading": "جارٍ التحميل...",
+    "no_data": "لا توجد بيانات متاحة",
+    "row_per_page": "عدد الصفوف لكل صفحة",
+    "export": "تصدير",
+    "delete_deed": "حذف الصك",
+    "view_deed": "عرض الصك",
+    "add_request": "إضافة طلب",
+    "view_request": "عرض الطلب",
+    "not_eligible": "غير مؤهل",
+    "a_b_l": "خدمة القرض المضمون بالأصول",
+    "split_service": "خدمة التقسيم",
+    "filters": "الفلاتر",
+    "search_deed": "بحث عن صك",
+    "eligibility_request_status": "حالة طلب الأهلية",
+    "all_status": "جميع الحالات",
+    "no_requested_yet": "لم يتم الطلب بعد",
+    "eligible_for_split": "مؤهل للتقسيم",
+    "eligible_for_loan": "مؤهل للحصول على قرض"
+  },
+  "bankList": {
+    "account_description": "وصف الحساب",
+    "search_bank": "بحث عن بنك",
+    "add_new_bank": "إضافة حساب بنكي جديد"
+  },
+  "elRequestList": {
+    "request_id": "رقم الطلب",
+    "number_od_deeds": "عدد الصكوك",
+    "request_date": "تاريخ الطلب",
+    "wizard_step": "خطوة المعالج",
+    "search_eligibility_request": "بحث عن طلب الأهلية"
   }
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 // MUI Imports
 import Card from '@mui/material/Card'
@@ -18,7 +18,7 @@ import Loader from '@core/components/loader'
 
 import { getDeedsStats } from '@/services/eligibility-check/useDeedDetailsData'
 
-const DeedListCards = () => {
+const DeedListCards = ({ dictionary }) => {
   const [loading, setLoading] = useState(true)
 
   const [deedStats, setDeedStats] = useState({
@@ -51,25 +51,25 @@ const DeedListCards = () => {
   const data = [
     {
       title: deedStats.all_deeds_number,
-      subtitle: 'Deed',
+      subtitle: dictionary.deedStats.all_deeds_number,
       icon: 'ri-building-4-line',
       color: 'primary'
     },
     {
       title: deedStats.not_eligible,
-      subtitle: 'Not Eligible',
+      subtitle: dictionary.deedStats.not_eligible,
       icon: 'ri-forbid-line',
       color: 'error'
     },
     {
       title: deedStats.eligible_for_split,
-      subtitle: 'Split Mortgage',
+      subtitle: dictionary.deedStats.eligible_for_split,
       icon: 'ri-pie-chart-2-line',
       color: 'info'
     },
     {
       title: deedStats.eligible_for_loan,
-      subtitle: 'Asset-Backed Loan',
+      subtitle: dictionary.deedStats.eligible_for_loan,
       icon: 'ri-exchange-dollar-line',
       color: 'success'
     }
