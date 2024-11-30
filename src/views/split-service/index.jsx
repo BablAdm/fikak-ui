@@ -165,9 +165,9 @@ const SplitService = ({ dictionary }) => {
       return
     }
 
-    // if (step > 3 && !['Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus)) {
-    //   return
-    // }
+    if (step > 2 && !['Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus)) {
+      return
+    }
 
     setActiveStep(step)
   }

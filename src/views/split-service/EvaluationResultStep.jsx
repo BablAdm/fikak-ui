@@ -125,19 +125,26 @@ const EvaluationResultStep = ({
               <Grid item xs={12} sm={6}>
                 <div className='flex flex-col gap-4'>
                   <Typography className='font-medium' color='text.primary'>
-                    Deed Information :
+                    {dictionary.split_service.evaluation_result_step.deed_info}:
                   </Typography>
                   <div>
                     <div className='flex items-center gap-4'>
-                      <Typography className='min-is-[100px]'>Type :</Typography>
+                      <Typography className='min-is-[100px]'>
+                        {dictionary.split_service.evaluation_result_step.type} :
+                      </Typography>
                       <Typography>{deedDetails.real_estate_type_name}</Typography>
                     </div>
                     <div className='flex items-center gap-4'>
-                      <Typography className='min-is-[100px]'> Adresse :</Typography>
+                      <Typography className='min-is-[100px]'>
+                        {' '}
+                        {dictionary.split_service.evaluation_result_step.adresse} :
+                      </Typography>
                       <Typography>{deedDetails.location_description} </Typography>
                     </div>
                     <div className='flex items-center gap-4'>
-                      <Typography className='min-is-[100px]'>Area :</Typography>
+                      <Typography className='min-is-[100px]'>
+                        {dictionary.split_service.evaluation_result_step.area} :
+                      </Typography>
                       <Typography>{deedDetails.area} m2</Typography>
                     </div>
                   </div>
@@ -146,19 +153,25 @@ const EvaluationResultStep = ({
               <Grid item xs={10} sm={6}>
                 <div className='flex flex-col gap-4'>
                   <Typography className='font-medium' color='text.primary'>
-                    Evaluation Resume:
+                    {dictionary.split_service.evaluation_result_step.evaluation_resume}:
                   </Typography>
                   <div>
                     <div className='flex items-center gap-4'>
-                      <Typography className='min-is-[100px]'>Date :</Typography>
+                      <Typography className='min-is-[100px]'>
+                        {dictionary.split_service.evaluation_result_step.date} :
+                      </Typography>
                       <Typography>{reportData?.date} </Typography>
                     </div>
                     <div className='flex items-center gap-4'>
-                      <Typography className='min-is-[100px]'>Total Amount:</Typography>
+                      <Typography className='min-is-[100px]'>
+                        {dictionary.split_service.evaluation_result_step.total_amount}:
+                      </Typography>
                       <Typography> {reportData?.evaluation_price * deedDetails.area} SAR</Typography>
                     </div>
                     <div className='flex items-center gap-4'>
-                      <Typography className='min-is-[100px]'>Unit price :</Typography>
+                      <Typography className='min-is-[100px]'>
+                        {dictionary.split_service.evaluation_result_step.unit_price} :
+                      </Typography>
                       <Typography>{reportData?.evaluation_price} SAR</Typography>
                     </div>
                   </div>
@@ -169,7 +182,7 @@ const EvaluationResultStep = ({
           <Grid item xs={12}>
             <div className='flex flex-col gap-4'>
               <Typography className='font-medium' color='text.primary'>
-                Evaluation Properties :
+                {dictionary.split_service.evaluation_result_step.evaluation_properties} :
               </Typography>
               <br></br>
             </div>
@@ -177,9 +190,9 @@ const EvaluationResultStep = ({
               <table className={tableStyles.table}>
                 <thead>
                   <tr className='border-be'>
-                    <th className='!bg-transparent'>Name</th>
+                    <th className='!bg-transparent'>{dictionary.split_service.evaluation_result_step.name}</th>
 
-                    <th className='!bg-transparent'>Value</th>
+                    <th className='!bg-transparent'>{dictionary.split_service.evaluation_result_step.value}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -208,29 +221,19 @@ const EvaluationResultStep = ({
             <Divider className='border-dashed' />
           </Grid>
           <Grid item xs={12}>
-            <Typography>
-              <Typography component='span' className='font-medium' color='text.primary'>
-                Note:
-              </Typography>{' '}
-              This evaluation has been conducted by Nokhba Company. The evaluator has prepared this assessment based on
-              the data provided for your deed. If you have any questions regarding the evaluation, please don’t hesitate
-              to contact the evaluator by email : "info@elite-co.net" .
-            </Typography>
+            <Typography>{dictionary.split_service.evaluation_result_step.note}</Typography>
           </Grid>
         </Grid>
         <Grid item xs={12}>
-          <Typography>
-            You can also print a PDF version of the report by clicking the "Print Report" button below.
-          </Typography>
+          <Typography>{dictionary.split_service.evaluation_result_step.print_note}</Typography>
           <Button
             onClick={generatePDF}
             style={{ marginTop: '20px' }}
             variant='outlined'
             color='secondary'
-            disabled={deedDetails === {}}
             endIcon={<DirectionalIcon ltrIconClass='ri-printer-fill' rtlIconClass='ri-arrow-right-line' />}
           >
-            Print Report
+            {dictionary.split_service.evaluation_result_step.print_report}
           </Button>
         </Grid>
       </Grid>

@@ -173,7 +173,7 @@ const SplitServiceResult = ({
         )
       },
       columnHelper.accessor('deed_number', {
-        header: 'Deed / Serial',
+        header: dictionary.elresult.deed_number,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -186,7 +186,7 @@ const SplitServiceResult = ({
         )
       }),
       columnHelper.accessor('adress', {
-        header: 'City / Area ',
+        header: dictionary.elresult.adress,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -199,7 +199,7 @@ const SplitServiceResult = ({
         )
       }),
       columnHelper.accessor('price', {
-        header: 'Deed / Evaluation Price',
+        header: dictionary.elresult.evaluation_price,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -212,7 +212,7 @@ const SplitServiceResult = ({
         )
       }),
       columnHelper.accessor('possible_loan', {
-        header: 'Max Possible Loan',
+        header: dictionary.elresult.possible_loan,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -224,23 +224,23 @@ const SplitServiceResult = ({
         )
       }),
       columnHelper.accessor('Equity', {
-        header: 'Equity',
+        header: dictionary.elresult.Equity,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <LinearProgress
                 color='primary'
-                value={row.original.equity_percent.toFixed(2)}
+                value={row.original.equity_percent.toFixed(2) * 100}
                 variant='determinate'
                 className='is-20'
               />
-              <Typography color='text.primary'>{`${row.original.equity_percent.toFixed(2)}%`}</Typography>
+              <Typography color='text.primary'>{`${row.original.equity_percent.toFixed(2) * 100}%`}</Typography>
             </div>
           </div>
         )
       }),
       columnHelper.accessor('Status', {
-        header: 'Request Status',
+        header: dictionary.elresult.Status,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -257,7 +257,7 @@ const SplitServiceResult = ({
       }),
 
       columnHelper.accessor('action', {
-        header: 'Action',
+        header: dictionary.elresult.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
             {row.original.status === 'PENDING' && (
@@ -377,11 +377,11 @@ const SplitServiceResult = ({
         <Grid item md={6} xs={12} mb={4}>
           {isAllwoed ? (
             <Alert variant='outlined' severity='success'>
-              Congratulations! Your request has been successfully processed. Please review the results below.
+              {dictionary.elresult.eligibility_sccuess}
             </Alert>
           ) : (
             <Alert variant='outlined' severity='error'>
-              Your request has been rejected. Please review the results below.
+              {dictionary.elresult.not_eligible}
             </Alert>
           )}
         </Grid>
