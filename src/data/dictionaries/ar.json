@@ -422,5 +422,14 @@
     "request_date": "تاريخ الطلب",
     "wizard_step": "خطوة المعالج",
     "search_eligibility_request": "بحث عن طلب الأهلية"
+  },
+  "elresult": {
+    "deed_number": "الصك / الرقم التسلسلي",
+    "adress": "المدينة / المنطقة",
+    "price": "سعر الصك / البورصة",
+    "possible_loan": "الحد الأقصى للقرض الممكن",
+    "Equity": "حقوق الملكية",
+    "Status": "حالة الطلب",
+    "action": "الإجراء"
   }
 }
