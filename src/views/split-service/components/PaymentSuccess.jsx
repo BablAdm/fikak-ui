@@ -4,11 +4,11 @@ import React from 'react'
 
 import { Box, Alert, Typography } from '@mui/material'
 
-const PaymentSuccess = () => {
+const PaymentSuccess = ({ dictionary }) => {
   return (
     <Box>
       <Alert variant='outlined' severity='success'>
-        Thank you for your payment. Your transaction has been completed successfully.
+        {dictionary.split_service.payment.payment_success}
       </Alert>
     </Box>
   )

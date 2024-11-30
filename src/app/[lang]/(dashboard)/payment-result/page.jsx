@@ -27,6 +27,7 @@ const StepConfirmation = () => {
   if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
 
   const { lang: locale } = useParams()
+
   const router = useRouter()
 
   const handleGoToDashboard = () => {
@@ -45,7 +46,6 @@ const StepConfirmation = () => {
         if (checkoutId && deedId) {
           const response = await getPaymentStatus(deedId, checkoutId)
 
-          console.log('response', response.message.data.status)
           setPaymentStatus(response.message.data.status)
 
           setLoading(false)
