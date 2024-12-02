@@ -123,7 +123,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
             </Typography>
             <Grid item xs={12} md={12}>
               <Alert variant='filled' severity='success'>
-                Please go to the eligibility result to see all the requested deeds
+                يرجى الذهاب إلى نتيجة الأهلية لمشاهدة جميع الصكوك المطلوبة
               </Alert>
             </Grid>
           </div>
