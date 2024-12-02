@@ -41,6 +41,8 @@ import {
 } from '@tanstack/react-table'
 import classnames from 'classnames'
 
+import { decimal } from 'valibot'
+
 import { getDeedList } from '@/services/eligibility-check/useDeedDetailsData'
 
 // Component Imports
@@ -49,6 +51,8 @@ import TableFilters from './TableFilters'
 
 // Util Imports
 import { getLocalizedUrl } from '@/utils/i18n'
+
+import formatNumbers from '@/utils/formatNumbers'
 
 // Style Imports
 
@@ -99,7 +103,7 @@ const requestStatus = {
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-const DeedListTable = ({ dictionary }) => {
+const DeedListTable = ({ dictionary, locale }) => {
   // States
   const [addDeedOpen, setAddDeedOpen] = useState(false)
   const [rowSelection, setRowSelection] = useState({})
@@ -149,7 +153,6 @@ const DeedListTable = ({ dictionary }) => {
   }
 
   // Hooks
-  const { lang: locale } = useParams()
 
   const columns = useMemo(
     () => [
@@ -217,7 +220,7 @@ const DeedListTable = ({ dictionary }) => {
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.deed_area}
+                {formatNumbers(locale, row.original.deed_area, 'decimal')}
               </Typography>
             </div>
           </div>

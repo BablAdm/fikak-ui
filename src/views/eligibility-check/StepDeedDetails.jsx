@@ -8,12 +8,12 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
 // MUI Imports
+import Loader from '@core/components/loader'
 import TabContext from '@mui/lab/TabContext'
 import TabPanel from '@mui/lab/TabPanel'
 import Checkbox from '@mui/material/Checkbox'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Tab from '@mui/material/Tab'
-import Loader from '@core/components/loader'
 
 // MUI Imports
 import Fab from '@mui/material/Fab'
@@ -29,17 +29,28 @@ import Alert from '@mui/material/Alert'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-import { getDeedDetailsData, getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
+import {
+  getDeedDetailsData,
+  getEligibilityDeedPriceData,
+  getUserLastActiveDeed,
+  updateEligibilityDeedPriceData
+} from '@/services/eligibility-check/useDeedDetailsData'
 
 const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary, paramDeedId, paramRequestId }) => {
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
 
+  const [deedConfigInfo, setDeedConfigInfo] = useState({})
   const [viewDeedData, setViewDeedData] = useState(true)
   const [createRequest, setCreateRequest] = useState(1)
   const [error, setErrorState] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [testMode, setTestMode] = useState(false)
+
+  const updateDeedPriceSettings = async () => {
+    await updateEligibilityDeedPriceData(deedDetails.name, paramRequestId, deedConfigInfo)
+  }
 
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
@@ -55,6 +66,13 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
 
           setDeedDetails(deedData.message)
           setDeedId(deedData.message.deed_number)
+
+          const configInfo = await getEligibilityDeedPriceData(deedData.message.name, paramRequestId)
+
+          if (configInfo && configInfo.message && configInfo.message.deed_name) {
+            setTestMode(true)
+            setDeedConfigInfo(configInfo.message)
+          }
         }
       } catch (error) {
         console.log(error)
@@ -185,6 +203,13 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   value='3'
                   label={dictionary.deed.Limits}
                   icon={<i className='ri-global-line' />}
+                  iconPosition='start'
+                />
+
+                <Tab
+                  value='4'
+                  label='حالة الرهن العقاري'
+                  icon={<i className='ri-settings-3-line' />}
                   iconPosition='start'
                 />
               </CustomTabList>
@@ -402,6 +427,69 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       aria-readonly='true'
                       value={deedDetails?.west_limit_length}
                     />
+                  </Grid>
+                </Grid>
+              </TabPanel>
+              <TabPanel value='4'>
+                <Grid container spacing={6}>
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='إجمالي مدفوعات الفائدة'
+                      placeholder='إجمالي مدفوعات الفائدة'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_interest_payment: e.target.value })}
+                      value={deedConfigInfo?.total_interest_payment}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='إجمالي مدفوعات الأصل'
+                      placeholder='إجمالي مدفوعات الأصل'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_principal_payment: e.target.value })}
+                      value={deedConfigInfo?.total_principal_payment}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='سعر الصك'
+                      placeholder='سعر الصك'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, deed_price: e.target.value })}
+                      value={deedConfigInfo?.deed_price}
+                    />
+                  </Grid>
+
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='المبلغ المدفوع مقدمًا'
+                      placeholder='المبلغ المدفوع مقدمًا'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, down_price: e.target.value })}
+                      value={deedConfigInfo?.down_price}
+                    />
+                  </Grid>
+                  <Grid item xs={12} hidden={!testMode}>
+                    <Alert variant='filled' severity='info'>
+                      يظهر هذا الزر فقط في وضع الاختبار، يمكنك تعديل القيمة الاختبارية وإجراء فحص الأهلية.
+                    </Alert>
+                  </Grid>
+                  <Grid item xs={12} md={6}></Grid>
+                  <Grid item xs={12} md={6}>
+                    <div className='mbe-5'>
+                      <Button
+                        hidden={!testMode}
+                        variant='outlined'
+                        color='secondary'
+                        onClick={updateDeedPriceSettings}
+                        startIcon={
+                          <DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />
+                        }
+                      >
+                        {' '}
+                        حفظ حالة الرهن العقاري
+                      </Button>
+                    </div>
                   </Grid>
                 </Grid>
               </TabPanel>

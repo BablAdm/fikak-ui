@@ -1,8 +1,6 @@
 'use client'
 
 // MUI Imports
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
 
 // MUI Imports
 
@@ -13,7 +11,7 @@ import Typography from '@mui/material/Typography'
 
 import CopyPastPayment from './CopyPast'
 
-const HyperpayForm = ({ deed_id, split_service_request }) => {
+const HyperpayForm = ({ deed_id, split_service_request, handleNext, setRequestStatus }) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
@@ -25,7 +23,12 @@ const HyperpayForm = ({ deed_id, split_service_request }) => {
       </Grid>
 
       <Grid item xs={12} ssr='false'>
-        <CopyPastPayment deed_id={deed_id} split_service_request={split_service_request}></CopyPastPayment>
+        <CopyPastPayment
+          handleNext={handleNext}
+          deed_id={deed_id}
+          setRequestStatus={setRequestStatus}
+          split_service_request={split_service_request}
+        ></CopyPastPayment>
       </Grid>
     </Grid>
   )

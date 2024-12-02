@@ -54,7 +54,8 @@
       "value": "Value",
       "note": "Note: This evaluation has been conducted by Nokhba Company. The evaluator has prepared this assessment based on the data provided for your deed. If you have any questions regarding the evaluation, please don’t hesitate to contact the evaluator by email: \"info@elite-co.net\".",
       "print_note": "You can also print a PDF version of the report by clicking the \"Print Report\" button below.",
-      "print_report": "Print Report"
+      "print_report": "Print Report",
+      "evaluation_pending": "Your evaluation request is being processed by an expert evaluator. This may take 1 or 2 days to receive a report. Thank you for your patience."
     }
   },
   "elgibilityCheck": "Eligibility Check",

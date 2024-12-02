@@ -12,3 +12,17 @@ export const getEvaluatorReport = async deed_id => {
     throw new Error(error)
   }
 }
+
+export const simulateEvaluatorWebhook = async split_service_request => {
+  try {
+    const response = await frappeClient.get(
+      '/api/method/fikak_app.fikak_api.mode_test_api.simulate_evaluator_webhook?response=&split_service_request=' +
+        split_service_request
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}

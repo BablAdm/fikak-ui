@@ -5,8 +5,8 @@ import CardContent from '@mui/material/CardContent'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
 
-import HyperpayForm from '../hyperpay'
 import DirectionalIcon from '@/components/DirectionalIcon'
+import HyperpayForm from '../hyperpay'
 import PaymentSuccess from './components/PaymentSuccess'
 
 const PaymentStep = ({
@@ -19,7 +19,9 @@ const PaymentStep = ({
   setIsConditionSubmitted,
   requestStatus,
   isConditionSubmitted,
-  splitServiceRequest
+  splitServiceRequest,
+  setSplitServiceRequest,
+  setRequestStatus
 }) => {
   return (
     <Grid container>
@@ -32,7 +34,12 @@ const PaymentStep = ({
         {!['Waiting For Payment', 'Pending', false].includes(requestStatus) ? (
           <PaymentSuccess dictionary={dictionary} />
         ) : (
-          <HyperpayForm deed_id={paramDeedId} split_service_request={splitServiceRequest} />
+          <HyperpayForm
+            setRequestStatus={setRequestStatus}
+            handleNext={handleNext}
+            deed_id={paramDeedId}
+            split_service_request={splitServiceRequest}
+          />
         )}
       </Grid>
       <Grid item xs={6}>
