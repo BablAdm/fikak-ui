@@ -4,17 +4,17 @@
 import { useEffect, useState } from 'react'
 
 // MUI Imports
-import { useParams, useSearchParams, useRouter } from 'next/navigation'
+import { useParams, useRouter, useSearchParams } from 'next/navigation'
 
 import Loader from '@core/components/loader'
 
-import { Container, Card, Grid, Button, Stack } from '@mui/material'
+import { Button, Card, Container, Grid, Stack } from '@mui/material'
 
 import { getPaymentStatus } from '@/services/payments/useHyperpay'
-import SuccessPayment from '@/views/payment-result/SuccessPayment'
+import { getLocalizedUrl } from '@/utils/i18n'
 import ErrorPayment from '@/views/payment-result/ErrorPayment'
 import PendingPayment from '@/views/payment-result/PendingPayment'
-import { getLocalizedUrl } from '@/utils/i18n'
+import SuccessPayment from '@/views/payment-result/SuccessPayment'
 
 const StepConfirmation = () => {
   const searchParams = useSearchParams()

@@ -433,17 +433,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       check
                     </Alert>
                   </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label='Current Market Deed Price'
-                      placeholder='Current Market Deed Price'
-                      onChange={e =>
-                        setDeedConfigInfo({ ...deedConfigInfo, current_market_deed_price: e.target.value })
-                      }
-                      value={deedConfigInfo?.current_market_deed_price}
-                    />
-                  </Grid>
+
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
@@ -453,7 +443,6 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       value={deedConfigInfo?.total_interest_payment}
                     />
                   </Grid>
-
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
@@ -461,6 +450,25 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       placeholder='Total Principal Payment'
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_principal_payment: e.target.value })}
                       value={deedConfigInfo?.total_principal_payment}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='Deed Price'
+                      placeholder='Deed Price'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, deed_price: e.target.value })}
+                      value={deedConfigInfo?.deed_price}
+                    />
+                  </Grid>
+
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='Down Price'
+                      placeholder='Down Price'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, down_price: e.target.value })}
+                      value={deedConfigInfo?.down_price}
                     />
                   </Grid>
 

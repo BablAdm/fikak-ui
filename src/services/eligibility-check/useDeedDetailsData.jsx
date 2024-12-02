@@ -125,6 +125,7 @@ export const getDeedList = async (filters, globalFilter, page, size, sorting) =>
  */
 export const getEligibilityDeedPriceData = async (deed_id = null, request_id = null) => {
   try {
+    debugger
     const response = await frappeClient.get(
       'api/method/fikak_app.fikak_api.mode_test_api.get_eligibility_request_deed_data',
       {
@@ -134,7 +135,7 @@ export const getEligibilityDeedPriceData = async (deed_id = null, request_id = n
         }
       }
     )
-
+    debugger
     return response.data
   } catch (error) {
     console.error(error)
@@ -151,9 +152,10 @@ export const updateEligibilityDeedPriceData = async (deed_id = null, request_id 
       deed_id: deed_id,
       request_id: request_id,
       updated_fields: {
-        current_market_deed_price: updated_fields.current_market_deed_price,
         total_interest_payment: updated_fields.total_interest_payment,
         total_principal_payment: updated_fields.total_principal_payment,
+        deed_price: updated_fields.deed_price,
+        down_price: updated_fields.down_price,
         status: 'NEW'
       }
     }
