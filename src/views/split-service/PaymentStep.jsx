@@ -19,7 +19,9 @@ const PaymentStep = ({
   setIsConditionSubmitted,
   requestStatus,
   isConditionSubmitted,
-  splitServiceRequest
+  splitServiceRequest,
+  setSplitServiceRequest,
+  setRequestStatus
 }) => {
   return (
     <Grid container>
@@ -32,7 +34,12 @@ const PaymentStep = ({
         {!['Waiting For Payment', 'Pending', false].includes(requestStatus) ? (
           <PaymentSuccess dictionary={dictionary} />
         ) : (
-          <HyperpayForm handleNext={handleNext} deed_id={paramDeedId} split_service_request={splitServiceRequest} />
+          <HyperpayForm
+            setRequestStatus={setRequestStatus}
+            handleNext={handleNext}
+            deed_id={paramDeedId}
+            split_service_request={splitServiceRequest}
+          />
         )}
       </Grid>
       <Grid item xs={6}>

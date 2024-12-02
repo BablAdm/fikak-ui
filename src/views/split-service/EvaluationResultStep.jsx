@@ -9,6 +9,7 @@ import Button from '@mui/material/Button'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
+
 // MUI Imports
 import Alert from '@mui/material/Alert'
 
@@ -21,6 +22,7 @@ import DirectionalIcon from '@/components/DirectionalIcon'
 import './print.css'
 
 import { getEvaluatorReport, simulateEvaluatorWebhook } from '@/services/evaluators/useEvaluatorReport'
+
 // Component Imports
 import { checkTestMode } from '@/services/payments/useHyperpay'
 
@@ -78,12 +80,8 @@ const EvaluationResultStep = ({
     setIsChecked(true)
   }
 
-  const handleCheckboxChange = event => {
-    setIsChecked(event.target.checked)
-  }
-
   const simulateWebhook = async () => {
-    const resp = await simulateEvaluatorWebhook(splitServiceRequest)
+    await simulateEvaluatorWebhook(splitServiceRequest)
 
     const response = await getEvaluatorReport(paramDeedId)
 
@@ -94,6 +92,7 @@ const EvaluationResultStep = ({
       setDisplayReport(true)
     }
   }
+
   const generatePDF = () => {
     window.print()
   }
@@ -109,8 +108,10 @@ const EvaluationResultStep = ({
         setDeedDetails(response.message.report.deed_details)
         setDisplayReport(true)
       }
+
       // check the test mode
       const resp = await checkTestMode()
+
       if (resp.message.test_mode == 1) setTestMode(true)
     }
 
@@ -136,8 +137,7 @@ const EvaluationResultStep = ({
         </Grid>
         <Grid item xs={12} hidden={!testMode}>
           <Alert variant='filled' severity='info'>
-            This tab is displayed only in test mode , You can process the evaluator hook for testing by clicking on the
-            following button
+            يظهر هذا التبويب فقط في وضع الاختبار، يمكنك تشغيل رابط المُقيِّم للاختبار بالنقر على الزر التالي.
           </Alert>
           <Button
             hidden={!testMode}
@@ -147,7 +147,7 @@ const EvaluationResultStep = ({
             color='secondary'
             endIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-arrow-right-line' />}
           >
-            Retrieve realestate deed evaluation
+            استرداد تقييم صك العقار
           </Button>
         </Grid>
       </Grid>

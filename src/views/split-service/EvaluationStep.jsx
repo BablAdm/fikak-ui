@@ -19,7 +19,11 @@ const EvaluationStep = ({
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
-  requestStatus
+  requestStatus,
+  isConditionSubmitted,
+  splitServiceRequest,
+  setSplitServiceRequest,
+  setRequestStatus
 }) => {
   const [isChecked, setIsChecked] = useState(false) // Checkbox state
 
@@ -34,6 +38,10 @@ const EvaluationStep = ({
   const handleProceed = async event => {
     try {
       const response = await submitEvaluationRequest(paramDeedId)
+
+      // console.log('response', response.message.data, response.data)
+      setSplitServiceRequest(response.message.data.name)
+      setRequestStatus(response.message.data.status)
 
       handleNext()
     } catch (error) {

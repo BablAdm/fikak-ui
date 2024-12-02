@@ -73,8 +73,6 @@ export const updateDeedRequestStep = async (deed_id, wizard_step) => {
       }
     }
 
-    debugger
-
     const response = await frappeClient.post(
       '/api/method/fikak_app.fikak_api.integrations_watheq_api.update_deed_doc',
       data
@@ -125,7 +123,6 @@ export const getDeedList = async (filters, globalFilter, page, size, sorting) =>
  */
 export const getEligibilityDeedPriceData = async (deed_id = null, request_id = null) => {
   try {
-    debugger
     const response = await frappeClient.get(
       'api/method/fikak_app.fikak_api.mode_test_api.get_eligibility_request_deed_data',
       {
@@ -135,10 +132,11 @@ export const getEligibilityDeedPriceData = async (deed_id = null, request_id = n
         }
       }
     )
-    debugger
+
     return response.data
   } catch (error) {
     console.error(error)
+
     return {}
   }
 }
@@ -159,6 +157,7 @@ export const updateEligibilityDeedPriceData = async (deed_id = null, request_id 
         status: 'NEW'
       }
     }
+
     const response = await frappeClient.post(
       'api/method/fikak_app.fikak_api.mode_test_api.update_eligibility_request_deed_data',
       data
@@ -167,6 +166,7 @@ export const updateEligibilityDeedPriceData = async (deed_id = null, request_id 
     return response.data
   } catch (error) {
     console.error(error)
+
     return {}
   }
 }

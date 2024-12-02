@@ -17,8 +17,9 @@ import CustomAvatar from '@core/components/mui/Avatar'
 import Loader from '@core/components/loader'
 
 import { getDeedsStats } from '@/services/eligibility-check/useDeedDetailsData'
+import formatNumbers from '@/utils/formatNumbers'
 
-const DeedListCards = ({ dictionary }) => {
+const DeedListCards = ({ dictionary, locale }) => {
   const [loading, setLoading] = useState(true)
 
   const [deedStats, setDeedStats] = useState({
@@ -50,25 +51,25 @@ const DeedListCards = ({ dictionary }) => {
   // Vars
   const data = [
     {
-      title: deedStats.all_deeds_number,
+      title: formatNumbers(locale, deedStats.all_deeds_number, 'decimal'),
       subtitle: dictionary.deedStats.all_deeds_number,
       icon: 'ri-building-4-line',
       color: 'primary'
     },
     {
-      title: deedStats.not_eligible,
+      title: formatNumbers(locale, deedStats.not_eligible, 'decimal'),
       subtitle: dictionary.deedStats.not_eligible,
       icon: 'ri-forbid-line',
       color: 'error'
     },
     {
-      title: deedStats.eligible_for_split,
+      title: formatNumbers(locale, deedStats.eligible_for_split, 'decimal'),
       subtitle: dictionary.deedStats.eligible_for_split,
       icon: 'ri-pie-chart-2-line',
       color: 'info'
     },
     {
-      title: deedStats.eligible_for_loan,
+      title: formatNumbers(locale, deedStats.eligible_for_loan, 'decimal'),
       subtitle: dictionary.deedStats.eligible_for_loan,
       icon: 'ri-exchange-dollar-line',
       color: 'success'

@@ -41,7 +41,9 @@ const getStepContent = (
   setIsConditionSubmitted,
   requestStatus,
   isConditionSubmitted,
-  splitServiceRequest
+  splitServiceRequest,
+  setSplitServiceRequest,
+  setRequestStatus
 ) => {
   const Tag =
     step === 0
@@ -66,6 +68,8 @@ const getStepContent = (
       requestStatus={requestStatus}
       isConditionSubmitted={isConditionSubmitted}
       splitServiceRequest={splitServiceRequest}
+      setSplitServiceRequest={setSplitServiceRequest}
+      setRequestStatus={setRequestStatus}
     />
   )
 }
@@ -207,7 +211,9 @@ const SplitService = ({ dictionary }) => {
           setIsConditionSubmitted,
           requestStatus,
           isConditionSubmitted,
-          splitServiceRequest
+          splitServiceRequest,
+          setSplitServiceRequest,
+          setRequestStatus
         )}
       </CardContent>
     </Card>

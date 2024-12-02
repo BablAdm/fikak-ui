@@ -2,6 +2,7 @@
 
 // React Imports
 import { useEffect, useMemo, useState } from 'react'
+import * as React from 'react'
 
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
@@ -9,6 +10,7 @@ import { useParams } from 'next/navigation'
 import TableFilters from '@views/apps/deed/list/TableFilters'
 
 // MUI Imports
+import Popover from '@mui/material/Popover'
 import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
 import Chip from '@mui/material/Chip'
@@ -45,6 +47,8 @@ import { getLocalizedUrl } from '@/utils/i18n'
 
 // Component Imports
 import { getEligibilityResult } from '@/services/eligibility-check/useEligibilityResult'
+
+import formatNumbers from '@/utils/formatNumbers'
 
 const fuzzyFilter = (row, columnId, value, addMeta) => {
   // Rank the item
@@ -158,16 +162,6 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
   // Hooks
   const { lang: locale } = useParams()
 
-  const formatNumbers = value => {
-    const formattedNumber = new Intl.NumberFormat('en-SA', {
-      style: 'currency',
-      currency: 'SAR',
-      minimumFractionDigits: 0 // No decimals
-    }).format(value)
-
-    return formattedNumber
-  }
-
   const columns = useMemo(
     () => [
       {
@@ -205,7 +199,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
           </div>
         )
       }),
-      columnHelper.accessor('adress', {
+      columnHelper.accessor('address', {
         header: dictionary.elresult.adress,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
@@ -213,38 +207,182 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
               <Typography color='text.primary' className='font-medium'>
                 {row.original.deed_city}
               </Typography>
-              <Typography variant='body2'> {row.original.deed_area} m2</Typography>
+              <Typography variant='body2'>
+                {' '}
+                {formatNumbers(locale, row.original.deed_area, 'decimal')} {dictionary.global.meter_square}
+              </Typography>
             </div>
           </div>
         )
       }),
       columnHelper.accessor('price', {
-        header: dictionary.elresult.price,
+        header: () => {
+          const [anchorEl, setAnchorEl] = useState(null)
+
+          const handlePopoverOpen = event => {
+            setAnchorEl(event.currentTarget)
+          }
+
+          const handlePopoverClose = () => {
+            setAnchorEl(null)
+          }
+
+          const open = Boolean(anchorEl)
+
+          return (
+            <div className='flex items-center gap-2'>
+              <span>{dictionary.elresult.price}</span>
+              <i
+                className='ri-information-line text-gray-500 cursor-pointer'
+                aria-owns={open ? 'mouse-over-popover' : undefined}
+                aria-haspopup='true'
+                onMouseEnter={handlePopoverOpen}
+                onMouseLeave={handlePopoverClose}
+              ></i>
+              <Popover
+                id='mouse-over-popover'
+                sx={{
+                  pointerEvents: 'none' // Makes it hoverable
+                }}
+                open={open}
+                anchorEl={anchorEl}
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'left'
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'left'
+                }}
+                onClose={handlePopoverClose}
+                disableRestoreFocus
+              >
+                <Typography sx={{ p: 1, backgroundColor: 'white', color: 'black', borderRadius: '4px' }}>
+                  {dictionary.elresult.pricing_popover}
+                </Typography>
+              </Popover>
+            </div>
+          )
+        },
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {formatNumbers(row.original.last_price_registred)}
+                {formatNumbers(locale, row.original.bursa_price)}
               </Typography>
-              <Typography variant='body2'> : {formatNumbers(row.original.bursa_price)} </Typography>
+              <Typography variant='body2'> {formatNumbers(locale, row.original.last_price_registred)}</Typography>
             </div>
           </div>
         )
       }),
       columnHelper.accessor('possible_loan', {
-        header: dictionary.elresult.possible_loan,
+        header: () => {
+          const [anchorEl, setAnchorEl] = useState(null)
+
+          const handlePopoverOpen = event => {
+            setAnchorEl(event.currentTarget)
+          }
+
+          const handlePopoverClose = () => {
+            setAnchorEl(null)
+          }
+
+          const open = Boolean(anchorEl)
+
+          return (
+            <div className='flex items-center gap-2'>
+              <span>{dictionary.elresult.possible_loan}</span>
+              <i
+                className='ri-information-line text-gray-500 cursor-pointer'
+                aria-owns={open ? 'mouse-over-popover' : undefined}
+                aria-haspopup='true'
+                onMouseEnter={handlePopoverOpen}
+                onMouseLeave={handlePopoverClose}
+              ></i>
+              <Popover
+                id='mouse-over-popover'
+                sx={{
+                  pointerEvents: 'none' // Makes it hoverable
+                }}
+                open={open}
+                anchorEl={anchorEl}
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'left'
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'left'
+                }}
+                onClose={handlePopoverClose}
+                disableRestoreFocus
+              >
+                <Typography sx={{ p: 1, backgroundColor: 'white', color: 'black', borderRadius: '4px' }}>
+                  {dictionary.elresult.loan_max_popover}
+                </Typography>
+              </Popover>
+            </div>
+          )
+        },
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {formatNumbers(row.original.loan_amount.toFixed(0))} SAR
+                {formatNumbers(locale, row.original.loan_amount.toFixed(0))}
               </Typography>
             </div>
           </div>
         )
       }),
       columnHelper.accessor('Equity', {
-        header: dictionary.elresult.Equity,
+        header: () => {
+          const [anchorEl, setAnchorEl] = useState(null)
+
+          const handlePopoverOpen = event => {
+            setAnchorEl(event.currentTarget)
+          }
+
+          const handlePopoverClose = () => {
+            setAnchorEl(null)
+          }
+
+          const open = Boolean(anchorEl)
+
+          return (
+            <div className='flex items-center gap-2'>
+              <span>{dictionary.elresult.Equity}</span>
+              <i
+                className='ri-information-line text-gray-500 cursor-pointer'
+                aria-owns={open ? 'mouse-over-popover' : undefined}
+                aria-haspopup='true'
+                onMouseEnter={handlePopoverOpen}
+                onMouseLeave={handlePopoverClose}
+              ></i>
+              <Popover
+                id='mouse-over-popover'
+                sx={{
+                  pointerEvents: 'none' // Makes it hoverable
+                }}
+                open={open}
+                anchorEl={anchorEl}
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'left'
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'left'
+                }}
+                onClose={handlePopoverClose}
+                disableRestoreFocus
+              >
+                <Typography sx={{ p: 1, backgroundColor: 'white', color: 'black', borderRadius: '4px' }}>
+                  {dictionary.elresult.equity_percent_popover}
+                </Typography>
+              </Popover>
+            </div>
+          )
+        },
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
@@ -254,7 +392,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
                 variant='determinate'
                 className='is-20'
               />
-              <Typography color='text.primary'>{`${row.original.equity_percent.toFixed(2) * 100}%`}</Typography>
+              <Typography color='text.primary'>{`${formatNumbers(locale, row.original.equity_percent.toFixed(2), 'percent')}`}</Typography>
             </div>
           </div>
         )
@@ -266,7 +404,7 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
             <div className='flex flex-col'>
               <Chip
                 variant='tonal'
-                label={row.original.status}
+                label={row.original.status_label}
                 size='small'
                 color={requestStatus[row.original.status]}
                 className='capitalize'

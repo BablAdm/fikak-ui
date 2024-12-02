@@ -40,6 +40,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
+
   const [deedConfigInfo, setDeedConfigInfo] = useState({})
   const [viewDeedData, setViewDeedData] = useState(true)
   const [createRequest, setCreateRequest] = useState(1)
@@ -55,6 +56,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
     const fetchCurrentDeedData = async () => {
       try {
         const deedData = await getUserLastActiveDeed(paramDeedId, paramRequestId)
+
         if (paramRequestId && deedData.message.number_of_deeds > 1) {
           setViewDeedData(false)
         } else {
@@ -139,7 +141,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
             </Typography>
             <Grid item xs={12} md={12}>
               <Alert variant='filled' severity='success'>
-                Please go to the eligibility result to see all the requested deeds
+                يرجى الذهاب إلى نتيجة الأهلية لمشاهدة جميع الصكوك المطلوبة
               </Alert>
             </Grid>
           </div>
@@ -206,7 +208,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
 
                 <Tab
                   value='4'
-                  label='Mortgage status'
+                  label='حالة الرهن العقاري'
                   icon={<i className='ri-settings-3-line' />}
                   iconPosition='start'
                 />
@@ -433,8 +435,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
-                      label='Total Interest Payment'
-                      placeholder='Total Interest Payment'
+                      label='إجمالي مدفوعات الفائدة'
+                      placeholder='إجمالي مدفوعات الفائدة'
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_interest_payment: e.target.value })}
                       value={deedConfigInfo?.total_interest_payment}
                     />
@@ -442,8 +444,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
-                      label='Total Principal Payment'
-                      placeholder='Total Principal Payment'
+                      label='إجمالي مدفوعات الأصل'
+                      placeholder='إجمالي مدفوعات الأصل'
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_principal_payment: e.target.value })}
                       value={deedConfigInfo?.total_principal_payment}
                     />
@@ -451,8 +453,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
-                      label='Deed Price'
-                      placeholder='Deed Price'
+                      label='سعر الصك'
+                      placeholder='سعر الصك'
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, deed_price: e.target.value })}
                       value={deedConfigInfo?.deed_price}
                     />
@@ -461,16 +463,15 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
-                      label='Down Price'
-                      placeholder='Down Price'
+                      label='المبلغ المدفوع مقدمًا'
+                      placeholder='المبلغ المدفوع مقدمًا'
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, down_price: e.target.value })}
                       value={deedConfigInfo?.down_price}
                     />
                   </Grid>
                   <Grid item xs={12} hidden={!testMode}>
                     <Alert variant='filled' severity='info'>
-                      This button is displayed only in test mode, You can adjust test value and process the Elegibility
-                      check
+                      يظهر هذا الزر فقط في وضع الاختبار، يمكنك تعديل القيمة الاختبارية وإجراء فحص الأهلية.
                     </Alert>
                   </Grid>
                   <Grid item xs={12} md={6}></Grid>
@@ -486,7 +487,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                         }
                       >
                         {' '}
-                        Save Mortgage status
+                        حفظ حالة الرهن العقاري
                       </Button>
                     </div>
                   </Grid>

@@ -39,7 +39,7 @@ import classnames from 'classnames'
 
 import tableStyles from '@core/styles/table.module.css'
 
-import { set } from 'date-fns'
+import formatNumbers from '@/utils/formatNumbers'
 
 import { getSplitServiceResult } from '@/services/split-service/useSplitService'
 
@@ -138,16 +138,6 @@ const SplitServiceResult = ({
   // Hooks
   const { lang: locale } = useParams()
 
-  const formatNumbers = value => {
-    const formattedNumber = new Intl.NumberFormat('en-SA', {
-      style: 'currency',
-      currency: 'SAR',
-      minimumFractionDigits: 0 // No decimals
-    }).format(value)
-
-    return formattedNumber
-  }
-
   const columns = useMemo(
     () => [
       {
@@ -193,7 +183,10 @@ const SplitServiceResult = ({
               <Typography color='text.primary' className='font-medium'>
                 {row.original.deed_city}
               </Typography>
-              <Typography variant='body2'> {row.original.deed_area} m2</Typography>
+              <Typography variant='body2'>
+                {' '}
+                {formatNumbers(locale, row.original.deed_area, 'decimal')} {dictionary.global.meter_square}
+              </Typography>
             </div>
           </div>
         )
@@ -204,9 +197,9 @@ const SplitServiceResult = ({
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {formatNumbers(row.original.last_price_registred)}
+                {formatNumbers(locale, row.original.last_price_registred)}
               </Typography>
-              <Typography variant='body2'> {formatNumbers(row.original.bursa_price)} </Typography>
+              <Typography variant='body2'>{formatNumbers(locale, row.original.bursa_price)} </Typography>
             </div>
           </div>
         )
@@ -217,7 +210,7 @@ const SplitServiceResult = ({
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {formatNumbers(row.original.loan_amount.toFixed(0))} SAR
+                {formatNumbers(locale, row.original.loan_amount.toFixed(0))}
               </Typography>
             </div>
           </div>
@@ -234,7 +227,7 @@ const SplitServiceResult = ({
                 variant='determinate'
                 className='is-20'
               />
-              <Typography color='text.primary'>{`${row.original.equity_percent.toFixed(2) * 100}%`}</Typography>
+              <Typography color='text.primary'>{`${formatNumbers(locale, row.original.equity_percent.toFixed(2), 'percent')}`}</Typography>
             </div>
           </div>
         )
