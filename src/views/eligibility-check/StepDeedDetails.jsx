@@ -204,14 +204,12 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   iconPosition='start'
                 />
 
-                {testMode && (
-                  <Tab
-                    value='4'
-                    label='Mortgage status'
-                    icon={<i className='ri-settings-3-line' />}
-                    iconPosition='start'
-                  />
-                )}
+                <Tab
+                  value='4'
+                  label='Mortgage status'
+                  icon={<i className='ri-settings-3-line' />}
+                  iconPosition='start'
+                />
               </CustomTabList>
               <TabPanel value='1'>
                 <Grid item xs={12}>
@@ -430,7 +428,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   </Grid>
                 </Grid>
               </TabPanel>
-              <TabPanel value='4' hidden={!testMode}>
+              <TabPanel value='4'>
                 <Grid container spacing={6}>
                   <Grid item xs={12} md={6}>
                     <TextField
@@ -469,7 +467,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       value={deedConfigInfo?.down_price}
                     />
                   </Grid>
-                  <Grid item xs={12}>
+                  <Grid item xs={12} hidden={!testMode}>
                     <Alert variant='filled' severity='info'>
                       This button is displayed only in test mode, You can adjust test value and process the Elegibility
                       check
@@ -479,6 +477,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   <Grid item xs={12} md={6}>
                     <div className='mbe-5'>
                       <Button
+                        hidden={!testMode}
                         variant='outlined'
                         color='secondary'
                         onClick={updateDeedPriceSettings}

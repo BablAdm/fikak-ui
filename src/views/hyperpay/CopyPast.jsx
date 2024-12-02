@@ -52,7 +52,8 @@ const CopyPastPayment = ({ deed_id, split_service_request, handleNext }) => {
           document.body.appendChild(script)
           setIsLoaded(true)
 
-          checkTestMode()
+          const resp = await checkTestMode()
+          if (resp.message.test_mode == 1) setTestMode(true)
 
           return () => {
             document.body.removeChild(script)
@@ -86,26 +87,28 @@ const CopyPastPayment = ({ deed_id, split_service_request, handleNext }) => {
         <p>Loading payment widget...</p>
       )}
       <Grid container spacing={6}>
-        <Grid item xs={12}>
+        <Grid item xs={12} hidden={!testMode}>
           <Alert variant='filled' severity='info'>
             This Button is displayed only in test mode, You can ignore the payment directly by clicking in the button
           </Alert>
-        </Grid>
-        <Grid item xs={12} md={6}></Grid>
-        <Grid item xs={12} md={6}>
-          <div className='mbe-5'>
-            <Button
-              variant='outlined'
-              color='secondary'
-              onClick={markPaymentAsDone}
-              startIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />}
-            >
-              {' '}
-              Ignore the payment
-            </Button>
-          </div>
+          <br></br>
+          <Grid item xs={12} md={6}></Grid>
+          <Grid item xs={12} md={6}>
+            <div className='mbe-5'>
+              <Button
+                variant='outlined'
+                color='secondary'
+                onClick={markPaymentAsDone}
+                startIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />}
+              >
+                {' '}
+                Ignore the payment
+              </Button>
+            </div>
+          </Grid>
         </Grid>
       </Grid>
+      <br></br>
     </div>
   )
 }

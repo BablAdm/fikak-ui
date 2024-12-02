@@ -21,6 +21,8 @@ import DirectionalIcon from '@/components/DirectionalIcon'
 import './print.css'
 
 import { getEvaluatorReport, simulateEvaluatorWebhook } from '@/services/evaluators/useEvaluatorReport'
+// Component Imports
+import { checkTestMode } from '@/services/payments/useHyperpay'
 
 // Vars
 const data = [
@@ -70,6 +72,8 @@ const EvaluationResultStep = ({
   const [reportProps, setReportProps] = useState({}) //
   const [deedDetails, setDeedDetails] = useState({}) //
   const [displayReport, setDisplayReport] = useState(false) //
+  const [testMode, setTestMode] = useState(false)
+
   if (requestStatus !== false && !isChecked) {
     setIsChecked(true)
   }
@@ -79,9 +83,8 @@ const EvaluationResultStep = ({
   }
 
   const simulateWebhook = async () => {
-    debugger
     const resp = await simulateEvaluatorWebhook(splitServiceRequest)
-    debugger
+
     const response = await getEvaluatorReport(paramDeedId)
 
     if (response.message.report) {
@@ -106,6 +109,9 @@ const EvaluationResultStep = ({
         setDeedDetails(response.message.report.deed_details)
         setDisplayReport(true)
       }
+      // check the test mode
+      const resp = await checkTestMode()
+      if (resp.message.test_mode == 1) setTestMode(true)
     }
 
     fetchData()
@@ -128,12 +134,13 @@ const EvaluationResultStep = ({
             <Divider className='border-dashed' />
           </Grid>
         </Grid>
-        <Grid item xs={12}>
+        <Grid item xs={12} hidden={!testMode}>
           <Alert variant='filled' severity='info'>
-            This tab is displayed only in test mode, You can process the evaluator hook for testing by clicking on the
+            This tab is displayed only in test mode , You can process the evaluator hook for testing by clicking on the
             following button
           </Alert>
           <Button
+            hidden={!testMode}
             onClick={simulateWebhook}
             style={{ marginTop: '20px' }}
             variant='outlined'
