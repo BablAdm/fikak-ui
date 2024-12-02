@@ -2,17 +2,31 @@
 
 // React Imports
 import { useEffect, useState } from 'react'
+// MUI IMports
+import Button from '@mui/material/Button'
+import Grid from '@mui/material/Grid'
+// MUI Imports
+import Alert from '@mui/material/Alert'
 
 // Component Imports
-import { processPayment, getPaymentMethods } from '@/services/payments/useHyperpay'
+import DirectionalIcon from '@components/DirectionalIcon'
+// Component Imports
+import { checkTestMode, getPaymentMethods, processPayment, updatePaymentStatus } from '@/services/payments/useHyperpay'
 
-const CopyPastPayment = ({ deed_id, split_service_request }) => {
+const CopyPastPayment = ({ deed_id, split_service_request, handleNext }) => {
   const [isLoaded, setIsLoaded] = useState(false)
   const [paymentMethods, setPaymentMethods] = useState('')
   const [callback, setCallback] = useState('')
+  const [testMode, setTestMode] = useState(false)
 
   const baseUrl = `${window.location.origin}`
   const language = typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : null
+
+  const markPaymentAsDone = async () => {
+    const response = await updatePaymentStatus(split_service_request)
+    debugger
+    handleNext()
+  }
 
   useEffect(() => {
     const fetchData = async () => {
@@ -37,6 +51,9 @@ const CopyPastPayment = ({ deed_id, split_service_request }) => {
           script.async = true
           document.body.appendChild(script)
           setIsLoaded(true)
+
+          const resp = await checkTestMode()
+          if (resp.message.test_mode == 1) setTestMode(true)
 
           return () => {
             document.body.removeChild(script)
@@ -69,6 +86,29 @@ const CopyPastPayment = ({ deed_id, split_service_request }) => {
       ) : (
         <p>Loading payment widget...</p>
       )}
+      <Grid container spacing={6}>
+        <Grid item xs={12} hidden={!testMode}>
+          <Alert variant='filled' severity='info'>
+            This Button is displayed only in test mode, You can ignore the payment directly by clicking in the button
+          </Alert>
+          <br></br>
+          <Grid item xs={12} md={6}></Grid>
+          <Grid item xs={12} md={6}>
+            <div className='mbe-5'>
+              <Button
+                variant='outlined'
+                color='secondary'
+                onClick={markPaymentAsDone}
+                startIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />}
+              >
+                {' '}
+                Ignore the payment
+              </Button>
+            </div>
+          </Grid>
+        </Grid>
+      </Grid>
+      <br></br>
     </div>
   )
 }

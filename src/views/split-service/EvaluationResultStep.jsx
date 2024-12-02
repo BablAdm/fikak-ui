@@ -9,6 +9,8 @@ import Button from '@mui/material/Button'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
+// MUI Imports
+import Alert from '@mui/material/Alert'
 
 // Component Imports
 
@@ -18,7 +20,9 @@ import tableStyles from '@core/styles/table.module.css'
 import DirectionalIcon from '@/components/DirectionalIcon'
 import './print.css'
 
-import { getEvaluatorReport } from '@/services/evaluators/useEvaluatorReport'
+import { getEvaluatorReport, simulateEvaluatorWebhook } from '@/services/evaluators/useEvaluatorReport'
+// Component Imports
+import { checkTestMode } from '@/services/payments/useHyperpay'
 
 // Vars
 const data = [
@@ -60,12 +64,15 @@ const EvaluationResultStep = ({
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
-  requestStatus
+  requestStatus,
+  splitServiceRequest
 }) => {
   const [isChecked, setIsChecked] = useState(false) // Checkbox state
   const [reportData, setReportData] = useState({}) //
   const [reportProps, setReportProps] = useState({}) //
   const [deedDetails, setDeedDetails] = useState({}) //
+  const [displayReport, setDisplayReport] = useState(false) //
+  const [testMode, setTestMode] = useState(false)
 
   if (requestStatus !== false && !isChecked) {
     setIsChecked(true)
@@ -75,6 +82,18 @@ const EvaluationResultStep = ({
     setIsChecked(event.target.checked)
   }
 
+  const simulateWebhook = async () => {
+    const resp = await simulateEvaluatorWebhook(splitServiceRequest)
+
+    const response = await getEvaluatorReport(paramDeedId)
+
+    if (response.message.report) {
+      setReportData(response.message.report)
+      setReportProps(response.message.report.report_props)
+      setDeedDetails(response.message.report.deed_details)
+      setDisplayReport(true)
+    }
+  }
   const generatePDF = () => {
     window.print()
   }
@@ -84,9 +103,15 @@ const EvaluationResultStep = ({
     const fetchData = async () => {
       const response = await getEvaluatorReport(paramDeedId)
 
-      setReportData(response.message.report)
-      setReportProps(response.message.report.report_props)
-      setDeedDetails(response.message.report.deed_details)
+      if (response.message.report) {
+        setReportData(response.message.report)
+        setReportProps(response.message.report.report_props)
+        setDeedDetails(response.message.report.deed_details)
+        setDisplayReport(true)
+      }
+      // check the test mode
+      const resp = await checkTestMode()
+      if (resp.message.test_mode == 1) setTestMode(true)
     }
 
     fetchData()
@@ -94,7 +119,39 @@ const EvaluationResultStep = ({
 
   return (
     <Grid container spacing={6}>
-      <Grid className='sm:!p-12'>
+      <Grid className='sm:!p-12' hidden={displayReport}>
+        <Grid container spacing={6} style={{ width: '100%', borderCollapse: 'collapse' }} className='previewCard'>
+          <Grid item xs={12}>
+            <div className='flex flex-col'>
+              <Typography variant='h5'> {dictionary.split_service.evaluation_result_step.evaluation_resume}</Typography>
+              <Typography color='text.primary'>
+                {dictionary.split_service.evaluation_result_step.evaluation_pending}
+              </Typography>
+            </div>
+          </Grid>
+
+          <Grid item xs={12}>
+            <Divider className='border-dashed' />
+          </Grid>
+        </Grid>
+        <Grid item xs={12} hidden={!testMode}>
+          <Alert variant='filled' severity='info'>
+            This tab is displayed only in test mode , You can process the evaluator hook for testing by clicking on the
+            following button
+          </Alert>
+          <Button
+            hidden={!testMode}
+            onClick={simulateWebhook}
+            style={{ marginTop: '20px' }}
+            variant='outlined'
+            color='secondary'
+            endIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-arrow-right-line' />}
+          >
+            Retrieve realestate deed evaluation
+          </Button>
+        </Grid>
+      </Grid>
+      <Grid className='sm:!p-12' hidden={!displayReport}>
         <Grid container spacing={6} style={{ width: '100%', borderCollapse: 'collapse' }} className='previewCard'>
           <Grid item xs={12}>
             <div className='p-6 bg-actionHover rounded'>
@@ -238,7 +295,7 @@ const EvaluationResultStep = ({
         </Grid>
       </Grid>
 
-      <Grid item xs={12} mt={4}>
+      <Grid item xs={12} mt={4} hidden={!displayReport}>
         <div className='flex items-center justify-between'>
           <Button
             variant='outlined'

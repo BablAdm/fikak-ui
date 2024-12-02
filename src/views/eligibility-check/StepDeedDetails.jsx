@@ -204,9 +204,12 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   iconPosition='start'
                 />
 
-                {testMode && (
-                  <Tab value='4' label='Config Test' icon={<i className='ri-settings-3-line' />} iconPosition='start' />
-                )}
+                <Tab
+                  value='4'
+                  label='Mortgage status'
+                  icon={<i className='ri-settings-3-line' />}
+                  iconPosition='start'
+                />
               </CustomTabList>
               <TabPanel value='1'>
                 <Grid item xs={12}>
@@ -425,25 +428,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   </Grid>
                 </Grid>
               </TabPanel>
-              <TabPanel value='4' hidden={!testMode}>
+              <TabPanel value='4'>
                 <Grid container spacing={6}>
-                  <Grid item xs={12}>
-                    <Alert variant='filled' severity='info'>
-                      This tab is displayed only in test mode, You can adjust test value and process the Eligibility
-                      check
-                    </Alert>
-                  </Grid>
-                  <Grid item xs={12} md={6}>
-                    <TextField
-                      fullWidth
-                      label='Current Market Deed Price'
-                      placeholder='Current Market Deed Price'
-                      onChange={e =>
-                        setDeedConfigInfo({ ...deedConfigInfo, current_market_deed_price: e.target.value })
-                      }
-                      value={deedConfigInfo?.current_market_deed_price}
-                    />
-                  </Grid>
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
@@ -453,7 +439,6 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       value={deedConfigInfo?.total_interest_payment}
                     />
                   </Grid>
-
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
@@ -463,11 +448,36 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       value={deedConfigInfo?.total_principal_payment}
                     />
                   </Grid>
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='Deed Price'
+                      placeholder='Deed Price'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, deed_price: e.target.value })}
+                      value={deedConfigInfo?.deed_price}
+                    />
+                  </Grid>
 
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='Down Price'
+                      placeholder='Down Price'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, down_price: e.target.value })}
+                      value={deedConfigInfo?.down_price}
+                    />
+                  </Grid>
+                  <Grid item xs={12} hidden={!testMode}>
+                    <Alert variant='filled' severity='info'>
+                      This button is displayed only in test mode, You can adjust test value and process the Elegibility
+                      check
+                    </Alert>
+                  </Grid>
                   <Grid item xs={12} md={6}></Grid>
                   <Grid item xs={12} md={6}>
                     <div className='mbe-5'>
                       <Button
+                        hidden={!testMode}
                         variant='outlined'
                         color='secondary'
                         onClick={updateDeedPriceSettings}
@@ -476,7 +486,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                         }
                       >
                         {' '}
-                        Save config Data
+                        Save Mortgage status
                       </Button>
                     </div>
                   </Grid>
