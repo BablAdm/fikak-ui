@@ -119,3 +119,52 @@ export const getDeedList = async (filters, globalFilter, page, size, sorting) =>
     throw new Error(error)
   }
 }
+
+/**
+ * Get deed price data used for test only
+ */
+export const getEligibilityDeedPriceData = async (deed_id = null, request_id = null) => {
+  try {
+    const response = await frappeClient.get(
+      'api/method/fikak_app.fikak_api.mode_test_api.get_eligibility_request_deed_data',
+      {
+        params: {
+          deed_id: deed_id,
+          request_id: request_id
+        }
+      }
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    return {}
+  }
+}
+
+/**
+ * Update deed price data used for test only
+ */
+export const updateEligibilityDeedPriceData = async (deed_id = null, request_id = null, updated_fields) => {
+  try {
+    const data = {
+      deed_id: deed_id,
+      request_id: request_id,
+      updated_fields: {
+        current_market_deed_price: updated_fields.current_market_deed_price,
+        total_interest_payment: updated_fields.total_interest_payment,
+        total_principal_payment: updated_fields.total_principal_payment,
+        status: 'NEW'
+      }
+    }
+    const response = await frappeClient.post(
+      'api/method/fikak_app.fikak_api.mode_test_api.update_eligibility_request_deed_data',
+      data
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    return {}
+  }
+}

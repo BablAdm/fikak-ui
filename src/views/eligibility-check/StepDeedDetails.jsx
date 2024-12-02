@@ -8,12 +8,12 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
 // MUI Imports
+import Loader from '@core/components/loader'
 import TabContext from '@mui/lab/TabContext'
 import TabPanel from '@mui/lab/TabPanel'
 import Checkbox from '@mui/material/Checkbox'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Tab from '@mui/material/Tab'
-import Loader from '@core/components/loader'
 
 // MUI Imports
 import Fab from '@mui/material/Fab'
@@ -29,23 +29,32 @@ import Alert from '@mui/material/Alert'
 // Component Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 
-import { getDeedDetailsData, getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData'
+import {
+  getDeedDetailsData,
+  getEligibilityDeedPriceData,
+  getUserLastActiveDeed,
+  updateEligibilityDeedPriceData
+} from '@/services/eligibility-check/useDeedDetailsData'
 
 const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary, paramDeedId, paramRequestId }) => {
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })
-
+  const [deedConfigInfo, setDeedConfigInfo] = useState({})
   const [viewDeedData, setViewDeedData] = useState(true)
   const [createRequest, setCreateRequest] = useState(1)
   const [error, setErrorState] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [testMode, setTestMode] = useState(false)
+
+  const updateDeedPriceSettings = async () => {
+    await updateEligibilityDeedPriceData(deedDetails.name, paramRequestId, deedConfigInfo)
+  }
 
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
         const deedData = await getUserLastActiveDeed(paramDeedId, paramRequestId)
-
         if (paramRequestId && deedData.message.number_of_deeds > 1) {
           setViewDeedData(false)
         } else {
@@ -55,6 +64,13 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
 
           setDeedDetails(deedData.message)
           setDeedId(deedData.message.deed_number)
+
+          const configInfo = await getEligibilityDeedPriceData(deedData.message.name, paramRequestId)
+
+          if (configInfo && configInfo.message && configInfo.message.deed_name) {
+            setTestMode(true)
+            setDeedConfigInfo(configInfo.message)
+          }
         }
       } catch (error) {
         console.log(error)
@@ -187,6 +203,10 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                   icon={<i className='ri-global-line' />}
                   iconPosition='start'
                 />
+
+                {testMode && (
+                  <Tab value='4' label='Config Test' icon={<i className='ri-settings-3-line' />} iconPosition='start' />
+                )}
               </CustomTabList>
               <TabPanel value='1'>
                 <Grid item xs={12}>
@@ -402,6 +422,63 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       aria-readonly='true'
                       value={deedDetails?.west_limit_length}
                     />
+                  </Grid>
+                </Grid>
+              </TabPanel>
+              <TabPanel value='4' hidden={!testMode}>
+                <Grid container spacing={6}>
+                  <Grid item xs={12}>
+                    <Alert variant='filled' severity='info'>
+                      This tab is displayed only in test mode, You can adjust test value and process the Eligibility
+                      check
+                    </Alert>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='Current Market Deed Price'
+                      placeholder='Current Market Deed Price'
+                      onChange={e =>
+                        setDeedConfigInfo({ ...deedConfigInfo, current_market_deed_price: e.target.value })
+                      }
+                      value={deedConfigInfo?.current_market_deed_price}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='Total Interest Payment'
+                      placeholder='Total Interest Payment'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_interest_payment: e.target.value })}
+                      value={deedConfigInfo?.total_interest_payment}
+                    />
+                  </Grid>
+
+                  <Grid item xs={12} md={6}>
+                    <TextField
+                      fullWidth
+                      label='Total Principal Payment'
+                      placeholder='Total Principal Payment'
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_principal_payment: e.target.value })}
+                      value={deedConfigInfo?.total_principal_payment}
+                    />
+                  </Grid>
+
+                  <Grid item xs={12} md={6}></Grid>
+                  <Grid item xs={12} md={6}>
+                    <div className='mbe-5'>
+                      <Button
+                        variant='outlined'
+                        color='secondary'
+                        onClick={updateDeedPriceSettings}
+                        startIcon={
+                          <DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />
+                        }
+                      >
+                        {' '}
+                        Save config Data
+                      </Button>
+                    </div>
                   </Grid>
                 </Grid>
               </TabPanel>
