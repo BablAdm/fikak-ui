@@ -88,7 +88,7 @@ const CopyPastPayment = ({ deed_id, split_service_request, handleNext }) => {
       <Grid container spacing={6}>
         <Grid item xs={12}>
           <Alert variant='filled' severity='info'>
-            This tab is displayed only in test mode, You can set the payment as done directly by clicking in the button
+            This Button is displayed only in test mode, You can ignore the payment directly by clicking in the button
           </Alert>
         </Grid>
         <Grid item xs={12} md={6}></Grid>
@@ -101,7 +101,7 @@ const CopyPastPayment = ({ deed_id, split_service_request, handleNext }) => {
               startIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />}
             >
               {' '}
-              Set Payment as done
+              Ignore the payment
             </Button>
           </div>
         </Grid>

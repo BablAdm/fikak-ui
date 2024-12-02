@@ -205,7 +205,12 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                 />
 
                 {testMode && (
-                  <Tab value='4' label='Config Test' icon={<i className='ri-settings-3-line' />} iconPosition='start' />
+                  <Tab
+                    value='4'
+                    label='Mortgage status'
+                    icon={<i className='ri-settings-3-line' />}
+                    iconPosition='start'
+                  />
                 )}
               </CustomTabList>
               <TabPanel value='1'>
@@ -427,13 +432,6 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
               </TabPanel>
               <TabPanel value='4' hidden={!testMode}>
                 <Grid container spacing={6}>
-                  <Grid item xs={12}>
-                    <Alert variant='filled' severity='info'>
-                      This tab is displayed only in test mode, You can adjust test value and process the Eligibility
-                      check
-                    </Alert>
-                  </Grid>
-
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
@@ -471,7 +469,12 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       value={deedConfigInfo?.down_price}
                     />
                   </Grid>
-
+                  <Grid item xs={12}>
+                    <Alert variant='filled' severity='info'>
+                      This button is displayed only in test mode, You can adjust test value and process the Elegibility
+                      check
+                    </Alert>
+                  </Grid>
                   <Grid item xs={12} md={6}></Grid>
                   <Grid item xs={12} md={6}>
                     <div className='mbe-5'>
@@ -484,7 +487,7 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                         }
                       >
                         {' '}
-                        Save config Data
+                        Save Mortgage status
                       </Button>
                     </div>
                   </Grid>
