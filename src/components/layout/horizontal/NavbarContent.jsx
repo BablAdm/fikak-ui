@@ -6,21 +6,21 @@ import { useParams } from 'next/navigation'
 import classnames from 'classnames'
 
 // Component Imports
-import NavToggle from './NavToggle'
-import Logo from '@components/layout/shared/Logo'
-import NavSearch from '@components/layout/shared/search'
 import LanguageDropdown from '@components/layout/shared/LanguageDropdown'
+import Logo from '@components/layout/shared/Logo'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
-import ShortcutsDropdown from '@components/layout/shared/ShortcutsDropdown'
 import NotificationsDropdown from '@components/layout/shared/NotificationsDropdown'
+import ShortcutsDropdown from '@components/layout/shared/ShortcutsDropdown'
 import UserDropdown from '@components/layout/shared/UserDropdown'
+import NavSearch from '@components/layout/shared/search'
+import NavToggle from './NavToggle'
 
 // Hook Imports
 import useHorizontalNav from '@menu/hooks/useHorizontalNav'
 
 // Util Imports
-import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
 import { getLocalizedUrl } from '@/utils/i18n'
+import { horizontalLayoutClasses } from '@layouts/utils/layoutClasses'
 
 // Vars
 const shortcuts = [
