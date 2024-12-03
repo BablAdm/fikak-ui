@@ -1,10 +1,10 @@
 // MUI Imports
 import { cookies } from 'next/headers'
 
-import Card from '@mui/material/Card'
 import Button from '@mui/material/Button'
-import Typography from '@mui/material/Typography'
+import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
+import Typography from '@mui/material/Typography'
 
 // Third-party Components
 
@@ -18,7 +18,7 @@ const Welcome = ({ dictionary }) => {
           <div className='flex flex-col'>
             <Typography variant='h5'>
               {dictionary['welcome']['welcomeTo']} {dictionary['template']['appName']}
-              <span className='font-bold'>{cookies().get('full_name')?.value}!</span> 🎉
+              <span className='font-bold'>{cookies().get('full_name')?.value}!</span>
             </Typography>
             <Typography variant='subtitle1'>{dictionary['welcome']['startJourney']}</Typography>
           </div>
