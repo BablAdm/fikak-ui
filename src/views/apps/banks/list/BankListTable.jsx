@@ -48,7 +48,10 @@ import AddBankDrawer from './AddBankDrawer'
 
 // Util Imports
 import { getLocalizedUrl } from '@/utils/i18n'
-
+// Used to translate the pagination
+import * as locales from '@mui/material/locale'
+import { ThemeProvider, createTheme } from '@mui/material/styles'
+import * as React from 'react'
 // Style Imports
 
 // Styled Components
@@ -153,6 +156,13 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
 
   // Hooks
   const { lang: locale } = useParams()
+  // Used to translate the pagination
+  var translation = 'enUS'
+  if (locale == 'ar') {
+    translation = 'arSA'
+  }
+  const [loc, setLoc] = React.useState(translation)
+  const theme = createTheme({}, locales[loc])
 
   const columns = useMemo(
     () => [
@@ -364,27 +374,29 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
             )}
           </table>
         </div>
-        <TablePagination
-          rowsPerPageOptions={[10, 25, 50]}
-          component='div'
-          className='border-bs'
-          count={table.getFilteredRowModel().rows.length}
-          // count={total} // Total results
-          page={table.getState().pagination.pageIndex}
-          rowsPerPage={table.getState().pagination.pageSize}
-          //rowsPerPage={pageSize} // Rows per page
-          // page={page} // Current page
-          SelectProps={{
-            inputProps: { 'aria-label': dictionary.deedList.row_per_page }
-          }}
-          onPageChange={(_, page) => {
-            table.setPageIndex(page)
-          }}
-          //onPageChange={handlePageChange} // Handle page change
-          onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
+        <ThemeProvider theme={theme}>
+          <TablePagination
+            rowsPerPageOptions={[10, 25, 50]}
+            component='div'
+            className='border-bs'
+            count={table.getFilteredRowModel().rows.length}
+            // count={total} // Total results
+            page={table.getState().pagination.pageIndex}
+            rowsPerPage={table.getState().pagination.pageSize}
+            //rowsPerPage={pageSize} // Rows per page
+            // page={page} // Current page
+            SelectProps={{
+              inputProps: { 'aria-label': dictionary.deedList.row_per_page }
+            }}
+            onPageChange={(_, page) => {
+              table.setPageIndex(page)
+            }}
+            //onPageChange={handlePageChange} // Handle page change
+            onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
 
-          //onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
-        />
+            //onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
+          />
+        </ThemeProvider>
       </Card>
       <AddBankDrawer
         open={addBankOpen}

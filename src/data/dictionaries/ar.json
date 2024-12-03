@@ -432,9 +432,13 @@
     "search_deed": "بحث عن صك",
     "eligibility_request_status": "حالة طلب الأهلية",
     "all_status": "جميع الحالات",
-    "no_requested_yet": "لم يتم الطلب بعد",
-    "eligible_for_split": "مؤهل للتقسيم",
-    "eligible_for_loan": "مؤهل للحصول على قرض"
+    "no_requested_yet": "لم يقدم الطلب",
+    "eligible_for_split": "مؤهل لقصر الرهن",
+    "eligible_for_loan": "مؤهل للقرض",
+    "Not Eligible": "غير مؤهل",
+    "Not Requested Yet": "لم يقدم الطلب",
+    "Eligible For Split": "مؤهل لقصر الرهن",
+    "Eligible For Loan": "مؤهل للقرض"
   },
   "bankList": {
     "account_description": "وصف الحساب",

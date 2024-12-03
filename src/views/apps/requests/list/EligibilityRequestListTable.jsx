@@ -12,13 +12,13 @@ import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import Checkbox from '@mui/material/Checkbox'
-import Tooltip from '@mui/material/Tooltip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 import Fab from '@mui/material/Fab'
 import Grid from '@mui/material/Grid'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
+import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 
 // Third-party Imports
@@ -46,7 +46,10 @@ import { getEligibilityRequests } from '@/services/eligibility-check/useEligibil
 
 // Util Imports
 import { getLocalizedUrl } from '@/utils/i18n'
-
+// Used to translate the pagination
+import * as locales from '@mui/material/locale'
+import { ThemeProvider, createTheme } from '@mui/material/styles'
+import * as React from 'react'
 // Style Imports
 
 const fuzzyFilter = (row, columnId, value, addMeta) => {
@@ -150,6 +153,13 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
 
   // Hooks
   const { lang: locale } = useParams()
+  // Used to translate the pagination
+  var translation = 'enUS'
+  if (locale == 'ar') {
+    translation = 'arSA'
+  }
+  const [loc, setLoc] = React.useState(translation)
+  const theme = createTheme({}, locales[loc])
 
   const columns = useMemo(
     () => [
@@ -373,27 +383,29 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
             )}
           </table>
         </div>
-        <TablePagination
-          rowsPerPageOptions={[10, 25, 50]}
-          component='div'
-          className='border-bs'
-          count={table.getFilteredRowModel().rows.length}
-          // count={total} // Total results
-          page={table.getState().pagination.pageIndex}
-          rowsPerPage={table.getState().pagination.pageSize}
-          //rowsPerPage={pageSize} // Rows per page
-          // page={page} // Current page
-          SelectProps={{
-            inputProps: { 'aria-label': dictionary.deedList.row_per_page }
-          }}
-          onPageChange={(_, page) => {
-            table.setPageIndex(page)
-          }}
-          //onPageChange={handlePageChange} // Handle page change
-          onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
+        <ThemeProvider theme={theme}>
+          <TablePagination
+            rowsPerPageOptions={[10, 25, 50]}
+            component='div'
+            className='border-bs'
+            count={table.getFilteredRowModel().rows.length}
+            // count={total} // Total results
+            page={table.getState().pagination.pageIndex}
+            rowsPerPage={table.getState().pagination.pageSize}
+            //rowsPerPage={pageSize} // Rows per page
+            // page={page} // Current page
+            SelectProps={{
+              inputProps: { 'aria-label': dictionary.deedList.row_per_page }
+            }}
+            onPageChange={(_, page) => {
+              table.setPageIndex(page)
+            }}
+            //onPageChange={handlePageChange} // Handle page change
+            onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
 
-          //onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
-        />
+            //onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
+          />
+        </ThemeProvider>
       </Card>
       {/* <AddEligibilityRequestDrawer
         open={addEligibilityRequestOpen}

@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 
 // MUI Imports
+import tableStyles from '@core/styles/table.module.css'
 import { Tooltip } from '@mui/material'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
@@ -23,7 +24,6 @@ import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
-import tableStyles from '@core/styles/table.module.css'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -49,7 +49,10 @@ import TableFilters from './TableFilters'
 
 // Util Imports
 import { getLocalizedUrl } from '@/utils/i18n'
-
+// Used to translate the pagination
+import * as locales from '@mui/material/locale'
+import { ThemeProvider, createTheme } from '@mui/material/styles'
+import * as React from 'react'
 // Style Imports
 
 // Styled Components
@@ -150,6 +153,13 @@ const DeedListTable = ({ dictionary }) => {
 
   // Hooks
   const { lang: locale } = useParams()
+  // Used to translate the pagination
+  var translation = 'enUS'
+  if (locale == 'ar') {
+    translation = 'arSA'
+  }
+  const [loc, setLoc] = React.useState(translation)
+  const theme = createTheme({}, locales[loc])
 
   const columns = useMemo(
     () => [
@@ -234,7 +244,7 @@ const DeedListTable = ({ dictionary }) => {
             <div className='flex flex-col'>
               <Chip
                 variant='tonal'
-                label={row.original.status}
+                label={dictionary.deedList[row.original.status]}
                 size='small'
                 color={requestStatus[row.original.status]}
                 className='capitalize'
@@ -464,22 +474,24 @@ const DeedListTable = ({ dictionary }) => {
             )}
           </table>
         </div>
-        <TablePagination
-          rowsPerPageOptions={[10, 25, 50]}
-          component='div'
-          className='border-bs'
-          // count={table.getFilteredRowModel().rows.length}
-          count={total} // Total results
-          //rowsPerPage={table.getState().pagination.pageSize}
-          rowsPerPage={pageSize} // Rows per page
-          page={page} // Current page
-          SelectProps={{
-            inputProps: { 'aria-label': dictionary.deedList.row_per_page }
-          }}
-          onPageChange={handlePageChange} // Handle page change
-          /*onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}*/
-          onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
-        />
+        <ThemeProvider theme={theme}>
+          <TablePagination
+            rowsPerPageOptions={[10, 25, 50]}
+            component='div'
+            className='border-bs'
+            // count={table.getFilteredRowModel().rows.length}
+            count={total} // Total results
+            //rowsPerPage={table.getState().pagination.pageSize}
+            rowsPerPage={pageSize} // Rowsperpage
+            page={page} // Current page
+            SelectProps={{
+              inputProps: { 'aria-label': 'test' }
+            }}
+            onPageChange={handlePageChange} // Handle page change
+            /*onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}*/
+            onRowsPerPageChange={handleRowsPerPageChange} // Handle rowsperpage
+          />
+        </ThemeProvider>
       </Card>
       <AddDeedDrawer
         open={addDeedOpen}
