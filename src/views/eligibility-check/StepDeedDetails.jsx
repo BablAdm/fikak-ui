@@ -49,6 +49,8 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
   const [testMode, setTestMode] = useState(false)
 
   const updateDeedPriceSettings = async () => {
+    console.log(paramRequestId, 'sssssssssssssssssssssssssss')
+
     await updateEligibilityDeedPriceData(deedDetails.name, paramRequestId, deedConfigInfo)
   }
 
