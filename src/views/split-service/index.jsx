@@ -43,7 +43,8 @@ const getStepContent = (
   isConditionSubmitted,
   splitServiceRequest,
   setSplitServiceRequest,
-  setRequestStatus
+  setRequestStatus,
+  locale
 ) => {
   const Tag =
     step === 0
@@ -70,6 +71,7 @@ const getStepContent = (
       splitServiceRequest={splitServiceRequest}
       setSplitServiceRequest={setSplitServiceRequest}
       setRequestStatus={setRequestStatus}
+      locale={locale}
     />
   )
 }
@@ -81,7 +83,7 @@ const ConnectorHeight = styled(StepConnector)(() => ({
   }
 }))
 
-const SplitService = ({ dictionary }) => {
+const SplitService = ({ dictionary, locale }) => {
   // Vars
   const steps = [
     {
@@ -213,7 +215,8 @@ const SplitService = ({ dictionary }) => {
           isConditionSubmitted,
           splitServiceRequest,
           setSplitServiceRequest,
-          setRequestStatus
+          setRequestStatus,
+          locale
         )}
       </CardContent>
     </Card>

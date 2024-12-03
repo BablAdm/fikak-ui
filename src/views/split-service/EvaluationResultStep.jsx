@@ -26,48 +26,23 @@ import { getEvaluatorReport, simulateEvaluatorWebhook } from '@/services/evaluat
 // Component Imports
 import { checkTestMode } from '@/services/payments/useHyperpay'
 
-// Vars
-const data = [
-  {
-    Item: 'Premium Branding Package',
-    Description: 'Branding & Promotion',
-    Hours: 48,
-    Qty: 1,
-    Total: '$32'
-  },
-  {
-    Item: 'Social Media',
-    Description: 'Social media templates',
-    Hours: 42,
-    Qty: 1,
-    Total: '$28'
-  },
-  {
-    Item: 'Web Design',
-    Description: 'Web designing package',
-    Hours: 46,
-    Qty: 1,
-    Total: '$24'
-  },
-  {
-    Item: 'SEO',
-    Description: 'Search engine optimization',
-    Hours: 40,
-    Qty: 1,
-    Total: '$22'
-  }
-]
+import formatNumbers from '@/utils/formatNumbers'
 
+// Vars
 const EvaluationResultStep = ({
+  steps,
   activeStep,
   handleNext,
   handlePrev,
-  steps,
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
   requestStatus,
-  splitServiceRequest
+  isConditionSubmitted,
+  splitServiceRequest,
+  setSplitServiceRequest,
+  setRequestStatus,
+  locale
 }) => {
   const [isChecked, setIsChecked] = useState(false) // Checkbox state
   const [reportData, setReportData] = useState({}) //
@@ -202,7 +177,9 @@ const EvaluationResultStep = ({
                       <Typography className='min-is-[100px]'>
                         {dictionary.split_service.evaluation_result_step.area} :
                       </Typography>
-                      <Typography>{deedDetails.area} m2</Typography>
+                      <Typography>
+                        {formatNumbers(locale, deedDetails.area, 'decimal')} {dictionary.global.meter_square}
+                      </Typography>
                     </div>
                   </div>
                 </div>
@@ -223,13 +200,13 @@ const EvaluationResultStep = ({
                       <Typography className='min-is-[100px]'>
                         {dictionary.split_service.evaluation_result_step.total_amount}:
                       </Typography>
-                      <Typography> {reportData?.evaluation_price * deedDetails.area} SAR</Typography>
+                      <Typography> {formatNumbers(locale, reportData?.evaluation_price)}</Typography>
                     </div>
                     <div className='flex items-center gap-4'>
                       <Typography className='min-is-[100px]'>
                         {dictionary.split_service.evaluation_result_step.unit_price} :
                       </Typography>
-                      <Typography>{reportData?.evaluation_price} SAR</Typography>
+                      <Typography>{formatNumbers(locale, reportData?.evaluation_price / deedDetails.area)}</Typography>
                     </div>
                   </div>
                 </div>

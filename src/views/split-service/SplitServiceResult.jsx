@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react'
 
 // React Imports
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
 import CircularProgress from '@mui/material/CircularProgress'
 import LinearProgress from '@mui/material/LinearProgress'
@@ -85,16 +84,19 @@ const styles = {
 const columnHelper = createColumnHelper()
 
 const SplitServiceResult = ({
+  steps,
   activeStep,
   handleNext,
   handlePrev,
-  steps,
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
   requestStatus,
   isConditionSubmitted,
-  splitServiceRequest
+  splitServiceRequest,
+  setSplitServiceRequest,
+  setRequestStatus,
+  locale
 }) => {
   // States
   const [rowSelection, setRowSelection] = useState({})
@@ -135,9 +137,6 @@ const SplitServiceResult = ({
     fetchData()
   }, [])
 
-  // Hooks
-  const { lang: locale } = useParams()
-
   const columns = useMemo(
     () => [
       {
@@ -175,7 +174,7 @@ const SplitServiceResult = ({
           </div>
         )
       }),
-      columnHelper.accessor('adress', {
+      columnHelper.accessor('address', {
         header: dictionary.elresult.adress,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
@@ -197,9 +196,9 @@ const SplitServiceResult = ({
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {formatNumbers(locale, row.original.last_price_registred)}
+                {formatNumbers(locale, row.original.bursa_price)}
               </Typography>
-              <Typography variant='body2'>{formatNumbers(locale, row.original.bursa_price)} </Typography>
+              <Typography variant='body2'> {formatNumbers(locale, row.original.last_price_registred)} </Typography>
             </div>
           </div>
         )

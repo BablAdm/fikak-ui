@@ -10,10 +10,10 @@ import HyperpayForm from '../hyperpay'
 import PaymentSuccess from './components/PaymentSuccess'
 
 const PaymentStep = ({
+  steps,
   activeStep,
   handleNext,
   handlePrev,
-  steps,
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
@@ -21,7 +21,8 @@ const PaymentStep = ({
   isConditionSubmitted,
   splitServiceRequest,
   setSplitServiceRequest,
-  setRequestStatus
+  setRequestStatus,
+  locale
 }) => {
   return (
     <Grid container>
