@@ -65,7 +65,7 @@ const LanguageDropdown = () => {
   return (
     <>
       <IconButton ref={anchorRef} onClick={handleToggle} className='text-textPrimary'>
-        <i className='ri-translate' />
+        <i className='ri-global-line' />
       </IconButton>
       <Popper
         open={open}
