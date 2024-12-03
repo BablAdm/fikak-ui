@@ -21,12 +21,10 @@ const FooterContent = () => {
       className={classnames(horizontalLayoutClasses.footerContent, 'flex items-center justify-between flex-wrap gap-4')}
     >
       <p>
-        <span className='text-textSecondary'>{`© ${new Date().getFullYear()}, Made with `}</span>
-        <span>{`❤️`}</span>
-        <span className='text-textSecondary'>{` by `}</span>
         <Link href='https://waseera.sa/' target='_blank' className='text-primary uppercase'>
           Waseera
         </Link>
+        <span className='text-textSecondary'>{`© ${new Date().getFullYear()} `}</span>
       </p>
     </div>
   )

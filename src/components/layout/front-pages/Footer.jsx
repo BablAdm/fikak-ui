@@ -1,10 +1,9 @@
 // MUI Imports
-import Grid from '@mui/material/Grid'
-import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
+import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
-import IconButton from '@mui/material/IconButton'
+import Typography from '@mui/material/Typography'
 
 // Third-party Imports
 import classnames from 'classnames'
@@ -154,13 +153,13 @@ const Footer = () => {
             frontCommonStyles.layoutSpacing
           )}
         >
+          <Link href='https://waseera.sa/' target='_blank' className='font-medium text-white'>
+            Waseera
+          </Link>
           <Typography className='text-white opacity-[0.92]' variant='body2'>
-            <span>{`© ${new Date().getFullYear()}, Made with `}</span>
-            <span>{`❤️`}</span>
-            <span>{` by `}</span>
-            <Link href='https://waseera.sa/' target='_blank' className='font-medium text-white'>
-              Waseera
-            </Link>
+            <span>{`© ${new Date().getFullYear()} `}</span>
+            {/* <span>{`❤️`}</span>
+            <span>{` by `}</span> */}
           </Typography>
         </div>
       </div>
