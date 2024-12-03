@@ -12,10 +12,10 @@ import DirectionalIcon from '@/components/DirectionalIcon'
 import { submitEvaluationRequest } from '@/services/split-service/useSplitService'
 
 const EvaluationStep = ({
+  steps,
   activeStep,
   handleNext,
   handlePrev,
-  steps,
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
@@ -23,7 +23,8 @@ const EvaluationStep = ({
   isConditionSubmitted,
   splitServiceRequest,
   setSplitServiceRequest,
-  setRequestStatus
+  setRequestStatus,
+  locale
 }) => {
   const [isChecked, setIsChecked] = useState(false) // Checkbox state
 

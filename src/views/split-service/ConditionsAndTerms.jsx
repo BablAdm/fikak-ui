@@ -19,15 +19,19 @@ import { getTermsAndConditions } from '@/services/terms_and_conditions/useGetTer
 import { submitTermsAndConditions } from '@/services/terms_and_conditions/useSubmitTermsAndConditions'
 
 const ConditionsAndTerms = ({
+  steps,
   activeStep,
   handleNext,
   handlePrev,
-  steps,
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
   requestStatus,
-  isConditionSubmitted
+  isConditionSubmitted,
+  splitServiceRequest,
+  setSplitServiceRequest,
+  setRequestStatus,
+  locale
 }) => {
   const [termsAndConditions, setTermsAndConditions] = useState({
     name: '',
