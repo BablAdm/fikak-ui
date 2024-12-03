@@ -18,7 +18,10 @@ const Welcome = ({ dictionary }) => {
           <div className='flex flex-col'>
             <Typography variant='h5'>
               {dictionary['welcome']['welcomeTo']} {dictionary['template']['appName']}
-              <span className='font-bold'>{cookies().get('full_name')?.value}!</span> 🎉
+              <span className='font-bold'>
+                {'  '}
+                {cookies().get('full_name')?.value}!
+              </span>
             </Typography>
             <Typography variant='subtitle1'>{dictionary['welcome']['startJourney']}</Typography>
           </div>

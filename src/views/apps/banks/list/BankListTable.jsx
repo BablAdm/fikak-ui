@@ -369,21 +369,16 @@ const BankListTable = ({ dictionary, refresh, setRefresh }) => {
           component='div'
           className='border-bs'
           count={table.getFilteredRowModel().rows.length}
-          // count={total} // Total results
           page={table.getState().pagination.pageIndex}
           rowsPerPage={table.getState().pagination.pageSize}
-          //rowsPerPage={pageSize} // Rows per page
-          // page={page} // Current page
-          SelectProps={{
-            inputProps: { 'aria-label': dictionary.deedList.row_per_page }
-          }}
           onPageChange={(_, page) => {
             table.setPageIndex(page)
           }}
-          //onPageChange={handlePageChange} // Handle page change
           onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
-
-          //onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
+          labelRowsPerPage={dictionary.lists.row_per_page}
+          labelDisplayedRows={({ from, to, count, page }) =>
+            `${dictionary.lists.page} ${page + 1} ${dictionary.lists.of} ${Math.ceil(count / pageSize)}`
+          }
         />
       </Card>
       <AddBankDrawer

@@ -420,6 +420,11 @@
     "eligible_for_split": "Split Mortgage",
     "eligible_for_loan": "Asset-Backed Loan"
   },
+  "lists": {
+    "page": "page",
+    "of": "of",
+    "row_per_page": "rows per page"
+  },
   "deedList": {
     "adress": "Adress",
     "has_mortgage": "Has Mortgage",
@@ -428,7 +433,6 @@
     "add_new_deed": "Add New Deed",
     "loading": "Loading...",
     "no_data": "No data available",
-    "row_per_page": "rows per page",
     "export": "Export",
     "delete_deed": "Delete Deed",
     "view_deed": "View Deed",
