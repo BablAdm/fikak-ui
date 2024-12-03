@@ -155,8 +155,7 @@ const Footer = () => {
           )}
         >
           <Typography className='text-white opacity-[0.92]' variant='body2'>
-            <span>{`© ${new Date().getFullYear()}, Made with `}</span>
-            <span>{`❤️`}</span>
+            <span>{`© ${new Date().getFullYear()}, Made  `}</span>
             <span>{` by `}</span>
             <Link href='https://waseera.sa/' target='_blank' className='font-medium text-white'>
               Waseera

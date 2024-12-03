@@ -602,9 +602,10 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
           count={total} // Total results
           rowsPerPage={pageSize} // Rows per page
           page={page} // Current page
-          SelectProps={{
-            inputProps: { 'aria-label': 'rows per page' }
-          }}
+          labelRowsPerPage={dictionary.lists.row_per_page}
+          labelDisplayedRows={({ from, to, count, page }) =>
+            `${dictionary.lists.page} ${page + 1} ${dictionary.lists.of} ${Math.ceil(count / pageSize)}`
+          }
           onPageChange={handlePageChange} // Handle page change
           onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
         />

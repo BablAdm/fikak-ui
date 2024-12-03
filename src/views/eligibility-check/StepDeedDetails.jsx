@@ -47,15 +47,20 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
   const [error, setErrorState] = useState(null)
   const [loading, setLoading] = useState(true)
   const [testMode, setTestMode] = useState(false)
+  const [requestId, setRequestId] = useState(paramRequestId)
 
   const updateDeedPriceSettings = async () => {
-    await updateEligibilityDeedPriceData(deedDetails.name, paramRequestId, deedConfigInfo)
+    await updateEligibilityDeedPriceData(deedDetails.name, requestId, deedConfigInfo)
   }
 
   useEffect(() => {
     const fetchCurrentDeedData = async () => {
       try {
         const deedData = await getUserLastActiveDeed(paramDeedId, paramRequestId)
+
+        if (!requestId) {
+          setRequestId(deedData.message.request_id)
+        }
 
         if (paramRequestId && deedData.message.number_of_deeds > 1) {
           setViewDeedData(false)
@@ -431,6 +436,11 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                 </Grid>
               </TabPanel>
               <TabPanel value='4'>
+                <Grid item xs={12}>
+                  <div className='mbe-5'>
+                    <Typography> القيمة الحالية للمدفوعات</Typography>
+                  </div>
+                </Grid>
                 <Grid container spacing={6}>
                   <Grid item xs={12} md={6}>
                     <TextField
@@ -450,6 +460,13 @@ const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary
                       value={deedConfigInfo?.total_principal_payment}
                     />
                   </Grid>
+
+                  <Grid item xs={12}>
+                    <div className='mbe-5'>
+                      <Typography> قيمة الصك الأولية</Typography>
+                    </div>
+                  </Grid>
+
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
