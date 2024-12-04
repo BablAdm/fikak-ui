@@ -5,9 +5,9 @@ import { useEffect, useMemo, useState } from 'react'
 
 // Next Imports
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
 // MUI Imports
+import tableStyles from '@core/styles/table.module.css'
 import { Tooltip } from '@mui/material'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
@@ -23,7 +23,6 @@ import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
-import tableStyles from '@core/styles/table.module.css'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -40,8 +39,6 @@ import {
   useReactTable
 } from '@tanstack/react-table'
 import classnames from 'classnames'
-
-import { decimal } from 'valibot'
 
 import { getDeedList } from '@/services/eligibility-check/useDeedDetailsData'
 
@@ -237,7 +234,7 @@ const DeedListTable = ({ dictionary, locale }) => {
             <div className='flex flex-col'>
               <Chip
                 variant='tonal'
-                label={row.original.status}
+                label={dictionary.deedList[row.original.status]}
                 size='small'
                 color={requestStatus[row.original.status]}
                 className='capitalize'
