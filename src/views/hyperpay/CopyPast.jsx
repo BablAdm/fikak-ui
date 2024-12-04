@@ -58,6 +58,7 @@ const CopyPastPayment = ({ deed_id, split_service_request, handleNext, setReques
             script.crossOrigin = 'anonymous'
             script.async = true
             document.body.appendChild(script)
+            setIsLoaded(true)
 
             return () => {
               document.body.removeChild(script)
