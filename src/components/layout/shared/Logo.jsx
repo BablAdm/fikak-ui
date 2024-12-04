@@ -38,7 +38,7 @@ const Logo = ({ color }) => {
   const logoTextRef = useRef(null)
 
   // Hooks
-  const { isHovered, transitionDuration, isBreakpointReached } = useVerticalNav()
+  const { isCollapsed, isHovered, transitionDuration, isBreakpointReached } = useVerticalNav()
   const { settings } = useSettings()
 
   // Vars
@@ -61,18 +61,34 @@ const Logo = ({ color }) => {
 
   return (
     <div className='flex items-center min-bs-[24px]'>
+      {isBreakpointReached}
       {/* <MaterializeLogo /> */}
-      <Image
-        src='/images/pages/Logo-wite.png'
-        width={isHovered ? 168 : 40}
-        height={isHovered ? 70 : 20}
-        sx={{
-          transition: 'width 0.3s ease, height 0.3s ease',
-          marginBottom: '20px'
-        }}
-        className='hidden md:block'
-        alt='Screenshots of the dashboard project showing desktop version'
-      />
+      {(!isCollapsed || isHovered) && (
+        <Image
+          src='/images/pages/Logo-wite.png'
+          width='168'
+          height='70'
+          sx={{
+            transition: 'width 0.3s ease, height 0.3s ease',
+            marginBottom: '20px'
+          }}
+          className='hidden md:block'
+          alt='Screenshots of the dashboard project showing desktop version'
+        />
+      )}
+      {isCollapsed && !isHovered && (
+        <Image
+          src='/images/pages/logo-mini.png'
+          width='64'
+          height='84'
+          sx={{
+            transition: 'width 0.3s ease, height 0.3s ease',
+            marginBottom: '30px'
+          }}
+          className='hidden md:block'
+          alt='Screenshots of the dashboard project showing desktop version'
+        />
+      )}
       {/* <LogoText
         color={color}
         ref={logoTextRef}
