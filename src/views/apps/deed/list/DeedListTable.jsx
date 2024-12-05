@@ -22,7 +22,6 @@ import Switch from '@mui/material/Switch'
 import TablePagination from '@mui/material/TablePagination'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { styled } from '@mui/material/styles'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
@@ -50,11 +49,6 @@ import TableFilters from './TableFilters'
 import { getLocalizedUrl } from '@/utils/i18n'
 
 import formatNumbers from '@/utils/formatNumbers'
-
-// Style Imports
-
-// Styled Components
-const Icon = styled('i')({})
 
 const fuzzyFilter = (row, columnId, value, addMeta) => {
   // Rank the item
@@ -252,7 +246,7 @@ const DeedListTable = ({ dictionary, locale }) => {
               <Tooltip title={dictionary.deedList.split_service} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
-                    href={getLocalizedUrl('/split-service?deed_id=' + row.original.deed_id, locale)}
+                    href={getLocalizedUrl('/split-service/details?deed_id=' + row.original.deed_id, locale)}
                     className='flex'
                   >
                     <i className='ri-pie-chart-2-line' />
@@ -272,7 +266,7 @@ const DeedListTable = ({ dictionary, locale }) => {
               <Tooltip title={dictionary.deedList.view_request} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
-                    href={getLocalizedUrl('/eligibility-check?deed_id=' + row.original.deed_id, locale)}
+                    href={getLocalizedUrl('/eligibility-check/details?deed_id=' + row.original.deed_id, locale)}
                     className='flex'
                   >
                     <i className='ri-file-list-line' />
@@ -292,7 +286,7 @@ const DeedListTable = ({ dictionary, locale }) => {
               <Tooltip title={dictionary.deedList.add_request} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
-                    href={getLocalizedUrl('/eligibility-check?deed_id=' + row.original.deed_id, locale)}
+                    href={getLocalizedUrl('/eligibility-check/details?deed_id=' + row.original.deed_id, locale)}
                     className='flex'
                   >
                     <i className='ri-file-add-line' />

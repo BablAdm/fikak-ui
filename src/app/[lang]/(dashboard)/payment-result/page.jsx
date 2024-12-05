@@ -31,7 +31,7 @@ const StepConfirmation = () => {
   const router = useRouter()
 
   const handleGoToDashboard = () => {
-    const redirectURL = '/split-service?deed_id=' + deedId
+    const redirectURL = '/split-service/details?deed_id=' + deedId
 
     router.replace(getLocalizedUrl(redirectURL, locale))
   }

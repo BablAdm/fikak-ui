@@ -1,11 +1,11 @@
-import SplitService from '@views/split-service'
+import SplitRequestList from '@views/split-service/list'
 
 import { getDictionary } from '@/utils/getDictionary'
 
-const MainSplitService = async ({ params }) => {
+const SplitServicePage = async ({ params }) => {
   const dictionary = await getDictionary(params.lang)
 
-  return <SplitService dictionary={dictionary} locale={params.lang} />
+  return <SplitRequestList dictionary={dictionary} locale={params.lang} locale={params.lang} />
 }
 
-export default MainSplitService
+export default SplitServicePage

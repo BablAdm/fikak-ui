@@ -51,3 +51,37 @@ export const getSplitServiceResult = async split_service_request_id => {
     throw new Error(error)
   }
 }
+
+export const getSplitRequestsList = async (filters, globalFilter, page, size, sorting) => {
+  try {
+    var response = null,
+      order_direction = '',
+      order_by = ''
+
+    if (sorting != null && sorting.length > 0) {
+      order_direction = sorting[0].desc ? -1 : 1
+      order_by = sorting[0].id
+    }
+
+    let offset = page * size
+
+    response = await frappeClient.get('/api/method/fikak_app.fikak_api.split_service_api.get_split_requests_list', {
+      params: {
+        offset: offset,
+        page_size: size,
+        order_direction: order_direction,
+        order_by: order_by,
+        global_filter: globalFilter
+
+        // request_status_filter: filters.isEligible,
+        // split_filter: filters.isSplit,
+        // loan_filter: filters.isLoanBBA
+      }
+    })
+
+    return response.data.message
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}

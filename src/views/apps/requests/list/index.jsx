@@ -1,6 +1,7 @@
 'use client'
+
 // React Imports
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 // MUI Imports
 import Grid from '@mui/material/Grid'
@@ -9,19 +10,11 @@ import Grid from '@mui/material/Grid'
 
 import EligibilityRequestListTable from './EligibilityRequestListTable'
 
-const BankList = ({ dictionary }) => {
+const RequestsList = ({ dictionary }) => {
   const [refresh, setRefresh] = useState(true)
-
-  useEffect(() => {
-    console.log('refresh updated ..')
-  }, [refresh])
 
   return (
     <Grid container spacing={6}>
-      {/* <Grid item xs={12}>
-        <AddBankDetails dictionary={dictionary} setRefresh={setRefresh}></AddBankDetails>
-      </Grid> */}
-
       <Grid item xs={12}>
         <EligibilityRequestListTable dictionary={dictionary} setRefresh={setRefresh} refresh={refresh} />
       </Grid>
@@ -29,4 +22,4 @@ const BankList = ({ dictionary }) => {
   )
 }
 
-export default BankList
+export default RequestsList
