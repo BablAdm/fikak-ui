@@ -269,7 +269,7 @@ const SplitServiceResult = ({
               <Tooltip title='Split Service' arrow>
                 <Fab color={requestStatusColor[row.original.status]} aria-label='edit' size='small'>
                   <Link
-                    href={getLocalizedUrl('/split-service?deed_id=' + row.original.deed_id, locale)}
+                    href={getLocalizedUrl('/split-service/details?deed_id=' + row.original.deed_id, locale)}
                     className='flex'
                   >
                     <i className='ri-pie-chart-2-line' />

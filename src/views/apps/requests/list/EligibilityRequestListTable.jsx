@@ -231,7 +231,7 @@ const EligibilityRequestListTable = ({ dictionary, refresh, setRefresh }) => {
             <Tooltip title='View Request' arrow>
               <Fab color='secondary' aria-label='edit' size='small'>
                 <Link
-                  href={getLocalizedUrl('/eligibility-check?request_id=' + row.original.request_id, locale)}
+                  href={getLocalizedUrl('/eligibility-check/details?request_id=' + row.original.request_id, locale)}
                   className='flex'
                 >
                   <i className='ri-file-list-line' />

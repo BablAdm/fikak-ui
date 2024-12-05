@@ -1,4 +1,3 @@
-
 # fikak-ui
 
 =======
@@ -37,10 +36,35 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
 
-
 # Deploy on dev server
 
+git pull
 yarn build
-pm2 reload waseera-qa-app
+pm2 reload fikak-ui
 pm2 save
 sudo service nginx restart
+
+# General Notes
+
+1- when a method is loading disable all buttons and possible actions.
+
+2- move eligibility check endpoints to a new folder
+
+3- axios endpoints call :
+for a get without params : await frappeClient.get('/api/method/fikak_app.fikak_api.tarabut_api.create_intent')
+for a get with params : await frappeClient.get('/api/method/fikak_app.fikak_api.bank_accounts_api.get_bank_details', {
+params: {
+bank_account_id: idBank
+}
+})
+
+    for post :
+        await frappeClient.post('/api/method/fikak_app.api.custom_login', {
+        is_dev: process.env.NEXT_PUBLIC_IS_DEV,
+        email: username,
+        password: password
+        })
+
+4- Create a foolder contansts.
+
+5- Shared Compnents.
