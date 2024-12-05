@@ -71,10 +71,13 @@ const VerticalMenu = ({ dictionary, scrollMenu }) => {
           {dictionary['navigation'].bankAccountsList}
         </MenuItem>
         <SubMenu label={dictionary['navigation'].requestsList} icon={<i className='ri-bill-line' />}>
-          <MenuItem icon={<i className='ri-checkbox-circle-fill' />} href={getLocalizedUrl('el-requests', locale)}>
+          <MenuItem
+            icon={<i className='ri-checkbox-circle-fill' />}
+            href={getLocalizedUrl('eligibility-check', locale)}
+          >
             {dictionary['navigation'].requestsEl}
           </MenuItem>
-          <MenuItem icon={<i className='ri-pie-chart-2-line' />} href={getLocalizedUrl('split', locale)}>
+          <MenuItem icon={<i className='ri-pie-chart-2-line' />} href={getLocalizedUrl('split-service', locale)}>
             {dictionary['navigation'].requestsSplit}
           </MenuItem>
           <MenuItem icon={<i className='ri-exchange-dollar-line' />} href={getLocalizedUrl('abl', locale)}>

@@ -159,7 +159,7 @@ const UserDropdown = ({ dictionary }) => {
                     <i className='ri-user-3-line' />
                     <Typography color='text.primary'>{dictionary['userProfile'].myProfile}</Typography>
                   </MenuItem>
-                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/eligibility-check')}>
+                  <MenuItem className='gap-3 pli-4' onClick={e => handleDropdownClose(e, '/eligibility-check/details')}>
                     <i className='ri-user-3-line' />
                     <Typography color='text.primary'>{dictionary['elgibilityCheck']} </Typography>
                   </MenuItem>
