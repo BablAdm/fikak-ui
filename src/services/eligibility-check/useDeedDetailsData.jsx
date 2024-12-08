@@ -107,7 +107,9 @@ export const getDeedList = async (filters, globalFilter, page, size, sorting) =>
         global_filter: globalFilter,
         request_status_filter: filters.isEligible,
         split_filter: filters.isSplit,
-        loan_filter: filters.isLoanBBA
+        loan_filter: filters.isLoanBBA,
+        service_filter: filters.service,
+        mortgage: filters.mortgage
       }
     })
 

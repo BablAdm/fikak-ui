@@ -457,7 +457,13 @@
     "Evaluated": "تم التقييم",
     "Offer": "عرض",
     "Accepted": "مقبول",
-    "Rejected": "مرفوض"
+    "Rejected": "مرفوض",
+    "service_filter": "تصفية حسب الخدمات",
+    "Eligibility Check": "حالة الأهلية",
+    "Split Service": "خدمة التقسيم",
+    "Asset-Backed Loan": "خدمة القرض المضمون بالأصول",
+    "is_mortgage": "مرهون",
+    "no_mortgage": " غير مرهون "
   },
   "bankList": {
     "account_description": "وصف الحساب",

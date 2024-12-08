@@ -460,7 +460,13 @@
     "Evaluated": "Evaluated",
     "Offer": "Offer",
     "Accepted": "Accepted",
-    "Rejected": "Rejected"
+    "Rejected": "Rejected",
+    "service_filter": "Filtred service",
+    "Eligibility Check": "Eligibility Check",
+    "Split Service": "Split Service",
+    "Asset-Backed Loan": "Asset-Backed Loan",
+    "is_mortgage": "Mortgage",
+    "no_mortgage": "Not Mortgage"
   },
   "bankList": {
     "account_description": "Account Description",
