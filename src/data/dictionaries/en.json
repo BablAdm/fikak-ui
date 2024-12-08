@@ -458,6 +458,13 @@
     "search_bank": "Search Bank",
     "add_new_bank": "Add new Bank Account"
   },
+  "split_request_list": {
+    "request_id": "Request Id",
+    "number_od_deeds": "Number of deeds",
+    "request_date": "Request Date",
+    "wizard_step": "Wizard Step",
+    "search_split_service": "Search Split Service"
+  },
   "elRequestList": {
     "request_id": "Request Id",
     "number_od_deeds": "Number of deeds",

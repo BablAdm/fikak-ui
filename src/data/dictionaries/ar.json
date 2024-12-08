@@ -455,6 +455,13 @@
     "search_bank": "بحث عن بنك",
     "add_new_bank": "إضافة حساب بنكي جديد"
   },
+  "split_request_list": {
+    "request_id": "رقم الطلب",
+    "number_od_deeds": "عدد الصكوك",
+    "request_date": "تاريخ الطلب",
+    "wizard_step": "خطوة المعالج",
+    "search_split_service": "بحث عن طلب التقسيم"
+  },
   "elRequestList": {
     "request_id": "رقم الطلب",
     "number_od_deeds": "عدد الصكوك",
