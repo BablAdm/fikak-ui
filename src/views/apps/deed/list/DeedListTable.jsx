@@ -85,10 +85,13 @@ const DebouncedInput = ({ value: initialValue, onChange, debounce = 500, ...prop
 // Vars
 const requestStatus = {
   PENDING: 'secondary',
+  Pending: 'secondary',
   'Not Eligible': 'error',
   'Eligible For Loan': 'success',
   'Eligible For Split': 'info',
-  'Not Requested Yet': 'warning'
+  'Not Requested Yet': 'warning',
+  Paid: 'success',
+  Evaluated: 'success'
 }
 
 // Column Definitions
@@ -228,11 +231,23 @@ const DeedListTable = ({ dictionary, locale }) => {
             <div className='flex flex-col'>
               <Chip
                 variant='tonal'
-                label={dictionary.deedList[row.original.status]}
+                label={
+                  row.original.service && row.original.service != ''
+                    ? row.original.service
+                    : dictionary.deedList['no_requested_yet']
+                }
                 size='small'
-                color={requestStatus[row.original.status]}
-                className='capitalize'
+                className='capitalize mlb-1'
               />
+              {row.original.service && (
+                <Chip
+                  variant='tonal'
+                  label={dictionary.deedList[row.original.service_status]}
+                  size='small'
+                  color={requestStatus[row.original.service_status]}
+                  className='capitalize'
+                />
+              )}
             </div>
           </div>
         )
