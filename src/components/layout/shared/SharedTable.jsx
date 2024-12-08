@@ -89,7 +89,6 @@ const SharedTable = ({ dictionary, columns, data, sorting, setSorting, globalFil
 
   return (
     <Card>
-      <CardHeader title={dictionary.deedList.filters} className='pbe-4' />
       <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
         <Button
           color='secondary'
@@ -103,12 +102,9 @@ const SharedTable = ({ dictionary, columns, data, sorting, setSorting, globalFil
           <DebouncedInput
             value={globalFilter ?? ''}
             onChange={value => setGlobalFilter(String(value))}
-            placeholder={dictionary.deedList.search_deed}
+            placeholder={dictionary.global.search}
             className='max-sm:is-full'
           />
-          <Button variant='contained' onClick={() => setAddDeedOpen(!addDeedOpen)} className='max-sm:is-full'>
-            {dictionary.deedList.add_new_deed}
-          </Button>
         </div>
       </div>
       <div className='overflow-x-auto'>

@@ -73,6 +73,7 @@
     "submit": "ارسال",
     "cancel": "الغاء",
     "saveChanges": "حفظ التغييرات",
+    "search": "بحث",
     "reset": "إعادة تعيين",
     "martialStatuses": {
       "single": "اعزب",
@@ -456,11 +457,24 @@
     "add_new_bank": "إضافة حساب بنكي جديد"
   },
   "split_request_list": {
+    "title": "قائمة طلبات التقسيم",
     "request_id": "رقم الطلب",
     "number_od_deeds": "عدد الصكوك",
     "request_date": "تاريخ الطلب",
     "wizard_step": "خطوة المعالج",
-    "search_split_service": "بحث عن طلب التقسيم"
+    "search_split_service": "بحث عن طلب التقسيم",
+    "filter_by_status": {
+      "title": "التصفية حسب الحالة",
+      "all": "كل الحالات",
+      "pending": "قيد الانتظار",
+      "waiting_for_payment": "في انتظار الدفع",
+      "paid": "تم الدفع",
+      "waiting_for_evaluation": "في انتظار التقييم",
+      "evaluated": "تم التقييم",
+      "offer": "عرض",
+      "accepted": "تم القبول",
+      "rejected": "تم الرفض"
+    }
   },
   "elRequestList": {
     "request_id": "رقم الطلب",

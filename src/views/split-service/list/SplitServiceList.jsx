@@ -20,6 +20,8 @@ import Typography from '@mui/material/Typography'
 
 import { createColumnHelper } from '@tanstack/react-table'
 
+import SplitServiceListFilters from './SplitServiceListFilters'
+
 import SharedTable from '@/components/layout/shared/SharedTable'
 
 import { getSplitRequestsList } from '@/services/split-service/useSplitService'
@@ -53,12 +55,14 @@ const SplitServiceList = ({ dictionary, locale }) => {
   const [pageSize, setPageSize] = useState(10) // Rows per page
   const [isLoading, setIsLoading] = useState(false) // Loading state
 
+  const [filtersByStatus, setFiltersByStatus] = useState('')
+
   // Fetch data from the server
   const fetchData = async () => {
     try {
       setIsLoading(true)
 
-      const response = await getSplitRequestsList(null, globalFilter, page, pageSize, sorting)
+      const response = await getSplitRequestsList(filtersByStatus, globalFilter, page, pageSize, sorting)
 
       const { data, meta } = response
 
@@ -74,7 +78,7 @@ const SplitServiceList = ({ dictionary, locale }) => {
   // Fetch data when the component mounts or pagination changes
   useEffect(() => {
     fetchData()
-  }, [sorting, globalFilter, page, pageSize])
+  }, [filtersByStatus, sorting, globalFilter, page, pageSize])
 
   // Handle pagination
   const handlePageChange = (event, newPage) => {
@@ -205,7 +209,12 @@ const SplitServiceList = ({ dictionary, locale }) => {
   return (
     <>
       <Card>
-        <CardHeader title={dictionary.deedList.filters} className='pbe-4' />
+        <CardHeader title={dictionary.split_request_list.title} className='pbe-4' />
+        <SplitServiceListFilters
+          filtersByStatus={filtersByStatus}
+          setFiltersByStatus={setFiltersByStatus}
+          dictionary={dictionary}
+        />
         <SharedTable
           dictionary={dictionary}
           columns={columns}

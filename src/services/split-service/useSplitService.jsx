@@ -52,7 +52,7 @@ export const getSplitServiceResult = async split_service_request_id => {
   }
 }
 
-export const getSplitRequestsList = async (filters, globalFilter, page, size, sorting) => {
+export const getSplitRequestsList = async (filtersByStatus, globalFilter, page, size, sorting) => {
   try {
     var response = null,
       order_direction = '',
@@ -71,11 +71,8 @@ export const getSplitRequestsList = async (filters, globalFilter, page, size, so
         page_size: size,
         order_direction: order_direction,
         order_by: order_by,
-        global_filter: globalFilter
-
-        // request_status_filter: filters.isEligible,
-        // split_filter: filters.isSplit,
-        // loan_filter: filters.isLoanBBA
+        global_filter: globalFilter,
+        filter_by_status: filtersByStatus
       }
     })
 

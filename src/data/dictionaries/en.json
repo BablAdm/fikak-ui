@@ -67,6 +67,7 @@
     "search": "search",
     "submit": "Submit",
     "cancel": "Cancel",
+    "search": "Search",
     "saveChanges": "Save Changes",
     "reset": "Reset",
     "martialStatuses": {
@@ -459,11 +460,24 @@
     "add_new_bank": "Add new Bank Account"
   },
   "split_request_list": {
+    "title": "Split Request List",
     "request_id": "Request Id",
     "number_od_deeds": "Number of deeds",
     "request_date": "Request Date",
     "wizard_step": "Wizard Step",
-    "search_split_service": "Search Split Service"
+    "search_split_service": "Search Split Service",
+    "filter_by_status": {
+      "title": "Filter By Status",
+      "all": "All Status",
+      "pending": "Pending",
+      "waiting_for_payment": "Waiting For Payment",
+      "paid": "Paid",
+      "waiting_for_evaluation": "Waiting For Evaluation",
+      "evaluated": "Evaluated",
+      "offer": "Offer",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    }
   },
   "elRequestList": {
     "request_id": "Request Id",
