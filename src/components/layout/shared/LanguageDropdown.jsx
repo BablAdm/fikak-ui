@@ -5,7 +5,7 @@ import { useRef, useState } from 'react'
 
 // Next Imports
 import Link from 'next/link'
-import { useParams, usePathname } from 'next/navigation'
+import { useParams, usePathname, useSearchParams } from 'next/navigation'
 
 // MUI Imports
 import ClickAwayListener from '@mui/material/ClickAwayListener'
@@ -53,6 +53,17 @@ const LanguageDropdown = () => {
   const { settings } = useSettings()
   const { lang } = useParams()
 
+  const searchParams = useSearchParams()
+
+  // Combine pathname with query parameters
+  const getFullPathWithQuery = () => {
+    const queryString = searchParams.toString()
+
+    return queryString ? `${pathName}?${queryString}` : pathName
+  }
+
+  const currentPath = getFullPathWithQuery()
+
   const handleClose = langCode => {
     Cookies.set('lang', langCode)
     setOpen(false)
@@ -87,7 +98,7 @@ const LanguageDropdown = () => {
                     <MenuItem
                       key={locale.langCode}
                       component={Link}
-                      href={getLocalePath(pathName, locale.langCode)}
+                      href={getLocalePath(currentPath, locale.langCode)}
                       onClick={handleClose.bind(null, locale.langCode)}
                       selected={lang === locale.langCode}
                       className='pli-4'
