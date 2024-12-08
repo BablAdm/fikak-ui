@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
-import { Card, CardHeader, Button, CircularProgress, Grid, TextField } from '@mui/material'
+import { Card, Button, CircularProgress, Grid, TextField } from '@mui/material'
 
 import tableStyles from '@core/styles/table.module.css'
 
@@ -53,7 +53,6 @@ const DebouncedInput = ({ value: initialValue, onChange, debounce = 500, ...prop
 }
 
 const SharedTable = ({ dictionary, columns, data, sorting, setSorting, globalFilter, setGlobalFilter, isLoading }) => {
-  const [addDeedOpen, setAddDeedOpen] = useState(false)
   const [rowSelection, setRowSelection] = useState({})
 
   const table = useReactTable({
