@@ -452,7 +452,21 @@
     "Not Eligible": "Not Eligible",
     "Not Requested Yet": "No requested yet",
     "Eligible For Split": "Eligible For Split",
-    "Eligible For Loan": "Eligible For Loan"
+    "Eligible For Loan": "Eligible For Loan",
+    "Pending": "Pending",
+    "Waiting For Payment": "Waiting For Payment",
+    "Paid": "Paid",
+    "Waiting For Evaluation": "Waiting For Evaluation",
+    "Evaluated": "Evaluated",
+    "Offer": "Offer",
+    "Accepted": "Accepted",
+    "Rejected": "Rejected",
+    "service_filter": "Filtred service",
+    "Eligibility Check": "Eligibility Check",
+    "Split Service": "Split Service",
+    "Asset-Backed Loan": "Asset-Backed Loan",
+    "is_mortgage": "Mortgage",
+    "no_mortgage": "Not Mortgage"
   },
   "bankList": {
     "account_description": "Account Description",

@@ -449,7 +449,21 @@
     "Not Eligible": "غير مؤهل",
     "Not Requested Yet": "لم يقدم الطلب",
     "Eligible For Split": "مؤهل لقصر الرهن",
-    "Eligible For Loan": "مؤهل للقرض"
+    "Eligible For Loan": "مؤهل للقرض",
+    "Pending": "قيد الانتظار",
+    "Waiting For Payment": "بانتظار الدفع",
+    "Paid": "تم الدفع",
+    "Waiting For Evaluation": "بانتظار التقييم",
+    "Evaluated": "تم التقييم",
+    "Offer": "عرض",
+    "Accepted": "مقبول",
+    "Rejected": "مرفوض",
+    "service_filter": "تصفية حسب الخدمات",
+    "Eligibility Check": "حالة الأهلية",
+    "Split Service": "خدمة التقسيم",
+    "Asset-Backed Loan": "خدمة القرض المضمون بالأصول",
+    "is_mortgage": "مرهون",
+    "no_mortgage": " غير مرهون "
   },
   "bankList": {
     "account_description": "وصف الحساب",
