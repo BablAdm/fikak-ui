@@ -99,3 +99,44 @@ export const createBankSplitRequest = async (split_service_request_id, deed_id) 
     throw new Error(error)
   }
 }
+
+export const getSplitServiceOffers = async (
+  splitServiceRequestId,
+  filtersByStatus,
+  globalFilter,
+  page,
+  size,
+  sorting
+) => {
+  try {
+    var order_direction = '',
+      order_by = ''
+
+    if (sorting != null && sorting.length > 0) {
+      order_direction = sorting[0].desc ? -1 : 1
+      order_by = sorting[0].id
+    }
+
+    let offset = page * size
+
+    const response = await frappeClient.get(
+      '/api/method/fikak_app.fikak_api.split_service_api.get_split_service_offers',
+      {
+        params: {
+          split_service_request_id: splitServiceRequestId,
+          offset: offset,
+          page_size: size,
+          order_direction: order_direction,
+          order_by: order_by,
+          global_filter: globalFilter,
+          filter_by_status: filtersByStatus
+        }
+      }
+    )
+
+    return response.data.message
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}

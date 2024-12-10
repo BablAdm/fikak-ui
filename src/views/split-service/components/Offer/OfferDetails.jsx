@@ -8,8 +8,6 @@ import Link from 'next/link'
 
 // MUI Imports
 import { Tooltip } from '@mui/material'
-import Card from '@mui/material/Card'
-import CardHeader from '@mui/material/CardHeader'
 import Checkbox from '@mui/material/Checkbox'
 import Chip from '@mui/material/Chip'
 import Fab from '@mui/material/Fab'
@@ -22,12 +20,20 @@ import { createColumnHelper } from '@tanstack/react-table'
 
 import SharedTable from '@/components/layout/shared/SharedTable'
 
-import { getSplitRequestsList } from '@/services/split-service/useSplitService'
+import { getSplitServiceOffers } from '@/services/split-service/useSplitService'
 
 import { getLocalizedUrl } from '@/utils/i18n'
 
 // Column Definitions
 const columnHelper = createColumnHelper()
+
+const offerStatus = {
+  Pending: 'warning',
+  'Customer Review': 'warning',
+  Negociation: 'info',
+  Accepted: 'success',
+  Rejected: 'error'
+}
 
 const OfferDetails = ({
   steps,
@@ -62,7 +68,14 @@ const OfferDetails = ({
     try {
       setIsLoading(true)
 
-      const response = await getSplitRequestsList(filtersByStatus, globalFilter, page, pageSize, sorting)
+      const response = await getSplitServiceOffers(
+        splitServiceRequest,
+        filtersByStatus,
+        globalFilter,
+        page,
+        pageSize,
+        sorting
+      )
 
       const { data, meta } = response
 
@@ -117,80 +130,102 @@ const OfferDetails = ({
           />
         )
       },
-      columnHelper.accessor('request_id', {
-        header: dictionary.split_request_list.request_id,
+      columnHelper.accessor('offer_id', {
+        header: dictionary.offers_list.offer_id,
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.request_id}
+                {row.original.offer_id}
               </Typography>
             </div>
           </div>
         )
       }),
-      columnHelper.accessor('deed_number', {
-        header: dictionary.deed.deed_number,
+      columnHelper.accessor('offer_date', {
+        header: dictionary.offers_list.offer_date,
         cell: ({ row }) => (
-          <div className='flex items-center gap-3'>
-            <div className='flex flex-col'>
-              <Typography color='text.primary' className='font-medium'>
-                {row.original.deed_number}
-              </Typography>
-            </div>
-          </div>
+          <Typography color='text.primary' className='font-medium'>
+            {row.original.offer_date}
+          </Typography>
+        )
+      }),
+      columnHelper.accessor('negociated_due_amount', {
+        header: dictionary.offers_list.negociated_due_amount,
+        size: 20, // Specify the width in pixels
+        cell: ({ row }) => (
+          <Typography color='text.primary' className='font-medium'>
+            {row.original.negociated_due_amount}
+          </Typography>
+        )
+      }),
+      columnHelper.accessor('mortgage_start_payment_date', {
+        header: dictionary.offers_list.mortgage_start_payment_date,
+        size: 5, // Specify the width in pixels
+        cell: ({ row }) => (
+          <Typography color='text.primary' className='font-medium'>
+            {row.original.mortgage_start_payment_date}
+          </Typography>
+        )
+      }),
+      columnHelper.accessor('mortgage_installement', {
+        header: dictionary.offers_list.mortgage_installement,
+        size: 20, // Specify the width in pixels
+        cell: ({ row }) => (
+          <Typography color='text.primary' className='font-medium'>
+            {row.original.mortgage_installement}
+          </Typography>
         )
       }),
 
-      columnHelper.accessor('address', {
-        header: dictionary.deedList.adress,
+      columnHelper.accessor('new_mortgage_end_date', {
+        header: dictionary.offers_list.new_mortgage_end_date,
         cell: ({ row }) => (
-          <div className='flex items-center gap-3'>
-            <div className='flex flex-col'>
-              <Typography color='text.primary' className='font-medium'>
-                {row.original.location_description} - {row.original.deed_city}
-              </Typography>
-            </div>
-          </div>
-        )
-      }),
-      columnHelper.accessor('request_date', {
-        header: dictionary.split_request_list.request_date,
-        cell: ({ row }) => (
-          <div className='flex items-center gap-3'>
-            <div className='flex flex-col'>
-              <Typography color='text.primary' className='font-medium'>
-                {row.original.request_date}
-              </Typography>
-            </div>
-          </div>
+          <Typography color='text.primary' className='font-medium'>
+            {row.original.new_mortgage_end_date}
+          </Typography>
         )
       }),
       columnHelper.accessor('Status', {
-        header: dictionary.deedList.Status,
+        header: dictionary.offers_list.status,
         cell: ({ row }) => (
-          <div className='flex items-center gap-3'>
-            <div className='flex flex-col'>
-              <Chip variant='tonal' label={row.original.status_label} size='small' className='capitalize' />
-            </div>
-          </div>
+          <Chip
+            variant='tonal'
+            label={row.original.bank_offer_status}
+            color={offerStatus[row.original.bank_offer_status]}
+            size='small'
+            className='capitalize'
+          />
         )
       }),
 
       columnHelper.accessor('action', {
-        header: dictionary.deedList.action,
+        header: dictionary.offers_list.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
-            <Tooltip title={dictionary.deedList.view_request} arrow>
-              <Fab color='primary' aria-label='edit' size='small'>
-                <Link
-                  href={getLocalizedUrl('/split-service/details?deed_id=' + row.original.deed_id, locale)}
-                  className='flex'
-                >
+            {row.original.bank_offer_status === 'Customer Review' && (
+              <Tooltip title={dictionary.offers_list.actions.negociate} arrow>
+                <Fab color='indo' aria-label='edit' size='small'>
                   <i className='ri-file-list-line' />
-                </Link>
-              </Fab>
-            </Tooltip>
+                </Fab>
+              </Tooltip>
+            )}
+
+            {row.original.bank_offer_status === 'Customer Review' && (
+              <Tooltip title={dictionary.offers_list.actions.accept} arrow>
+                <Fab color='success' aria-label='accept' size='small'>
+                  <i className='ri-file-list-line' />
+                </Fab>
+              </Tooltip>
+            )}
+
+            {row.original.bank_offer_status === 'Customer Review' && (
+              <Tooltip title={dictionary.offers_list.actions.reject} arrow>
+                <Fab color='error' aria-label='edit' size='small'>
+                  <i className='ri-file-list-line' />
+                </Fab>
+              </Tooltip>
+            )}
           </div>
         ),
         enableSorting: false
