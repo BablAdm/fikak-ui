@@ -320,9 +320,10 @@ const DeedListTable = ({ dictionary, locale }) => {
                 <i className='ri-delete-bin-7-line' />
               </Fab>
             </Tooltip>
+
             <Tooltip title={dictionary.deedList.view_deed} arrow>
               <Fab color='info' aria-label='view' size='small'>
-                <Link href={getLocalizedUrl('/deeds/view/' + row.original.deed_number, locale)} className='flex'>
+                <Link href={getLocalizedUrl('/deeds/view/' + row.original.deed_id, locale)} className='flex'>
                   <i className='ri-eye-line' />
                 </Link>
               </Fab>
