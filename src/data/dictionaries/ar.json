@@ -476,6 +476,23 @@
     "search_bank": "بحث عن بنك",
     "add_new_bank": "إضافة حساب بنكي جديد"
   },
+  "offers_list": {
+    "offer_id": "رقم العرض",
+    "negociated_due_amount": "المبلغ المفاوض عليه",
+    "new_mortgage_end_date": "تاريخ نهاية الرهن الجديد",
+    "offer_date": "تاريخ العرض",
+    "mortgage_start_payment_date": "تاريخ بدء الدفع للرهن",
+    "mortgage_installement": "قيمة القسط الشهري",
+    "type": "النوع",
+    "status": "الحالة",
+    "mortgage_duration": "مدة الرهن",
+    "smr_bank_id": "رقم البنك",
+    "actions": {
+      "accept": "قبول",
+      "reject": "رفض",
+      "negociate": "تفاوض"
+    }
+  },
   "split_request_list": {
     "title": "قائمة طلبات التقسيم",
     "request_id": "رقم الطلب",

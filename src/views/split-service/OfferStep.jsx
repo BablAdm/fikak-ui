@@ -38,7 +38,7 @@ const OfferStep = ({
       <Grid item xs={12}>
         <div className='mbe-5'>
           <Typography variant='h4' className='mbe-1'>
-            <i class='ri-survey-line text-[28px]'></i> {dictionary.split_service.evaluation_title}
+            <i class='ri-survey-line text-[28px]'></i> {dictionary.split_service.offer_title}
           </Typography>
         </div>
       </Grid>
