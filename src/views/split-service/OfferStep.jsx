@@ -61,12 +61,12 @@ const OfferStep = ({
           </CustomTabList>
           <TabPanel value='1'>
             <OfferDetails
-              activeStep={step}
+              activeStep={activeStep}
               handleNext={handleNext}
               handlePrev={handlePrev}
               steps={steps}
               dictionary={dictionary}
-              paramDeedId={deedId}
+              paramDeedId={paramDeedId}
               setIsConditionSubmitted={setIsConditionSubmitted}
               requestStatus={requestStatus}
               isConditionSubmitted={isConditionSubmitted}
@@ -78,12 +78,12 @@ const OfferStep = ({
           </TabPanel>
           <TabPanel value='2'>
             <OfferSimulation
-              activeStep={step}
+              activeStep={activeStep}
               handleNext={handleNext}
               handlePrev={handlePrev}
               steps={steps}
               dictionary={dictionary}
-              paramDeedId={deedId}
+              paramDeedId={paramDeedId}
               setIsConditionSubmitted={setIsConditionSubmitted}
               requestStatus={requestStatus}
               isConditionSubmitted={isConditionSubmitted}
