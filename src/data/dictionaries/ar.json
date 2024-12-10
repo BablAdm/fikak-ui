@@ -33,6 +33,12 @@
     "evaluation_result_sub_title": "راجع نتيجة التقييم",
     "split_service_result_title": "نتيجة التقسيم",
     "split_service_result_sub_title": "راجع النتيجة النهائية",
+    "offer_title": "العرض",
+    "offer_sub_title": "اختر العرض المناسب لك",
+    "offer": {
+      "offer_title": "العرض",
+      "simulation_title": "محاكاة العرض"
+    },
     "evaluation": {
       "agree": "يرجى التأكيد قبل المتابعة",
       "payment_button": "إذهب للدفع",
@@ -469,6 +475,23 @@
     "account_description": "وصف الحساب",
     "search_bank": "بحث عن بنك",
     "add_new_bank": "إضافة حساب بنكي جديد"
+  },
+  "offers_list": {
+    "offer_id": "رقم العرض",
+    "negociated_due_amount": "المبلغ المفاوض عليه",
+    "new_mortgage_end_date": "تاريخ نهاية الرهن الجديد",
+    "offer_date": "تاريخ العرض",
+    "mortgage_start_payment_date": "تاريخ بدء الدفع للرهن",
+    "mortgage_installement": "قيمة القسط الشهري",
+    "type": "النوع",
+    "status": "الحالة",
+    "mortgage_duration": "مدة الرهن",
+    "smr_bank_id": "رقم البنك",
+    "actions": {
+      "accept": "قبول",
+      "reject": "رفض",
+      "negociate": "تفاوض"
+    }
   },
   "split_request_list": {
     "title": "قائمة طلبات التقسيم",

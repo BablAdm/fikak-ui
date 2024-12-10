@@ -28,6 +28,12 @@
     "evaluation_result_sub_title": "Review evaluation result",
     "split_service_result_title": "Split Result",
     "split_service_result_sub_title": "Review final result",
+    "offer_title": "Offer",
+    "offer_sub_title": "Review and accept the offer",
+    "offer": {
+      "offer_title": "Offer",
+      "simulation_title": "Simulation"
+    },
     "evaluation": {
       "agree": "Please confirm before proceeding",
       "payment_button": "proceed to payment",
@@ -472,6 +478,23 @@
     "account_description": "Account Description",
     "search_bank": "Search Bank",
     "add_new_bank": "Add new Bank Account"
+  },
+  "offers_list": {
+    "offer_id": "Offer ID",
+    "negociated_due_amount": "Due Amount",
+    "new_mortgage_end_date": "New End Date",
+    "mortgage_start_payment_date": "Start Payment",
+    "mortgage_installement": "Installment",
+    "offer_date": "Offer Date",
+    "type": "Type",
+    "status": "Status",
+    "mortgage_duration": "Mortgage Duration",
+    "smr_bank_id": "Bank ID",
+    "actions": {
+      "accept": "Accept",
+      "reject": "Reject",
+      "negociate": "Negociate"
+    }
   },
   "split_request_list": {
     "title": "Split Request List",

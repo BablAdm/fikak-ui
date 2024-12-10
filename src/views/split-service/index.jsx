@@ -24,6 +24,7 @@ import PaymentStep from './PaymentStep'
 import SplitServiceResult from './SplitServiceResult'
 import ConditionsAndTerms from './ConditionsAndTerms'
 import EvaluationStep from './EvaluationStep'
+import OfferStep from './OfferStep'
 
 // Styled Component Imports
 
@@ -55,7 +56,9 @@ const getStepContent = (
           ? PaymentStep
           : step === 3
             ? EvaluationResultStep
-            : SplitServiceResult
+            : step === 4
+              ? SplitServiceResult
+              : OfferStep
 
   return (
     <Tag
@@ -105,6 +108,10 @@ const SplitService = ({ dictionary, locale }) => {
     {
       title: dictionary.split_service.split_service_result_title,
       subtitle: dictionary.split_service.split_service_result_sub_title
+    },
+    {
+      title: dictionary.split_service.offer_title,
+      subtitle: dictionary.split_service.offer_sub_title
     }
   ]
 
@@ -127,7 +134,7 @@ const SplitService = ({ dictionary, locale }) => {
         const response = await getSplitServiceStatus(deedId)
         const status = response.message.data
 
-        // setActiveStep(5)
+        setActiveStep(6)
         setRequestStatus(status.split_service_status)
         setSplitServiceRequest(status.split_service_request)
       } catch (error) {

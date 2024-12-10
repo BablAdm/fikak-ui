@@ -13,7 +13,15 @@ import Button from '@mui/material/Button'
 // Third-party Imports
 import classnames from 'classnames'
 
-const ConfirmationDialog = ({ open, setOpen, type, onConfirm }) => {
+const ConfirmationDialog = ({
+  open,
+  setOpen,
+  type,
+  onConfirm,
+  label = null,
+  successLabel = null,
+  cancelledLabel = null
+}) => {
   // States
   const [secondDialog, setSecondDialog] = useState(false)
   const [userInput, setUserInput] = useState(false)
@@ -33,6 +41,46 @@ const ConfirmationDialog = ({ open, setOpen, type, onConfirm }) => {
     onConfirm(value)
   }
 
+  const messages = {
+    'delete-account': 'Are you sure you want to deactivate your account?',
+    unsubscribe: 'Are you sure to cancel your subscription?',
+    'suspend-account': 'Are you sure?',
+    'delete-order': 'Are you sure?',
+    'delete-customer': 'Are you sure?'
+  }
+
+  const resultMessages = {
+    'delete-account': {
+      success: 'Your account has been deactivated successfully.',
+      cancelled: 'Account Deactivation Cancelled!'
+    },
+    unsubscribe: {
+      success: 'Your subscription cancelled successfully.',
+      cancelled: 'Unsubscription Cancelled!'
+    },
+    'suspend-account': {
+      success: 'User has been suspended.',
+      cancelled: 'Cancelled Suspension :)'
+    },
+    'delete-order': {
+      success: 'Your order deleted successfully.',
+      cancelled: 'Order Deletion Cancelled'
+    },
+    'delete-customer': {
+      success: 'Your customer removed successfully.',
+      cancelled: 'Customer Deletion Cancelled'
+    }
+  }
+
+  const message =
+    userInput && successLabel
+      ? successLabel // Custom success label if provided
+      : !userInput && cancelledLabel
+        ? cancelledLabel // Custom cancelled label if provided
+        : userInput
+          ? resultMessages[type]?.success // Default success message
+          : resultMessages[type]?.cancelled // Default cancelled message
+
   return (
     <>
       <Dialog fullWidth maxWidth='xs' open={open} onClose={() => setOpen(false)}>
@@ -43,13 +91,7 @@ const ConfirmationDialog = ({ open, setOpen, type, onConfirm }) => {
               className: 'flex flex-col items-center gap-2'
             })}
           >
-            <Typography variant='h4'>
-              {type === 'delete-account' && 'Are you sure you want to deactivate your account?'}
-              {type === 'unsubscribe' && 'Are you sure to cancel your subscription?'}
-              {type === 'suspend-account' && 'Are you sure?'}
-              {type === 'delete-order' && 'Are you sure?'}
-              {type === 'delete-customer' && 'Are you sure?'}
-            </Typography>
+            <Typography variant='h4'>{label ?? messages[type] ?? label}</Typography>
             {type === 'suspend-account' && (
               <Typography color='text.primary'>You won&#39;t be able to revert user!</Typography>
             )}
@@ -100,23 +142,7 @@ const ConfirmationDialog = ({ open, setOpen, type, onConfirm }) => {
               : 'Cancelled'}
           </Typography>
           <Typography color='text.primary'>
-            {userInput ? (
-              <>
-                {type === 'delete-account' && 'Your account has been deactivated successfully.'}
-                {type === 'unsubscribe' && 'Your subscription cancelled successfully.'}
-                {type === 'suspend-account' && 'User has been suspended.'}
-                {type === 'delete-order' && 'Your order deleted successfully.'}
-                {type === 'delete-customer' && 'Your customer removed successfully.'}
-              </>
-            ) : (
-              <>
-                {type === 'delete-account' && 'Account Deactivation Cancelled!'}
-                {type === 'unsubscribe' && 'Unsubscription Cancelled!!'}
-                {type === 'suspend-account' && 'Cancelled Suspension :)'}
-                {type === 'delete-order' && 'Order Deletion Cancelled'}
-                {type === 'delete-customer' && 'Customer Deletion Cancelled'}
-              </>
-            )}
+            <p>{message || 'Invalid action'}</p>
           </Typography>
         </DialogContent>
         <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>

@@ -67,7 +67,7 @@ frappeClient.interceptors.response.use(
     // Redirect to login if status is 401, only on client-side
     if (config.url !== '/api/method/fikak_app.api.custom_login') {
       if (status === 401 || status === 403 || status === 417) {
-        location.replace('/login') // Redirect to the login page
+        // location.replace('/login') // Redirect to the login page
       }
     }
 
