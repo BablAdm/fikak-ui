@@ -28,6 +28,12 @@
     "evaluation_result_sub_title": "Review evaluation result",
     "split_service_result_title": "Split Result",
     "split_service_result_sub_title": "Review final result",
+    "offer_title": "Offer",
+    "offer_sub_title": "Review and accept the offer",
+    "offer": {
+      "offer_title": "Offer",
+      "simulation_title": "Simulation"
+    },
     "evaluation": {
       "agree": "Please confirm before proceeding",
       "payment_button": "proceed to payment",

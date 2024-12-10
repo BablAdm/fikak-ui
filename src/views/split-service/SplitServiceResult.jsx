@@ -3,13 +3,13 @@ import { useEffect, useMemo, useState } from 'react'
 // MUI Imports
 
 // React Imports
-import Link from 'next/link'
 
 import CircularProgress from '@mui/material/CircularProgress'
 import LinearProgress from '@mui/material/LinearProgress'
 import Chip from '@mui/material/Chip'
 import Typography from '@mui/material/Typography'
 import Grid from '@mui/material/Grid'
+import Button from '@mui/material/Button'
 
 // MUI Imports
 import Checkbox from '@mui/material/Checkbox'
@@ -20,6 +20,8 @@ import Fab from '@mui/material/Fab'
 
 // Third-party Imports
 import { rankItem } from '@tanstack/match-sorter-utils'
+
+import ConfirmationDialog from '@components/dialogs/confirmation-dialog'
 
 import Loader from '@core/components/loader'
 import {
@@ -38,11 +40,11 @@ import classnames from 'classnames'
 
 import tableStyles from '@core/styles/table.module.css'
 
+import DirectionalIcon from '@/components/DirectionalIcon'
+
 import formatNumbers from '@/utils/formatNumbers'
 
-import { getSplitServiceResult } from '@/services/split-service/useSplitService'
-
-import { getLocalizedUrl } from '@/utils/i18n'
+import { getSplitServiceResult, createBankSplitRequest } from '@/services/split-service/useSplitService'
 
 // Component Imports
 
@@ -107,6 +109,8 @@ const SplitServiceResult = ({
   const [globalFilter, setGlobalFilter] = useState('')
   const [isLoading, setIsLoading] = useState(false) // Loading state
   const [isAllwoed, setIsAllwoed] = useState(false)
+
+  const [open, setOpen] = useState(false)
 
   // Fetch data from the server
   const fetchData = async () => {
@@ -266,14 +270,15 @@ const SplitServiceResult = ({
             )}
 
             {row.original.status === 'Eligible For Split' && (
-              <Tooltip title='Split Service' arrow>
-                <Fab color={requestStatusColor[row.original.status]} aria-label='edit' size='small'>
-                  <Link
-                    href={getLocalizedUrl('/split-service/details?deed_id=' + row.original.deed_id, locale)}
-                    className='flex'
-                  >
-                    <i className='ri-pie-chart-2-line' />
-                  </Link>
+              <Tooltip title='Proceed' arrow>
+                <Fab
+                  disabled={row.original.split_request_status === 'Offer'}
+                  onClick={() => setOpen(true)} // Set the open state to true
+                  color={requestStatusColor[row.original.status]} // Dynamically set the color
+                  aria-label='edit' // Accessibility label
+                  size='small' // Small-sized button
+                >
+                  <i className='ri-coins-line' />
                 </Fab>
               </Tooltip>
             )}
@@ -356,6 +361,20 @@ const SplitServiceResult = ({
     getFacetedMinMaxValues: getFacetedMinMaxValues()
   })
 
+  // Pass this function to ConfirmationDialog, to call deactivateAccount
+  const handleDialogConfirm = async value => {
+    if (value) {
+      try {
+        await createBankSplitRequest(splitServiceRequest, paramDeedId) // Call the deactivation API
+        setSplitServiceRequest('Offer')
+      } catch (error) {
+        console.error('Error creating bank split request:', error)
+      }
+
+      setOpen(false) // Close the dialog
+    }
+  }
+
   if (isLoading) return <Loader visible={isLoading} />
 
   return (
@@ -377,6 +396,17 @@ const SplitServiceResult = ({
             </Alert>
           )}
         </Grid>
+
+        <ConfirmationDialog
+          open={open}
+          setOpen={setOpen}
+          type='delete-account'
+          onConfirm={handleDialogConfirm}
+          label='Are you sure you cant to proceed'
+          successLabel='A request has been sent to the bank , we will inform you as soon as we get response'
+          cancelledLabel='Your request has been cancelled'
+        />
+
         <div className='overflow-x-auto'>
           <table className={tableStyles.table}>
             <thead>
@@ -446,6 +476,33 @@ const SplitServiceResult = ({
             )}
           </table>
         </div>
+
+        <Grid item xs={12} mt={4}>
+          <div className='flex items-center justify-between'>
+            <Button
+              variant='outlined'
+              color='secondary'
+              onClick={handlePrev}
+              startIcon={<DirectionalIcon ltrIconClass='ri-arrow-left-line' rtlIconClass='ri-arrow-right-line' />}
+            >
+              {dictionary.global.previous}
+            </Button>
+            <Button
+              variant='contained'
+              color={activeStep === steps.length - 1 ? 'success' : 'primary'}
+              onClick={handleNext}
+              endIcon={
+                activeStep === steps.length - 1 ? (
+                  <i className='ri-check-line' />
+                ) : (
+                  <DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />
+                )
+              }
+            >
+              {dictionary.global.next}
+            </Button>
+          </div>
+        </Grid>
       </div>
     </>
   )

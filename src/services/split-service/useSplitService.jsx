@@ -82,3 +82,20 @@ export const getSplitRequestsList = async (filtersByStatus, globalFilter, page, 
     throw new Error(error)
   }
 }
+
+export const createBankSplitRequest = async (split_service_request_id, deed_id) => {
+  try {
+    const response = await frappeClient.post(
+      '/api/method/fikak_app.fikak_api.split_service_api.create_bank_split_request',
+      {
+        split_service_request_id: split_service_request_id,
+        deed_id: deed_id
+      }
+    )
+
+    return response.data
+  } catch (error) {
+    console.error(error)
+    throw new Error(error)
+  }
+}
