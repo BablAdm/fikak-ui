@@ -33,6 +33,12 @@
     "evaluation_result_sub_title": "راجع نتيجة التقييم",
     "split_service_result_title": "نتيجة التقسيم",
     "split_service_result_sub_title": "راجع النتيجة النهائية",
+    "offer_title": "العرض",
+    "offer_sub_title": "اختر العرض المناسب لك",
+    "offer": {
+      "offer_title": "العرض",
+      "simulation_title": "محاكاة العرض"
+    },
     "evaluation": {
       "agree": "يرجى التأكيد قبل المتابعة",
       "payment_button": "إذهب للدفع",
