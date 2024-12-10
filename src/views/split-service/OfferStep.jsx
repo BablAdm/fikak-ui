@@ -60,10 +60,38 @@ const OfferStep = ({
             />
           </CustomTabList>
           <TabPanel value='1'>
-            <OfferDetails steps={steps} activeStep={activeStep} />
+            <OfferDetails
+              activeStep={step}
+              handleNext={handleNext}
+              handlePrev={handlePrev}
+              steps={steps}
+              dictionary={dictionary}
+              paramDeedId={deedId}
+              setIsConditionSubmitted={setIsConditionSubmitted}
+              requestStatus={requestStatus}
+              isConditionSubmitted={isConditionSubmitted}
+              splitServiceRequest={splitServiceRequest}
+              setSplitServiceRequest={setSplitServiceRequest}
+              setRequestStatus={setRequestStatus}
+              locale={locale}
+            />
           </TabPanel>
           <TabPanel value='2'>
-            <OfferSimulation steps={steps} activeStep={activeStep} />
+            <OfferSimulation
+              activeStep={step}
+              handleNext={handleNext}
+              handlePrev={handlePrev}
+              steps={steps}
+              dictionary={dictionary}
+              paramDeedId={deedId}
+              setIsConditionSubmitted={setIsConditionSubmitted}
+              requestStatus={requestStatus}
+              isConditionSubmitted={isConditionSubmitted}
+              splitServiceRequest={splitServiceRequest}
+              setSplitServiceRequest={setSplitServiceRequest}
+              setRequestStatus={setRequestStatus}
+              locale={locale}
+            />
           </TabPanel>
         </TabContext>
       </Grid>

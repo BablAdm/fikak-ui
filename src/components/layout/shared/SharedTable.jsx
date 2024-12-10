@@ -87,7 +87,7 @@ const SharedTable = ({ dictionary, columns, data, sorting, setSorting, globalFil
   })
 
   return (
-    <Card>
+    <>
       <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
         <Button
           color='secondary'
@@ -175,7 +175,7 @@ const SharedTable = ({ dictionary, columns, data, sorting, setSorting, globalFil
           )}
         </table>
       </div>
-    </Card>
+    </>
   )
 }
 
