@@ -1,5 +1,26 @@
 import frappeClient from '../frappeClient'
 
+export const getDeedsStats = async () => {
+  try {
+    const response = await frappeClient.get('/api/method/fikak_app.fikak_api.deeds_api.get_deeds_stats')
+
+    return response.data.message
+  } catch (error) {
+    throw new Error(error)
+  }
+}
+export const getDeedDetails = async deedId => {
+  try {
+    const response = await frappeClient.get(
+      '/api/method/fikak_app.fikak_api.deeds_api.get_deed_details?deed_id=' + deedId
+    )
+
+    return response.data.message
+  } catch (error) {
+    throw new Error(error)
+  }
+}
+
 export const getDeedList = async (filters, globalFilter, page, size, sorting) => {
   try {
     var response = null,
