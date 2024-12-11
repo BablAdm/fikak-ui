@@ -24,6 +24,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 import CustomTabList from '@core/components/mui/TabList'
 
 import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
+
 import { getLocalizedUrl } from '@/utils/i18n'
 import Checkbox from '@mui/material/Checkbox'
 import FormControlLabel from '@mui/material/FormControlLabel'
@@ -65,14 +66,12 @@ const DeedTestSimulation = ({ deedDetails, dictionary }) => {
   }
 
   useEffect(() => {
-    /*
     const fetchCurrentDeedData = async () => {
       try {
         //const result = await getDeedDetailsData(deedNumber)
-        const result = await getUserLastActiveDeed()
+        const result = await getSplitOffersByDeed()
 
-        setDeedDetails(result.message)
-        setDeedId(deedNumber)
+        setBankSimulation(result.message)
       } catch (error) {
         console.log(error)
       } finally {
@@ -81,7 +80,6 @@ const DeedTestSimulation = ({ deedDetails, dictionary }) => {
     }
 
     fetchCurrentDeedData()
-    */
   }, [deedDetails])
 
   return (

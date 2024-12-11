@@ -31,11 +31,12 @@ import DirectionalIcon from '@components/DirectionalIcon'
 
 import { getLocalizedUrl } from '@/utils/i18n'
 
-import DeedStatus from './DeedStatus'
+import DeedPrice from './DeedPrice'
 import DeedTestSimulation from './DeedTestSimulation'
 
 import { getDeedDetails } from '@/services/deeds/useDeedDetailsData' // getDeedDetailsData,
 
+import DeedBankOffers from './DeedBankOffers'
 import DeedWorkflow from './DeedWorkflow'
 
 const DeedDetails = ({ deedNumber, dictionary }) => {
@@ -118,6 +119,12 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                     />
                     <Tab
                       value='5'
+                      label='Bank Offers'
+                      icon={<i className='ri-money-dollar-box-line' />}
+                      iconPosition='start'
+                    />
+                    <Tab
+                      value='6'
                       label='Test Simulation'
                       icon={<i className='ri-t-box-fill' />}
                       iconPosition='start'
@@ -419,9 +426,12 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                     </Grid>
                   </TabPanel>
                   <TabPanel value='4'>
-                    <DeedStatus deedDetails={deedDetails} dictionary={dictionary} />
+                    <DeedPrice deedDetails={deedDetails} dictionary={dictionary} />
                   </TabPanel>
                   <TabPanel value='5'>
+                    <DeedBankOffers deedDetails={deedDetails} dictionary={dictionary} />
+                  </TabPanel>
+                  <TabPanel value='6'>
                     <DeedTestSimulation deedDetails={deedDetails} dictionary={dictionary} />
                   </TabPanel>
                 </TabContext>
