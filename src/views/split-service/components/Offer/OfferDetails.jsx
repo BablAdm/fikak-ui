@@ -206,7 +206,7 @@ const OfferDetails = ({
             {row.original.bank_offer_status === 'Customer Review' && (
               <Tooltip title={dictionary.offers_list.actions.negociate} arrow>
                 <Fab color='indo' aria-label='edit' size='small'>
-                  <i className='ri-file-list-line' />
+                  <i className='ri-chat-3-line' />
                 </Fab>
               </Tooltip>
             )}
@@ -214,7 +214,7 @@ const OfferDetails = ({
             {row.original.bank_offer_status === 'Customer Review' && (
               <Tooltip title={dictionary.offers_list.actions.accept} arrow>
                 <Fab color='success' aria-label='accept' size='small'>
-                  <i className='ri-file-list-line' />
+                  <i className='ri-check-line' />
                 </Fab>
               </Tooltip>
             )}
@@ -222,7 +222,7 @@ const OfferDetails = ({
             {row.original.bank_offer_status === 'Customer Review' && (
               <Tooltip title={dictionary.offers_list.actions.reject} arrow>
                 <Fab color='error' aria-label='edit' size='small'>
-                  <i className='ri-file-list-line' />
+                  <i className='ri-close-line' />
                 </Fab>
               </Tooltip>
             )}
