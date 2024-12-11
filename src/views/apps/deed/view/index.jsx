@@ -117,12 +117,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                       icon={<i className='ri-money-dollar-box-line' />}
                       iconPosition='start'
                     />
-                    <Tab
-                      value='5'
-                      label='Bank Offers'
-                      icon={<i className='ri-money-dollar-box-line' />}
-                      iconPosition='start'
-                    />
+                    <Tab value='5' label='Bank Offers' icon={<i className='ri-bank-line' />} iconPosition='start' />
                     <Tab
                       value='6'
                       label='Test Simulation'
