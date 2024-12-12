@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
-import Grid from '@mui/material/Grid'
-import Typography from '@mui/material/Typography'
-import { TabPanel, TabContext } from '@mui/lab'
-import Tab from '@mui/material/Tab'
-import Button from '@mui/material/Button'
 import DirectionalIcon from '@core/components/DirectionalIcon'
+import { TabContext, TabPanel } from '@mui/lab'
+import Button from '@mui/material/Button'
+import Grid from '@mui/material/Grid'
+import Tab from '@mui/material/Tab'
+import Typography from '@mui/material/Typography'
 
 import CustomTabList from '@core/components/mui/TabList'
 
@@ -77,21 +77,7 @@ const OfferStep = ({
             />
           </TabPanel>
           <TabPanel value='2'>
-            <OfferSimulation
-              activeStep={activeStep}
-              handleNext={handleNext}
-              handlePrev={handlePrev}
-              steps={steps}
-              dictionary={dictionary}
-              paramDeedId={paramDeedId}
-              setIsConditionSubmitted={setIsConditionSubmitted}
-              requestStatus={requestStatus}
-              isConditionSubmitted={isConditionSubmitted}
-              splitServiceRequest={splitServiceRequest}
-              setSplitServiceRequest={setSplitServiceRequest}
-              setRequestStatus={setRequestStatus}
-              locale={locale}
-            />
+            <OfferSimulation dictionary={dictionary} paramDeedId={paramDeedId} locale={locale} />
           </TabPanel>
         </TabContext>
       </Grid>

@@ -18,15 +18,20 @@ import Typography from '@mui/material/Typography'
 import TabContext from '@mui/lab/TabContext'
 import TabPanel from '@mui/lab/TabPanel'
 import Tab from '@mui/material/Tab'
+
 // Util Imports
 // Util Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 import CustomTabList from '@core/components/mui/TabList'
 
-import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
-import { getLocalizedUrl } from '@/utils/i18n'
 import Checkbox from '@mui/material/Checkbox'
+
 import FormControlLabel from '@mui/material/FormControlLabel'
+
+import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
+
+import { getLocalizedUrl } from '@/utils/i18n'
+
 // React Imports
 
 // MUI Imports
@@ -65,14 +70,12 @@ const DeedTestSimulation = ({ deedDetails, dictionary }) => {
   }
 
   useEffect(() => {
-    /*
     const fetchCurrentDeedData = async () => {
       try {
         //const result = await getDeedDetailsData(deedNumber)
-        const result = await getUserLastActiveDeed()
+        const result = await getSplitOffersByDeed()
 
-        setDeedDetails(result.message)
-        setDeedId(deedNumber)
+        setBankSimulation(result.message)
       } catch (error) {
         console.log(error)
       } finally {
@@ -81,7 +84,6 @@ const DeedTestSimulation = ({ deedDetails, dictionary }) => {
     }
 
     fetchCurrentDeedData()
-    */
   }, [deedDetails])
 
   return (
