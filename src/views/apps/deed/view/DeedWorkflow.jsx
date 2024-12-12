@@ -12,6 +12,7 @@ import Chip from '@mui/material/Chip'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
+
 // Component Imports
 
 // Styled Timeline component

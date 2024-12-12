@@ -18,16 +18,20 @@ import Typography from '@mui/material/Typography'
 import TabContext from '@mui/lab/TabContext'
 import TabPanel from '@mui/lab/TabPanel'
 import Tab from '@mui/material/Tab'
+
 // Util Imports
 // Util Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 import CustomTabList from '@core/components/mui/TabList'
 
+import Checkbox from '@mui/material/Checkbox'
+
+import FormControlLabel from '@mui/material/FormControlLabel'
+
 import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
 
 import { getLocalizedUrl } from '@/utils/i18n'
-import Checkbox from '@mui/material/Checkbox'
-import FormControlLabel from '@mui/material/FormControlLabel'
+
 // React Imports
 
 // MUI Imports

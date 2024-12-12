@@ -9,6 +9,7 @@ export const getDeedsStats = async () => {
     throw new Error(error)
   }
 }
+
 export const getDeedDetails = async deedId => {
   try {
     const response = await frappeClient.get(

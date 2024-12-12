@@ -3,6 +3,7 @@ import frappeClient from '../frappeClient'
 export const isTestModeActivated = () => {
   // TODO : Add this to global next context
   const TEST_MODE_ACTIVATED = true
+
   return
 }
 
@@ -31,6 +32,7 @@ export const updateBankSimulationData = async (deed_id = null, updated_fields) =
 
       return response.data
     }
+
     return {}
   } catch (error) {
     console.error(error)

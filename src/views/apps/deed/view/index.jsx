@@ -56,6 +56,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
     const fetchCurrentDeedData = async () => {
       try {
         const result = await getDeedDetails(deedNumber)
+
         //const result = await getUserLastActiveDeed()
 
         setDeedDetails(result.data)
