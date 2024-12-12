@@ -115,6 +115,21 @@ const SplitService = ({ dictionary, locale }) => {
     }
   ]
 
+  const stepByStatus = {
+    false: 0,
+    Pending: 0,
+    'Waiting For Payment': 0,
+    Paid: 2,
+    'Waiting For Evaluation': 3,
+    Evaluated: 3,
+    'Eligible For Split': 4,
+    'Eligible For Loan': 4,
+    'Not Eligible': 4,
+    Offer: 5,
+    Accepted: 5,
+    Rejected: 5
+  }
+
   // States
   var step = 0
 
@@ -133,8 +148,13 @@ const SplitService = ({ dictionary, locale }) => {
       try {
         const response = await getSplitServiceStatus(deedId)
         const status = response.message.data
+        const currentStep = stepByStatus[status.split_service_status]
 
-        setActiveStep(4)
+        if (currentStep > 0) {
+          setIsConditionSubmitted(true)
+        }
+
+        setActiveStep(currentStep)
         setRequestStatus(status.split_service_status)
         setSplitServiceRequest(status.split_service_request)
       } catch (error) {
@@ -172,15 +192,17 @@ const SplitService = ({ dictionary, locale }) => {
       return
     }
 
-    console.log(requestStatus, step)
-
-    if (step > 2 && requestStatus !== 'Paid') {
+    if (stepByStatus[requestStatus] < step) {
       return
     }
 
-    if (step > 2 && !['Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus)) {
-      return
-    }
+    // if (!['Paid' , 'Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus) && step > 2) {
+    //   return
+    // }
+
+    // if (step > 2 && !['Offer', 'Evaluated', 'Accepted', 'Rejected'].includes(requestStatus)) {
+    //   return
+    // }
 
     setActiveStep(step)
   }

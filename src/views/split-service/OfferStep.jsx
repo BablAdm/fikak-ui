@@ -94,8 +94,9 @@ const OfferStep = ({
           </Button>
           <Button
             variant='contained'
-            color={activeStep === steps.length - 1 ? 'success' : 'primary'}
+            color='primary'
             onClick={handleNext}
+            disabled
             endIcon={
               activeStep === steps.length - 1 ? (
                 <i className='ri-check-line' />

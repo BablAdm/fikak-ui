@@ -274,7 +274,7 @@ const SplitServiceResult = ({
             {row.original.status === 'Eligible For Split' && (
               <Tooltip title='Proceed' arrow>
                 <Fab
-                  disabled={row.original.split_request_status === 'Offer'}
+                  disabled={['Offer', 'Accepted', 'Rejected'].includes(row.original.split_request_status)}
                   onClick={() => setOpen(true)} // Set the open state to true
                   color={requestStatusColor[row.original.status]} // Dynamically set the color
                   aria-label='edit' // Accessibility label
