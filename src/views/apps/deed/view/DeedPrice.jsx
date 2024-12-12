@@ -13,7 +13,7 @@ import Typography from '@mui/material/Typography'
 
 //import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData' // getDeedDetailsData,
 
-const DeedStatus = ({ deedDetails, dictionary }) => {
+const DeedPrice = ({ deedDetails, dictionary }) => {
   // Hooks
   const { lang: locale } = useParams()
 
@@ -79,4 +79,4 @@ const DeedStatus = ({ deedDetails, dictionary }) => {
   )
 }
 
-export default DeedStatus
+export default DeedPrice
