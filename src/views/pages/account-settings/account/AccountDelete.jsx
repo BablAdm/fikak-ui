@@ -24,6 +24,7 @@ import { deactivateUserAccount } from '@/services/user-profile/useDeactivateMyAc
 const AccountDelete = ({ dictionary }) => {
   // States
   const [open, setOpen] = useState(false)
+  const [userInput, setUserInput] = useState(false)
 
   // Hooks
   const {
@@ -37,6 +38,7 @@ const AccountDelete = ({ dictionary }) => {
   const handleDialogConfirm = async value => {
     if (value) {
       await deactivateUserAccount() // Call the deactivation API
+      setUserInput(true)
     }
 
     setOpen(false) // Close the dialog
@@ -73,7 +75,13 @@ const AccountDelete = ({ dictionary }) => {
           <Button variant='contained' color='error' type='submit' disabled={!checkboxValue}>
             {dictionary['userProfile'].profile.deactivateAccount}
           </Button>
-          <ConfirmationDialog open={open} setOpen={setOpen} type='delete-account' onConfirm={handleDialogConfirm} />
+          <ConfirmationDialog
+            open={open}
+            setOpen={setOpen}
+            userInput={userInput}
+            type='delete-account'
+            onConfirm={handleDialogConfirm}
+          />
         </form>
       </CardContent>
     </Card>

@@ -20,11 +20,11 @@ const ConfirmationDialog = ({
   onConfirm,
   label = null,
   successLabel = null,
-  cancelledLabel = null
+  cancelledLabel = null,
+  userInput
 }) => {
   // States
   const [secondDialog, setSecondDialog] = useState(false)
-  const [userInput, setUserInput] = useState(false)
 
   // Vars
   const Wrapper = type === 'suspend-account' ? 'div' : Fragment
@@ -35,7 +35,7 @@ const ConfirmationDialog = ({
   }
 
   const handleConfirmation = value => {
-    setUserInput(value)
+    //setUserInput(value)
     setSecondDialog(true)
     setOpen(false)
     onConfirm(value)

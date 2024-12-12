@@ -32,7 +32,19 @@
     "offer_sub_title": "Review and accept the offer",
     "offer": {
       "offer_title": "Offer",
-      "simulation_title": "Simulation"
+      "simulation_title": "Simulation",
+      "offer_dialog": {
+        "title": "Offer Details",
+        "deed_info": "Deed Information",
+        "negociate_subtitle": "You can negotiate to propose a new offer amount.",
+        "accept_subtitle": "Accepting the offer ends negotiation with validated amount.",
+        "reject_subtitle": "Rejecting the offer cancels the current negotiation process.",
+        "accept": "Accept",
+        "reject": "Reject",
+        "negociate": "Negociate",
+        "realease": "Realease And Create New",
+        "update": "Update"
+      }
     },
     "evaluation": {
       "agree": "Please confirm before proceeding",
@@ -490,11 +502,7 @@
     "status": "Status",
     "mortgage_duration": "Mortgage Duration",
     "smr_bank_id": "Bank ID",
-    "actions": {
-      "accept": "Accept",
-      "reject": "Reject",
-      "negociate": "Negociate"
-    }
+    "mortgage_number_months": "Number of Months"
   },
   "split_request_list": {
     "title": "Split Request List",

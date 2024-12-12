@@ -3,9 +3,6 @@
 // React Imports
 import { useEffect, useMemo, useState } from 'react'
 
-// Next Imports
-import Link from 'next/link'
-
 // MUI Imports
 import { Tooltip } from '@mui/material'
 import Checkbox from '@mui/material/Checkbox'
@@ -18,11 +15,15 @@ import Typography from '@mui/material/Typography'
 
 import { createColumnHelper } from '@tanstack/react-table'
 
+import OpenDialogOnElementClick from '@components/dialogs/OpenDialogOnElementClick'
+
 import SharedTable from '@/components/layout/shared/SharedTable'
 
 import { getSplitServiceOffers } from '@/services/split-service/useSplitService'
 
-import { getLocalizedUrl } from '@/utils/i18n'
+import OfferDialog from './OfferDialog'
+
+import formatNumbers from '@/utils/formatNumbers'
 
 // Column Definitions
 const columnHelper = createColumnHelper()
@@ -155,7 +156,7 @@ const OfferDetails = ({
         size: 20, // Specify the width in pixels
         cell: ({ row }) => (
           <Typography color='text.primary' className='font-medium'>
-            {row.original.negociated_due_amount}
+            {formatNumbers(locale, row.original.negociated_due_amount)}
           </Typography>
         )
       }),
@@ -173,7 +174,7 @@ const OfferDetails = ({
         size: 20, // Specify the width in pixels
         cell: ({ row }) => (
           <Typography color='text.primary' className='font-medium'>
-            {row.original.mortgage_installement}
+            {formatNumbers(locale, row.original.mortgage_installement)}
           </Typography>
         )
       }),
@@ -203,29 +204,27 @@ const OfferDetails = ({
         header: dictionary.offers_list.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
-            {row.original.bank_offer_status === 'Customer Review' && (
-              <Tooltip title={dictionary.offers_list.actions.negociate} arrow>
-                <Fab color='indo' aria-label='edit' size='small'>
-                  <i className='ri-chat-3-line' />
-                </Fab>
-              </Tooltip>
-            )}
-
-            {row.original.bank_offer_status === 'Customer Review' && (
-              <Tooltip title={dictionary.offers_list.actions.accept} arrow>
-                <Fab color='success' aria-label='accept' size='small'>
-                  <i className='ri-check-line' />
-                </Fab>
-              </Tooltip>
-            )}
-
-            {row.original.bank_offer_status === 'Customer Review' && (
-              <Tooltip title={dictionary.offers_list.actions.reject} arrow>
-                <Fab color='error' aria-label='edit' size='small'>
-                  <i className='ri-close-line' />
-                </Fab>
-              </Tooltip>
-            )}
+            <OpenDialogOnElementClick
+              element={Fab}
+              elementProps={{
+                color: 'primary',
+                'aria-label': 'edit',
+                size: 'small',
+                children: (
+                  <Tooltip title={dictionary.navigation.preview} arrow>
+                    <i className='ri-chat-3-line' />
+                  </Tooltip>
+                )
+              }}
+              dialog={OfferDialog}
+              dialogProps={{
+                dictionary: dictionary,
+                status: row.original.bank_offer_status,
+                OfferData: row.original,
+                locale: locale,
+                onConfirm: () => console.log('Offer Rejected')
+              }}
+            />
           </div>
         ),
         enableSorting: false

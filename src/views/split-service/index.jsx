@@ -134,7 +134,7 @@ const SplitService = ({ dictionary, locale }) => {
         const response = await getSplitServiceStatus(deedId)
         const status = response.message.data
 
-        setActiveStep(6)
+        setActiveStep(4)
         setRequestStatus(status.split_service_status)
         setSplitServiceRequest(status.split_service_request)
       } catch (error) {

@@ -73,6 +73,8 @@ frappeClient.interceptors.response.use(
 
     // Optionally, handle the error response with an error toast
     toast.error(error?.response?.data?.message?.message)
+
+    return error.response
   }
 )
 

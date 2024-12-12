@@ -111,6 +111,7 @@ const SplitServiceResult = ({
   const [isAllwoed, setIsAllwoed] = useState(false)
 
   const [open, setOpen] = useState(false)
+  const [userInput, setUserInput] = useState(false)
 
   // Fetch data from the server
   const fetchData = async () => {
@@ -120,8 +121,9 @@ const SplitServiceResult = ({
       if (splitServiceRequest != null) {
         const response = await getSplitServiceResult(splitServiceRequest)
 
-        const { data, meta } = response.message
+        const { data, meta, status } = response
 
+        setUserInput(status)
         setIsAllwoed(data[0].split_eligibility)
 
         setData(data)
@@ -366,7 +368,7 @@ const SplitServiceResult = ({
     if (value) {
       try {
         await createBankSplitRequest(splitServiceRequest, paramDeedId) // Call the deactivation API
-        setSplitServiceRequest('Offer')
+        setRequestStatus('Offer')
       } catch (error) {
         console.error('Error creating bank split request:', error)
       }
@@ -402,6 +404,7 @@ const SplitServiceResult = ({
           setOpen={setOpen}
           type='delete-account'
           onConfirm={handleDialogConfirm}
+          userInput={userInput}
           label='Are you sure you cant to proceed'
           successLabel='A request has been sent to the bank , we will inform you as soon as we get response'
           cancelledLabel='Your request has been cancelled'
