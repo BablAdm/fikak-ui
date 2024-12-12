@@ -125,9 +125,7 @@ const SplitServiceResult = ({
 
         setUserInput(status)
         setIsAllwoed(data[0].split_eligibility)
-
         setData(data)
-        setTotal(meta.total_items) // Update total results
       }
     } catch (error) {
       console.error('Error fetching data:', error)
@@ -141,7 +139,24 @@ const SplitServiceResult = ({
   // Fetch data when the component mounts or pagination changes
   useEffect(() => {
     fetchData()
-  }, [])
+  }, [requestStatus])
+
+  // Pass this function to ConfirmationDialog, to call deactivateAccount
+  const handleDialogConfirm = async value => {
+    if (value) {
+      try {
+        const response = await createBankSplitRequest(splitServiceRequest, paramDeedId) // Call the deactivation API
+
+        setRequestStatus('Offer')
+
+        // setRequestStatusOffer('Offer')
+      } catch (error) {
+        console.error('Error creating bank split request:', error)
+      }
+
+      setOpen(false) // Close the dialog
+    }
+  }
 
   const columns = useMemo(
     () => [
@@ -274,7 +289,7 @@ const SplitServiceResult = ({
             {row.original.status === 'Eligible For Split' && (
               <Tooltip title='Proceed' arrow>
                 <Fab
-                  disabled={['Offer', 'Accepted', 'Rejected'].includes(row.original.split_request_status)}
+                  disabled={['Offer', 'Accepted', 'Rejected'].includes(requestStatus)}
                   onClick={() => setOpen(true)} // Set the open state to true
                   color={requestStatusColor[row.original.status]} // Dynamically set the color
                   aria-label='edit' // Accessibility label
@@ -329,7 +344,7 @@ const SplitServiceResult = ({
       })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, data]
+    [data, requestStatus]
   )
 
   const table = useReactTable({
@@ -362,20 +377,6 @@ const SplitServiceResult = ({
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues()
   })
-
-  // Pass this function to ConfirmationDialog, to call deactivateAccount
-  const handleDialogConfirm = async value => {
-    if (value) {
-      try {
-        await createBankSplitRequest(splitServiceRequest, paramDeedId) // Call the deactivation API
-        setRequestStatus('Offer')
-      } catch (error) {
-        console.error('Error creating bank split request:', error)
-      }
-
-      setOpen(false) // Close the dialog
-    }
-  }
 
   if (isLoading) return <Loader visible={isLoading} />
 

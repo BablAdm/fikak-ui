@@ -24,7 +24,7 @@ import { updateBankOfferStatus } from '@/services/split-service/useSplitService'
 
 import OfferInfo from './OfferInfo'
 
-const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale }) => {
+const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferStatus }) => {
   // Vars
   const options = [
     {
@@ -70,6 +70,7 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale }) => {
         if (response.status == false) {
           setUserInput(false)
           setCancelLabel(response.message)
+          setOfferStatus(submitedStatus)
         } else {
           setActionsVisible(false)
           setSuccessLabel(response.message)

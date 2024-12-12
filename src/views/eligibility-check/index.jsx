@@ -31,7 +31,7 @@ import StepBankDetails from './StepBankDetails'
 
 import { getUserEligibilityCheckSteps } from '@/services/eligibility-check/useDeedDetailsData'
 
-const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId, requestId) => {
+const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId, requestId, locale) => {
   const Tag =
     step === 0
       ? StepPersonalDetails
@@ -52,6 +52,7 @@ const getStepContent = (steps, step, handleNext, handlePrev, dictionary, deedId,
       dictionary={dictionary}
       paramDeedId={deedId}
       paramRequestId={requestId}
+      locale={locale}
     />
   )
 }
@@ -63,7 +64,7 @@ const ConnectorHeight = styled(StepConnector)(() => ({
   }
 }))
 
-const EligibilityCheck = ({ dictionary }) => {
+const EligibilityCheck = ({ dictionary, locale }) => {
   // Vars
   const steps = [
     {
@@ -192,7 +193,7 @@ const EligibilityCheck = ({ dictionary }) => {
       </CardContent>
 
       <CardContent className='flex-1 pbs-5'>
-        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary, deedId, requestId)}
+        {getStepContent(steps, activeStep, handleNext, handlePrev, dictionary, deedId, requestId, locale)}
       </CardContent>
     </Card>
   )

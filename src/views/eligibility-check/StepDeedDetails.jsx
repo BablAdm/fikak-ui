@@ -36,7 +36,18 @@ import {
   updateEligibilityDeedPriceData
 } from '@/services/eligibility-check/useDeedDetailsData'
 
-const StepDeedDetails = ({ activeStep, handleNext, handlePrev, steps, dictionary, paramDeedId, paramRequestId }) => {
+import formatNumbers from '@/utils/formatNumbers'
+
+const StepDeedDetails = ({
+  activeStep,
+  handleNext,
+  handlePrev,
+  steps,
+  dictionary,
+  paramDeedId,
+  paramRequestId,
+  locale
+}) => {
   const [deedDetails, setDeedDetails] = useState({
     deedDetails: {}
   })

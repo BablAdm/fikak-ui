@@ -28,7 +28,7 @@ import formatNumbers from '@/utils/formatNumbers'
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-const offerStatus = {
+const offerStatusColor = {
   Pending: 'warning',
   'Customer Review': 'warning',
   Negociation: 'info',
@@ -64,6 +64,8 @@ const OfferDetails = ({
 
   const [filtersByStatus, setFiltersByStatus] = useState('')
 
+  const [offerStatus, setOfferStatus] = useState('')
+
   // Fetch data from the server
   const fetchData = async () => {
     try {
@@ -92,7 +94,7 @@ const OfferDetails = ({
   // Fetch data when the component mounts or pagination changes
   useEffect(() => {
     fetchData()
-  }, [filtersByStatus, sorting, globalFilter, page, pageSize])
+  }, [filtersByStatus, sorting, globalFilter, page, pageSize, offerStatus])
 
   // Handle pagination
   const handlePageChange = (event, newPage) => {
@@ -193,7 +195,7 @@ const OfferDetails = ({
           <Chip
             variant='tonal'
             label={row.original.bank_offer_status}
-            color={offerStatus[row.original.bank_offer_status]}
+            color={offerStatusColor[row.original.bank_offer_status]}
             size='small'
             className='capitalize'
           />
@@ -221,6 +223,7 @@ const OfferDetails = ({
                 dictionary: dictionary,
                 status: row.original.bank_offer_status,
                 OfferData: row.original,
+                setOfferStatus: setOfferStatus,
                 locale: locale,
                 onConfirm: () => console.log('Offer Rejected')
               }}
@@ -231,7 +234,7 @@ const OfferDetails = ({
       })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, data]
+    [data, offerStatus]
   )
 
   return (
