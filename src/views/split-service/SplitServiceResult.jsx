@@ -113,6 +113,8 @@ const SplitServiceResult = ({
   const [open, setOpen] = useState(false)
   const [userInput, setUserInput] = useState(false)
 
+  const [secondDialog, setSecondDialog] = useState(false)
+
   // Fetch data from the server
   const fetchData = async () => {
     try {
@@ -123,7 +125,6 @@ const SplitServiceResult = ({
 
         const { data, meta, status } = response
 
-        setUserInput(status)
         setIsAllwoed(data[0].split_eligibility)
         setData(data)
       }
@@ -143,19 +144,28 @@ const SplitServiceResult = ({
 
   // Pass this function to ConfirmationDialog, to call deactivateAccount
   const handleDialogConfirm = async value => {
+    setIsLoading(true)
+
     if (value) {
       try {
         const response = await createBankSplitRequest(splitServiceRequest, paramDeedId) // Call the deactivation API
 
-        setRequestStatus('Offer')
+        console.log('response   ', response)
 
-        // setRequestStatusOffer('Offer')
+        if (response.status === true) {
+          setRequestStatus('Offer')
+        }
+
+        setUserInput(response.status)
       } catch (error) {
         console.error('Error creating bank split request:', error)
       }
 
       setOpen(false) // Close the dialog
     }
+
+    setSecondDialog(true)
+    setIsLoading(false)
   }
 
   const columns = useMemo(
@@ -405,6 +415,8 @@ const SplitServiceResult = ({
           setOpen={setOpen}
           type='delete-account'
           onConfirm={handleDialogConfirm}
+          secondDialog={secondDialog}
+          setSecondDialog={setSecondDialog}
           userInput={userInput}
           label='Are you sure you cant to proceed'
           successLabel='A request has been sent to the bank , we will inform you as soon as we get response'

@@ -20,6 +20,8 @@ import classnames from 'classnames'
 // Component Imports
 import CustomAvatar from '@core/components/mui/Avatar'
 
+import Loader from '@core/components/loader'
+
 import { updateBankOfferStatus } from '@/services/split-service/useSplitService'
 
 import OfferInfo from './OfferInfo'
@@ -59,10 +61,15 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
 
   const [userInput, setUserInput] = useState(false)
 
+  const [secondDialog, setSecondDialog] = useState(false)
+
   const [cancelLabel, setCancelLabel] = useState(false)
   const [successLabel, setSuccessLabel] = useState(false)
+  const [isLoading, setIsLoading] = useState(false) // Loading state
 
   const handleUpdateBankOfferStatus = async status => {
+    setIsLoading(true)
+
     if (status) {
       try {
         const response = await updateBankOfferStatus(OfferData.bank_request_id, OfferData.offer_id, submitedStatus)
@@ -80,12 +87,17 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
         setUserInput(false)
       }
     }
+
+    setIsLoading(false)
+    setSecondDialog(true)
   }
 
   const handleDialogConfirm = status => {
     setSubmitedStatus(status)
     setOpenConfirmDialog(true)
   }
+
+  if (isLoading) return <Loader visible={isLoading} />
 
   return (
     <Dialog fullWidth open={open} onClose={() => setOpen(false)} maxWidth='sx' scroll='body'>
@@ -153,6 +165,8 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
         setOpen={setOpenConfirmDialog}
         type='delete-account'
         userInput={userInput}
+        secondDialog={secondDialog}
+        setSecondDialog={setSecondDialog}
         onConfirm={handleUpdateBankOfferStatus}
         label='Are you sure you cant to proceed'
         successLabel={successLabel}
