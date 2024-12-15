@@ -180,15 +180,6 @@ const OfferDetails = ({
           </Typography>
         )
       }),
-
-      columnHelper.accessor('new_mortgage_end_date', {
-        header: dictionary.offers_list.new_mortgage_end_date,
-        cell: ({ row }) => (
-          <Typography color='text.primary' className='font-medium'>
-            {row.original.new_mortgage_end_date}
-          </Typography>
-        )
-      }),
       columnHelper.accessor('Status', {
         header: dictionary.offers_list.status,
         cell: ({ row }) => (

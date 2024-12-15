@@ -93,7 +93,7 @@ export const createBankSplitRequest = async (split_service_request_id, deed_id) 
       }
     )
 
-    return response.data
+    return response.data.message
   } catch (error) {
     console.error(error)
     throw new Error(error)

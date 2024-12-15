@@ -19,12 +19,16 @@ import { useForm, Controller } from 'react-hook-form'
 // Component Imports
 import ConfirmationDialog from '@components/dialogs/confirmation-dialog'
 
+import Loader from '@core/components/loader'
+
 import { deactivateUserAccount } from '@/services/user-profile/useDeactivateMyAccount'
 
 const AccountDelete = ({ dictionary }) => {
   // States
   const [open, setOpen] = useState(false)
   const [userInput, setUserInput] = useState(false)
+  const [secondDialog, setSecondDialog] = useState(false)
+  const [isLoading, setIsLoading] = useState(false) // Loading state
 
   // Hooks
   const {
@@ -36,11 +40,20 @@ const AccountDelete = ({ dictionary }) => {
 
   // Pass this function to ConfirmationDialog, to call deactivateAccount
   const handleDialogConfirm = async value => {
+    setIsLoading(true) // Set loading state
+
     if (value) {
-      await deactivateUserAccount() // Call the deactivation API
-      setUserInput(true)
+      const response = await deactivateUserAccount()
+
+      if (response.status) {
+        setUserInput(true)
+      } else {
+        setUserInput(false)
+      }
     }
 
+    setIsLoading(false) // Reset loading state
+    setSecondDialog(true)
     setOpen(false) // Close the dialog
   }
 
@@ -50,6 +63,8 @@ const AccountDelete = ({ dictionary }) => {
   const onSubmit = () => {
     setOpen(true)
   }
+
+  if (isLoading) return <Loader visible={isLoading} />
 
   return (
     <Card>
@@ -80,7 +95,11 @@ const AccountDelete = ({ dictionary }) => {
             setOpen={setOpen}
             userInput={userInput}
             type='delete-account'
+            secondDialog={secondDialog}
+            setSecondDialog={setSecondDialog}
             onConfirm={handleDialogConfirm}
+            successLabel=''
+            cancelledLabel=''
           />
         </form>
       </CardContent>

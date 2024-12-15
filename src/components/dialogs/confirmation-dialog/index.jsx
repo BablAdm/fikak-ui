@@ -21,11 +21,10 @@ const ConfirmationDialog = ({
   label = null,
   successLabel = null,
   cancelledLabel = null,
-  userInput
+  userInput,
+  setSecondDialog,
+  secondDialog
 }) => {
-  // States
-  const [secondDialog, setSecondDialog] = useState(false)
-
   // Vars
   const Wrapper = type === 'suspend-account' ? 'div' : Fragment
 
@@ -36,7 +35,6 @@ const ConfirmationDialog = ({
 
   const handleConfirmation = value => {
     //setUserInput(value)
-    setSecondDialog(true)
     setOpen(false)
     onConfirm(value)
   }
@@ -137,9 +135,7 @@ const ConfirmationDialog = ({
             })}
           />
           <Typography variant='h4' className='mbe-2'>
-            {userInput
-              ? `${type === 'delete-account' ? 'Deactivated' : type === 'unsubscribe' ? 'Unsubscribed' : type === 'delete-order' || 'delete-customer' ? 'Deleted' : 'Suspended!'}`
-              : 'Cancelled'}
+            {userInput && 'Done!'}
           </Typography>
           <Typography color='text.primary'>
             <p>{message || 'Invalid action'}</p>
