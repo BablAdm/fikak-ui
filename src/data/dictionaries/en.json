@@ -394,7 +394,15 @@
     "west_limit_name": "West Limit Name",
     "west_limit_description": "West Limit Description",
     "west_limit_length": "West Limit Length",
-    "west_limit_length_char": "West Limit Length Char"
+    "west_limit_length_char": "West Limit Length Char",
+    "prices": "Deed Prices",
+    "bankoffers": "Bank Offers",
+    "mortgageRegistration": "Mortgage Registration",
+    "timeline": "Deed Activity Timeline",
+    "service": "Service",
+    "servEligibility": "Eligibility Check",
+    "servSplit": "Split Service",
+    "date": "Date"
   },
   "bank": {
     "currency": "currency",

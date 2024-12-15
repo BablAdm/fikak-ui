@@ -233,7 +233,7 @@ const DeedListTable = ({ dictionary, locale }) => {
                 variant='tonal'
                 label={
                   row.original.service && row.original.service != ''
-                    ? row.original.service
+                    ? dictionary.deedList[row.original.service]
                     : dictionary.deedList['no_requested_yet']
                 }
                 size='small'

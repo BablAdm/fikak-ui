@@ -114,15 +114,20 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                     />
                     <Tab
                       value='4'
-                      label='Mortgage Status'
+                      label={dictionary.deed.prices}
                       icon={<i className='ri-money-dollar-box-line' />}
                       iconPosition='start'
                     />
-                    <Tab value='5' label='Bank Offers' icon={<i className='ri-bank-line' />} iconPosition='start' />
+                    <Tab
+                      value='5'
+                      label={dictionary.deed.bankoffers}
+                      icon={<i className='ri-bank-line' />}
+                      iconPosition='start'
+                    />
                     <Tab
                       value='6'
-                      label='Test Simulation'
-                      icon={<i className='ri-t-box-fill' />}
+                      label={dictionary.deed.mortgageRegistration}
+                      icon={<i className='ri-auction-fill' />}
                       iconPosition='start'
                     />
                   </CustomTabList>
