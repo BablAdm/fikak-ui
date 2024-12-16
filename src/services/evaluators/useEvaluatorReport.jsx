@@ -13,11 +13,13 @@ export const getEvaluatorReport = async deed_id => {
   }
 }
 
-export const simulateEvaluatorWebhook = async split_service_request => {
+export const simulateEvaluatorWebhook = async (split_service_request, deedEvaluationPrice) => {
   try {
     const response = await frappeClient.post(
       '/api/method/fikak_app.fikak_api.mode_test_api.simulate_evaluator_webhook?response=&split_service_request=' +
-        split_service_request
+        split_service_request +
+        '&evaluationPriceTest=' +
+        deedEvaluationPrice
     )
 
     return response.data

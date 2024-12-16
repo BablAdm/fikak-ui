@@ -8,8 +8,8 @@ import Image from 'next/image'
 import Button from '@mui/material/Button'
 import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
+import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-
 // MUI Imports
 import Alert from '@mui/material/Alert'
 
@@ -50,13 +50,14 @@ const EvaluationResultStep = ({
   const [deedDetails, setDeedDetails] = useState({}) //
   const [displayReport, setDisplayReport] = useState(false) //
   const [testMode, setTestMode] = useState(false)
+  const [deedEvaluationPrice, setDeedEvaluationPrice] = useState(0)
 
   if (requestStatus !== false && !isChecked) {
     setIsChecked(true)
   }
 
   const simulateWebhook = async () => {
-    await simulateEvaluatorWebhook(splitServiceRequest)
+    await simulateEvaluatorWebhook(splitServiceRequest, deedEvaluationPrice)
 
     const response = await getEvaluatorReport(paramDeedId)
 
@@ -115,6 +116,22 @@ const EvaluationResultStep = ({
             </Grid>
           </Grid>
           <Grid item xs={12} hidden={!testMode}>
+            <Grid item xs={12}>
+              <div className='mbe-5'>
+                <Typography> قيمة الصك </Typography>
+              </div>
+            </Grid>
+
+            <Grid item xs={12} md={6}>
+              <TextField
+                fullWidth
+                className='mbe-5'
+                label='تقييم متوسط ​​سعر السوق للمتر المربع'
+                placeholder='تقييم متوسط ​​سعر السوق للمتر المربع'
+                onChange={e => setDeedEvaluationPrice(e.target.value)}
+                value={deedEvaluationPrice}
+              />
+            </Grid>
             <Alert variant='filled' severity='info'>
               يظهر هذا التبويب فقط في وضع الاختبار، يمكنك تشغيل رابط المُقيِّم للاختبار بالنقر على الزر التالي.
             </Alert>
