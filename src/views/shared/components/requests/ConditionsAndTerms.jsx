@@ -26,11 +26,8 @@ const ConditionsAndTerms = ({
   dictionary,
   paramDeedId,
   setIsConditionSubmitted,
-  requestStatus,
   isConditionSubmitted,
-  splitServiceRequest,
-  setSplitServiceRequest,
-  setRequestStatus,
+  terms_source,
   locale
 }) => {
   const [termsAndConditions, setTermsAndConditions] = useState({
@@ -44,7 +41,7 @@ const ConditionsAndTerms = ({
   useEffect(() => {
     // Fetch questions data on component mount
     const fetchData = async () => {
-      const response = await getTermsAndConditions('Split Service')
+      const response = await getTermsAndConditions(terms_source)
 
       setTermsAndConditions(response.message.data)
       setLoading(false)
@@ -69,7 +66,7 @@ const ConditionsAndTerms = ({
     // For now, we just log a success message
     try {
       setIsConditionSubmitted(true)
-      await submitTermsAndConditions(termsAndConditions.name)
+      await submitTermsAndConditions(termsAndConditions.name, paramDeedId)
       setIsSubmitted(true) // Set submission state to true
       handleNext()
     } catch (error) {

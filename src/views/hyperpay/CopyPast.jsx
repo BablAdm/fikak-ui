@@ -16,7 +16,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 // Component Imports
 import { checkTestMode, getPaymentMethods, processPayment, updatePaymentStatus } from '@/services/payments/useHyperpay'
 
-const CopyPastPayment = ({ deed_id, split_service_request, handleNext, setRequestStatus }) => {
+const CopyPastPayment = ({ deed_id, split_service_request, source, handleNext, setRequestStatus }) => {
   const [isLoaded, setIsLoaded] = useState(false)
   const [paymentMethods, setPaymentMethods] = useState('')
   const [callback, setCallback] = useState('')
@@ -26,10 +26,12 @@ const CopyPastPayment = ({ deed_id, split_service_request, handleNext, setReques
   const language = typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : null
 
   const markPaymentAsDone = async () => {
-    const response = await updatePaymentStatus(split_service_request)
+    const response = await updatePaymentStatus(split_service_request, source)
 
-    setRequestStatus('Paid')
-    handleNext()
+    if (response.status === true) {
+      setRequestStatus('Paid')
+      handleNext()
+    }
   }
 
   useEffect(() => {
