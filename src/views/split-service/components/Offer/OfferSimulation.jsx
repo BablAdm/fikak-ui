@@ -24,7 +24,12 @@ const OfferSimulation = ({
   return (
     <Grid container>
       <Grid xs={12} md={12}>
-        <SimulateOfferForm deedDetails={deedDetails} offer={bankSimulation} service='split'></SimulateOfferForm>
+        <SimulateOfferForm
+          deedDetails={deedDetails}
+          offer={bankSimulation}
+          dictionary={dictionary}
+          service='split'
+        ></SimulateOfferForm>
       </Grid>
     </Grid>
   )
