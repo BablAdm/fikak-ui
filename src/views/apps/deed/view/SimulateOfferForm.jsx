@@ -12,11 +12,11 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 // Next Imports
 import DirectionalIcon from '@components/DirectionalIcon'
+import Slider from '@mui/material/Slider'
 
 import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
+import { FormControlLabel, Radio, RadioGroup } from '@mui/material'
 
-import Checkbox from '@mui/material/Checkbox'
-import FormControlLabel from '@mui/material/FormControlLabel'
 // React Imports
 
 // MUI Imports
@@ -24,15 +24,43 @@ import FormControlLabel from '@mui/material/FormControlLabel'
 // Component Imports
 import AppReactDatepicker from '@/libs/styles/AppReactDatepicker'
 
-const SimulateOfferForm = ({ deedDetails, offer, dictionary }) => {
+const SimulateOfferForm = ({ deedDetails, offer, dictionary, service }) => {
   // States
   const [bankSimulation, setBankSimulation] = useState(offer)
   const [testMode, setTestMode] = useState(true)
+  const [requestedService, setRequestedService] = useState(service)
+  const marks = [
+    {
+      value: 20,
+      label: '20%'
+    },
+    {
+      value: 40,
+      label: '40%'
+    },
+    {
+      value: 60,
+      label: '60%'
+    },
+    {
+      value: 80,
+      label: '80%'
+    },
+    {
+      value: 100,
+      label: '100%'
+    }
+  ]
+
+  const valuetext = value => {
+    return `${value}°C`
+  }
   const updateBankSimulation = async () => {
-    await updateBankSimulationData(deedDetails.name, bankSimulation)
+    debugger
+    await updateBankSimulationData(deedDetails.name, bankSimulation, requestedService)
   }
 
-  useEffect(() => {}, [offer])
+  useEffect(() => {}, [offer, service, requestedService])
 
   return (
     <Grid container className='mbe-5'>
@@ -40,17 +68,33 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary }) => {
         <CardContent className='flex flex-col gap-4'>
           <Grid item xs={12}>
             <div>
-              <Typography>Simulate bank offer</Typography>
+              <Typography>{dictionary.simulate.bank_offer}</Typography>
             </div>
           </Grid>
 
           <Grid xs={12} md={12}>
             <Grid container spacing={6}>
+              <Grid item xs={12}>
+                <RadioGroup
+                  onChange={e => setRequestedService(e.target.value)}
+                  row
+                  aria-label={dictionary.simulate.loan_offer}
+                  name='service'
+                  defaultValue='split'
+                >
+                  <FormControlLabel
+                    value='split'
+                    control={<Radio size='small' />}
+                    label={dictionary.simulate.split_offer}
+                  />
+                  <FormControlLabel value='loan' control={<Radio />} label={dictionary.simulate.loan_offer} />
+                </RadioGroup>
+              </Grid>
               <Grid item xs={4}>
                 <TextField
                   fullWidth
-                  label='Negociation Due Amount'
-                  placeholder='Negociation Due Amount'
+                  label={dictionary.simulate.negociated_due_amount}
+                  placeholder={dictionary.simulate.negociated_due_amount}
                   aria-readonly='true'
                   onChange={e => setBankSimulation({ ...bankSimulation, negociated_due_amount: e.target.value })}
                   value={bankSimulation?.negociated_due_amount}
@@ -59,8 +103,8 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary }) => {
               <Grid item xs={4}>
                 <TextField
                   fullWidth
-                  label='Mortgage Number Month'
-                  placeholder='Mortgage Number Month'
+                  label={dictionary.simulate.mortgage_number_months}
+                  placeholder={dictionary.simulate.mortgage_number_months}
                   aria-readonly='true'
                   onChange={e => setBankSimulation({ ...bankSimulation, mortgage_number_months: e.target.value })}
                   value={bankSimulation?.mortgage_number_months}
@@ -73,7 +117,13 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary }) => {
                   selected={bankSimulation?.end_date_of_new_mortgage || null} // Ensure a valid date or null
                   placeholderText='MM/DD/YYYY'
                   onChange={date => setBankSimulation({ ...bankSimulation, end_date_of_new_mortgage: date })}
-                  customInput={<TextField fullWidth label='New Mortgage End Date' placeholder='MM-DD-YYYY' />}
+                  customInput={
+                    <TextField
+                      fullWidth
+                      label={dictionary.simulate.end_date_of_new_mortgage}
+                      placeholder='MM-DD-YYYY'
+                    />
+                  }
                 />
               </Grid>
               <Grid item xs={4}>
@@ -83,25 +133,50 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary }) => {
                   selected={bankSimulation?.mortgage_start_payment_date || null} // Ensure a valid date or null
                   placeholderText='MM/DD/YYYY'
                   onChange={date => setBankSimulation({ ...bankSimulation, mortgage_start_payment_date: date })}
-                  customInput={<TextField fullWidth label='Mortgage Start Payment Date' placeholder='MM-DD-YYYY' />}
-                />
-              </Grid>
-              <Grid item xs={4}>
-                <FormControlLabel
-                  label='Create new loan'
-                  control={
-                    <Checkbox
-                      onChange={e => setBankSimulation({ ...bankSimulation, new_loan: e.target.value })}
-                      defaultChecked={bankSimulation?.is_real_estate_mortgaged}
-                      name='color-primary'
+                  customInput={
+                    <TextField
+                      fullWidth
+                      label={dictionary.simulate.mortgage_start_payment_date}
+                      placeholder='MM-DD-YYYY'
                     />
                   }
                 />
               </Grid>
-              <Grid item xs={4}></Grid>
+              {requestedService == 'loan' && (
+                <Grid item xs={4}>
+                  <Typography>{dictionary.simulate.bank_equity_percent}</Typography>
+                  <Slider
+                    step={10}
+                    onChange={e => setBankSimulation({ ...bankSimulation, bank_equity_percent: e.target.value })}
+                    marks={marks}
+                    defaultValue={80}
+                    valueLabelDisplay='Bank Percentage on mortgage'
+                    getAriaValueText={valuetext}
+                    aria-labelledby='custom-marks-slider'
+                  />
+                </Grid>
+              )}
+              {requestedService == 'split' && (
+                <Grid item xs={8}>
+                  <RadioGroup
+                    row
+                    aria-label={dictionary.simulate.new_loan}
+                    name='update'
+                    defaultValue='0'
+                    onChange={e => setBankSimulation({ ...bankSimulation, new_loan: e.target.value })}
+                  >
+                    <FormControlLabel
+                      value='0'
+                      control={<Radio size='small' />}
+                      label={dictionary.simulate.update_mortgage}
+                    />
+                    <FormControlLabel value='1' control={<Radio />} label={dictionary.simulate.create_mortgage} />
+                  </RadioGroup>
+                </Grid>
+              )}
               <Grid item xs={12} hidden={!testMode}>
                 <Alert variant='filled' severity='info'>
-                  يظهر هذا الزر فقط في وضع الاختبار، يمكنك تعديل القيمة الاختبارية وإجراء الفحص.
+                  {dictionary.simulate.info_test}
                 </Alert>
               </Grid>
               <Grid item xs={6}></Grid>
@@ -113,7 +188,7 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary }) => {
                     onClick={updateBankSimulation}
                     startIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />}
                   >
-                    Send bank offer simulation with Current form data
+                    {dictionary.simulate.send_bank_offer}
                   </Button>
                 </div>
               </Grid>

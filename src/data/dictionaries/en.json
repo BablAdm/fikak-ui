@@ -553,5 +553,22 @@
     "not_eligible": "Sorry! Your request has been processed but you are not eligible for the service. Please review the results below.",
     "loan_max_popover": "Based on the open data price, you may be eligible to receive up to this amounts as a loan. Please note that this estimation is for reference only, and we are not responsible for its accuracy or any related decisions.",
     "pricing_popover": "This price is based on the open data of MOJ and is for reference only. We are not responsible for its accuracy or any related decisions."
+  },
+  "simulate": {
+    "smr": "Split Service",
+    "lba": "Asset-Backed Loan",
+    "split_offer": "Split Offer",
+    "loan_offer": "Loan Offer",
+    "bank_offer": "Simulate Bank offer for",
+    "negociated_due_amount": "Negociation Due Amount",
+    "mortgage_number_months": "Mortgage Number Month",
+    "end_date_of_new_mortgage": "New Mortgage End Date",
+    "mortgage_start_payment_date": "Mortgage Start Payment Date",
+    "update_mortgage": "update Mortgage",
+    "create_mortgage": "Realease and create new Mortgage",
+    "create_new_loan": "Create new loan",
+    "send_bank_offer": "Send bank offer simulation with Current form data",
+    "info_test": "This button appears only in test mode; you can modify the test value and perform the check.",
+    "bank_equity_percent": "Bank Equity Percent"
   }
 }

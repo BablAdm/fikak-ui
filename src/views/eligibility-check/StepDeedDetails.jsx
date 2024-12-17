@@ -36,8 +36,6 @@ import {
   updateEligibilityDeedPriceData
 } from '@/services/eligibility-check/useDeedDetailsData'
 
-import formatNumbers from '@/utils/formatNumbers'
-
 const StepDeedDetails = ({
   activeStep,
   handleNext,

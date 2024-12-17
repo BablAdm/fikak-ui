@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 
 import { useParams } from 'next/navigation'
 
+import { TabContext, TabPanel } from '@mui/lab'
 import CardContent from '@mui/material/CardContent'
 import Grid from '@mui/material/Grid'
 import Typography from '@mui/material/Typography'
@@ -16,16 +17,23 @@ import Typography from '@mui/material/Typography'
 // Util Imports
 // Util Imports
 
-import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
 import { getSplitOffersByDeed } from '@/services/split-service/useSplitService'
 
 import Checkbox from '@mui/material/Checkbox'
 // React Imports
 
-// MUI Imports
+import Tab from '@mui/material/Tab'
 
-// Component Imports
+import CustomTabList from '@core/components/mui/TabList'
+import { createColumnHelper } from '@tanstack/react-table'
 
+import OpenDialogOnElementClick from '@components/dialogs/OpenDialogOnElementClick'
+
+import SharedTable from '@/components/layout/shared/SharedTable'
+
+import OfferDialog from '@views/split-service/components/Offer/OfferDialog'
+
+import formatNumbers from '@/utils/formatNumbers'
 // React Imports
 import { useMemo } from 'react'
 
@@ -39,14 +47,11 @@ import TablePagination from '@mui/material/TablePagination'
 
 // Third-party Imports
 
-import { createColumnHelper } from '@tanstack/react-table'
-
-import SharedTable from '@/components/layout/shared/SharedTable'
 import SimulateOfferForm from './SimulateOfferForm'
 // Column Definitions
 const columnHelper = createColumnHelper()
 
-const offerStatus = {
+const offerStatusColor = {
   Pending: 'warning',
   'Customer Review': 'warning',
   Negociation: 'info',
@@ -68,7 +73,6 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
   const [globalFilter, setGlobalFilter] = useState('')
   const [pageSize, setPageSize] = useState(10) // Rows per page
   const [isLoading, setIsLoading] = useState(false) // Loading state
-
   const [filtersByStatus, setFiltersByStatus] = useState('')
 
   // States
@@ -79,14 +83,11 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
 
   const [error, setErrorState] = useState(null)
 
+  const [offerStatus, setOfferStatus] = useState('')
   const handleChange = (event, newValue) => {
     setValue(newValue)
   }
 
-  const updateBankSimulation = async () => {
-    await updateBankSimulationData(deedDetails.name, bankSimulation)
-    await fetchCurrentDeedData()
-  }
   const fetchCurrentDeedData = async () => {
     try {
       //const result = await getDeedDetailsData(deedNumber)
@@ -118,8 +119,6 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
     setPageSize(parseInt(event.target.value, 10))
     setPage(0) // Reset to the first page
   }
-
-  // Hooks
 
   const columns = useMemo(
     () => [
@@ -170,7 +169,7 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
         size: 20, // Specify the width in pixels
         cell: ({ row }) => (
           <Typography color='text.primary' className='font-medium'>
-            {row.original.negociated_due_amount}
+            {formatNumbers(locale, row.original.negociated_due_amount)}
           </Typography>
         )
       }),
@@ -188,16 +187,7 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
         size: 20, // Specify the width in pixels
         cell: ({ row }) => (
           <Typography color='text.primary' className='font-medium'>
-            {row.original.mortgage_installement}
-          </Typography>
-        )
-      }),
-
-      columnHelper.accessor('new_mortgage_end_date', {
-        header: dictionary.offers_list.new_mortgage_end_date,
-        cell: ({ row }) => (
-          <Typography color='text.primary' className='font-medium'>
-            {row.original.new_mortgage_end_date}
+            {formatNumbers(locale, row.original.mortgage_installement)}
           </Typography>
         )
       }),
@@ -207,7 +197,7 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
           <Chip
             variant='tonal'
             label={row.original.bank_offer_status}
-            color={offerStatus[row.original.bank_offer_status]}
+            color={offerStatusColor[row.original.bank_offer_status]}
             size='small'
             className='capitalize'
           />
@@ -218,85 +208,143 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
         header: dictionary.offers_list.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
-            {row.original.bank_offer_status === 'Customer Review' && (
-              <Tooltip title={dictionary.offers_list.actions.negociate} arrow>
-                <Fab color='indo' aria-label='edit' size='small'>
-                  <i className='ri-file-list-line' />
-                </Fab>
-              </Tooltip>
-            )}
-
-            {row.original.bank_offer_status === 'Customer Review' && (
-              <Tooltip title={dictionary.offers_list.actions.accept} arrow>
-                <Fab color='success' aria-label='accept' size='small'>
-                  <i className='ri-file-list-line' />
-                </Fab>
-              </Tooltip>
-            )}
-
-            {row.original.bank_offer_status === 'Customer Review' && (
-              <Tooltip title={dictionary.offers_list.actions.reject} arrow>
-                <Fab color='error' aria-label='edit' size='small'>
-                  <i className='ri-file-list-line' />
-                </Fab>
-              </Tooltip>
-            )}
+            <OpenDialogOnElementClick
+              element={Fab}
+              elementProps={{
+                color: 'primary',
+                'aria-label': 'edit',
+                size: 'small',
+                children: (
+                  <Tooltip title={dictionary.navigation.preview} arrow>
+                    <i className='ri-chat-3-line' />
+                  </Tooltip>
+                )
+              }}
+              dialog={OfferDialog}
+              dialogProps={{
+                dictionary: dictionary,
+                status: row.original.bank_offer_status,
+                OfferData: row.original,
+                setOfferStatus: setOfferStatus,
+                locale: locale,
+                onConfirm: () => console.log('Offer Rejected')
+              }}
+            />
           </div>
         ),
         enableSorting: false
       })
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, data]
+    [data, offerStatus]
   )
 
   return (
     <Grid item xs={12} hidden={deedDetails?.deed_number == null}>
-      <Grid container>
-        <Grid xs={12} md={12}>
-          <SimulateOfferForm deedDetails={deedDetails} offer={bankSimulation}></SimulateOfferForm>
-        </Grid>
-      </Grid>
-      <Grid container>
-        <Grid xs={12} md={12}>
-          <div className='border rounded'>
-            <CardContent className='flex flex-col gap-4'>
-              <Grid xs={12} md={12}>
-                <div className='mbe-5'>
-                  <Typography>Bank Offers History</Typography>
-                </div>
-              </Grid>
-              <Grid xs={12} md={12}>
-                <>
-                  <SharedTable
-                    dictionary={dictionary}
-                    columns={columns}
-                    data={data}
-                    sorting={sorting}
-                    setSorting={setSorting}
-                    globalFilter={globalFilter}
-                    setGlobalFilter={setGlobalFilter}
-                    isLoading={isLoading}
-                  />
-                  <TablePagination
-                    rowsPerPageOptions={[10, 25, 50]}
-                    component='div'
-                    className='border-bs'
-                    count={total} // Total results
-                    rowsPerPage={pageSize} // Rows per page
-                    page={page} // Current page
-                    onPageChange={handlePageChange} // Handle page change
-                    onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
-                    labelRowsPerPage={dictionary.lists.row_per_page}
-                    labelDisplayedRows={({ from, to, count, page }) =>
-                      `${dictionary.lists.page} ${page + 1} ${dictionary.lists.of} ${Math.ceil(count / pageSize)}`
-                    }
-                  />
-                </>
-              </Grid>
-            </CardContent>
-          </div>
-        </Grid>
+      <Grid xs={12} md={12}>
+        <TabContext value={value}>
+          <CustomTabList pill='true' onChange={handleChange} aria-label='customized tabs example'>
+            <Tab
+              value='1'
+              label={dictionary.simulate.split_offer}
+              icon={<i className='ri-pie-chart-2-line' />}
+              iconPosition='start'
+            />
+            <Tab
+              value='2'
+              label={dictionary.simulate.loan_offer}
+              icon={<i className='ri-exchange-dollar-line' />}
+              iconPosition='start'
+            />
+            <Tab
+              value='3'
+              label={dictionary.split_service.offer.simulation_title}
+              icon={<i className='ri-text-snippet' />}
+              iconPosition='start'
+            />
+          </CustomTabList>
+          <TabPanel value='1'>
+            <Grid xs={12} md={12}>
+              <div className='border rounded'>
+                <CardContent className='flex flex-col gap-4'>
+                  <Grid xs={12} md={12}>
+                    <>
+                      <SharedTable
+                        dictionary={dictionary}
+                        columns={columns}
+                        data={data}
+                        sorting={sorting}
+                        setSorting={setSorting}
+                        globalFilter={globalFilter}
+                        setGlobalFilter={setGlobalFilter}
+                        isLoading={isLoading}
+                      />
+                      <TablePagination
+                        rowsPerPageOptions={[10, 25, 50]}
+                        component='div'
+                        className='border-bs'
+                        count={total} // Total results
+                        rowsPerPage={pageSize} // Rows per page
+                        page={page} // Current page
+                        onPageChange={handlePageChange} // Handle page change
+                        onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
+                        labelRowsPerPage={dictionary.lists.row_per_page}
+                        labelDisplayedRows={({ from, to, count, page }) =>
+                          `${dictionary.lists.page} ${page + 1} ${dictionary.lists.of} ${Math.ceil(count / pageSize)}`
+                        }
+                      />
+                    </>
+                  </Grid>
+                </CardContent>
+              </div>
+            </Grid>
+          </TabPanel>
+          <TabPanel value='2'>
+            <Grid xs={12} md={12}>
+              <div className='border rounded'>
+                <CardContent className='flex flex-col gap-4'>
+                  <Grid xs={12} md={12}>
+                    <>
+                      <SharedTable
+                        dictionary={dictionary}
+                        columns={columns}
+                        data={data}
+                        sorting={sorting}
+                        setSorting={setSorting}
+                        globalFilter={globalFilter}
+                        setGlobalFilter={setGlobalFilter}
+                        isLoading={isLoading}
+                      />
+                      <TablePagination
+                        rowsPerPageOptions={[10, 25, 50]}
+                        component='div'
+                        className='border-bs'
+                        count={total} // Total results
+                        rowsPerPage={pageSize} // Rows per page
+                        page={page} // Current page
+                        onPageChange={handlePageChange} // Handle page change
+                        onRowsPerPageChange={handleRowsPerPageChange} // Handle rows per page
+                        labelRowsPerPage={dictionary.lists.row_per_page}
+                        labelDisplayedRows={({ from, to, count, page }) =>
+                          `${dictionary.lists.page} ${page + 1} ${dictionary.lists.of} ${Math.ceil(count / pageSize)}`
+                        }
+                      />
+                    </>
+                  </Grid>
+                </CardContent>
+              </div>
+            </Grid>
+          </TabPanel>
+          <TabPanel value='3'>
+            <SimulateOfferForm
+              dictionary={dictionary}
+              deedDetails={deedDetails}
+              offer={bankSimulation}
+              service='split'
+            ></SimulateOfferForm>
+          </TabPanel>
+        </TabContext>
+        {/* <SimulateOfferForm deedDetails={deedDetails} offer={bankSimulation} service='split'></SimulateOfferForm> */}
       </Grid>
     </Grid>
   )
