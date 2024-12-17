@@ -401,7 +401,15 @@
     "west_limit_name": "اسم الحد الغربي",
     "west_limit_description": "وصف الحد الغربي",
     "west_limit_length": "طول الحد الغربي",
-    "west_limit_length_char": "وحدة طول الحد الغربي"
+    "west_limit_length_char": "وحدة طول الحد الغربي",
+    "prices": "أسعار الصك",
+    "bankoffers": "عروض البنك",
+    "mortgageRegistration": "تسجيل الرهن العقاري",
+    "timeline": "الجدول الزمني لنشاط الصك",
+    "service": "الخدمة",
+    "servEligibility": "التحقق من الأهلية",
+    "servSplit": "خدمة التقسيم",
+    "date": "التاريخ"
   },
   "bank": {
     "currency": "العملة",

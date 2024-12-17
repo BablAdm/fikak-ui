@@ -51,7 +51,7 @@ const DeedWorkflow = ({ deedStatues, dictionary }) => {
     <Grid container spacing={6}>
       <Grid item xs={12}>
         <Card>
-          <CardHeader title='Deed Activity Timeline' />
+          <CardHeader title={dictionary.deed.timeline} />
           <CardContent>
             <Timeline>
               {deedStatues?.map(row => (
@@ -61,31 +61,41 @@ const DeedWorkflow = ({ deedStatues, dictionary }) => {
                     <TimelineConnector />
                   </TimelineSeparator>
                   <TimelineContent>
-                    <div className='flex flex-wrap items-center justify-between gap-x-2 mbe-2.5'>
-                      <Typography className='font-medium' color='text.primary'>
+                    <div className='flex flex-wrap items-center  gap-x-2 mbe-2.5'>
+                      <Typography variant='caption' className='ml-2'>
                         {' '}
-                        Service :
+                        {dictionary.deed.service}
+                      </Typography>
+                      <Typography variant='caption'>
                         <Chip
                           variant='tonal'
                           label={
                             row.service && row['service'] != ''
-                              ? row['service']
+                              ? dictionary.deedList[row['service']]
                               : dictionary.deedList['no_requested_yet']
                           }
                           size='small'
-                          className='capitalize mlb-1'
+                          className='capitalize mlb-1 ml-2'
                         />
                       </Typography>
-                      <Typography variant='caption'>{row['submission_date']}</Typography>
+                      <Typography variant='caption' className='ml-2'>
+                        {' '}
+                        / {dictionary.deedList.Status}
+                      </Typography>
+                      <Typography variant='caption'>
+                        <Chip
+                          variant='tonal'
+                          label={dictionary.deedList[row['status']]}
+                          size='small'
+                          color={requestStatus[row['status']]}
+                          className='capitalize ml-2'
+                        />
+                      </Typography>
+                      <Typography variant='caption'> - {dictionary.deed.date}</Typography>
+                      <Typography variant='caption'>
+                        <Chip variant='tonal' label={row['submission_date']} size='small' className='capitalize ml-2' />
+                      </Typography>
                     </div>
-
-                    <Chip
-                      variant='tonal'
-                      label={dictionary.deedList[row['status']]}
-                      size='small'
-                      color={requestStatus[row['status']]}
-                      className='capitalize'
-                    />
 
                     {/* <div className='flex items-center gap-2.5 is-fit bg-actionHover rounded-lg plb-[5px] pli-2.5'>
                 <img height={20} alt='invoice.pdf' src='/images/icons/pdf-document.png' />

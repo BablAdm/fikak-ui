@@ -32,7 +32,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 import { getLocalizedUrl } from '@/utils/i18n'
 
 import DeedPrice from './DeedPrice'
-import DeedTestSimulation from './DeedTestSimulation'
+import MortgageRegistration from './MortgageRegistration'
 
 import { getDeedDetails } from '@/services/deeds/useDeedDetailsData' // getDeedDetailsData,
 
@@ -114,15 +114,20 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                     />
                     <Tab
                       value='4'
-                      label='Mortgage Status'
+                      label={dictionary.deed.prices}
                       icon={<i className='ri-money-dollar-box-line' />}
                       iconPosition='start'
                     />
-                    <Tab value='5' label='Bank Offers' icon={<i className='ri-bank-line' />} iconPosition='start' />
+                    <Tab
+                      value='5'
+                      label={dictionary.deed.bankoffers}
+                      icon={<i className='ri-bank-line' />}
+                      iconPosition='start'
+                    />
                     <Tab
                       value='6'
-                      label='Test Simulation'
-                      icon={<i className='ri-t-box-fill' />}
+                      label={dictionary.deed.mortgageRegistration}
+                      icon={<i className='ri-auction-fill' />}
                       iconPosition='start'
                     />
                   </CustomTabList>
@@ -270,16 +275,8 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           <Typography> {dictionary.deed.deed_limite_sections_ns}</Typography>
                         </div>
                       </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.north_limit_name}
-                          placeholder={dictionary.deed.north_limit_name}
-                          aria-readonly='true'
-                          value={deedDetails?.north_limit_name}
-                        />
-                      </Grid>
-                      <Grid item xs={12} md={6}>
+
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.north_limit_description}
@@ -288,7 +285,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           value={deedDetails?.north_limit_description}
                         />
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.north_limit_length}
@@ -297,25 +294,8 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           value={deedDetails?.north_limit_length}
                         />
                       </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.north_limit_length_char}
-                          placeholder={dictionary.deed.north_limit_length_char}
-                          aria-readonly='true'
-                          value={deedDetails?.north_limit_length_char}
-                        />
-                      </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.south_limit_name}
-                          placeholder={dictionary.deed.south_limit_name}
-                          aria-readonly='true'
-                          value={deedDetails?.south_limit_name}
-                        />
-                      </Grid>
-                      <Grid item xs={12} md={6}>
+
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.south_limit_description}
@@ -324,7 +304,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           value={deedDetails?.south_limit_description}
                         />
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.south_limit_length}
@@ -333,30 +313,13 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           value={deedDetails?.south_limit_length}
                         />
                       </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.south_limit_length_char}
-                          placeholder={dictionary.deed.south_limit_length_char}
-                          aria-readonly='true'
-                          value={deedDetails?.south_limit_length_char}
-                        />
-                      </Grid>
                       <Grid item xs={12}>
                         <div className='mbe-5'>
                           <Typography> {dictionary.deed.deed_limite_sections_ew}</Typography>
                         </div>
                       </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.east_limit_name}
-                          placeholder={dictionary.deed.east_limit_name}
-                          aria-readonly='true'
-                          value={deedDetails?.east_limit_name}
-                        />
-                      </Grid>
-                      <Grid item xs={12} md={6}>
+
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.east_limit_description}
@@ -365,7 +328,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           value={deedDetails?.east_limit_description}
                         />
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.east_limit_length}
@@ -374,25 +337,8 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           value={deedDetails?.east_limit_length}
                         />
                       </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.east_limit_length_char}
-                          placeholder={dictionary.deed.east_limit_length_char}
-                          aria-readonly='true'
-                          value={deedDetails?.east_limit_length_char}
-                        />
-                      </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.west_limit_name}
-                          placeholder={dictionary.deed.west_limit_name}
-                          aria-readonly='true'
-                          value={deedDetails?.west_limit_name}
-                        />
-                      </Grid>
-                      <Grid item xs={12} md={6}>
+
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.west_limit_description}
@@ -401,22 +347,13 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                           value={deedDetails?.west_limit_description}
                         />
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid item xs={12} md={3}>
                         <TextField
                           fullWidth
                           label={dictionary.deed.west_limit_length}
                           placeholder={dictionary.deed.west_limit_length}
                           aria-readonly='true'
                           value={deedDetails?.west_limit_length}
-                        />
-                      </Grid>
-                      <Grid item xs={12} md={6}>
-                        <TextField
-                          fullWidth
-                          label={dictionary.deed.west_limit_length_char}
-                          placeholder={dictionary.deed.west_limit_length_char}
-                          aria-readonly='true'
-                          value={deedDetails?.west_limit_length_char}
                         />
                       </Grid>
                     </Grid>
@@ -428,7 +365,7 @@ const DeedDetails = ({ deedNumber, dictionary }) => {
                     <DeedBankOffers deedDetails={deedDetails} dictionary={dictionary} />
                   </TabPanel>
                   <TabPanel value='6'>
-                    <DeedTestSimulation deedDetails={deedDetails} dictionary={dictionary} />
+                    <MortgageRegistration deedDetails={deedDetails} dictionary={dictionary} />
                   </TabPanel>
                 </TabContext>
               </Grid>
