@@ -10,12 +10,13 @@ export const isTestModeActivated = () => {
 /**
  * create Bank offer Data used for test only
  */
-export const updateBankSimulationData = async (deed_id = null, updated_fields) => {
+export const updateBankSimulationData = async (deed_id = null, updated_fields, service) => {
   try {
     if (isTestModeActivated) {
-      const data = {
-        deed_id: deed_id,
-        data: {
+      const endPoint = service == 'split' ? 'insert_split_bank_request_item' : 'insert_loan_bank_request_item'
+      var updated_data
+      if (service == 'split') {
+        updated_data = {
           status: updated_fields.status,
           negociated_due_amount: updated_fields.negociated_due_amount,
           new_mortgage_end_date: updated_fields.end_date_of_new_mortgage,
@@ -23,12 +24,23 @@ export const updateBankSimulationData = async (deed_id = null, updated_fields) =
           mortgage_number_months: updated_fields.mortgage_number_months,
           mortgage_duration: 10
         }
+      } else {
+        updated_data = {
+          status: updated_fields.status,
+          loan_amount: updated_fields.negociated_due_amount,
+          bank_equity_percent: updated_fields.bank_equity_percent,
+          end_date_of_new_mortgage: updated_fields.end_date_of_new_mortgage,
+          mortgage_start_payment_date: updated_fields.mortgage_start_payment_date,
+          mortgage_number_months: updated_fields.mortgage_number_months,
+          mortgage_duration: 10
+        }
+      }
+      const data = {
+        deed_id: deed_id,
+        data: updated_data
       }
 
-      const response = await frappeClient.post(
-        'api/method/fikak_app.fikak_api.mode_test_api.insert_split_bank_request_item',
-        data
-      )
+      const response = await frappeClient.post('api/method/fikak_app.fikak_api.mode_test_api.' + endPoint, data)
 
       return response.data
     }
