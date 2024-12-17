@@ -149,7 +149,7 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary, service }) => {
                     step={10}
                     onChange={e => setBankSimulation({ ...bankSimulation, bank_equity_percent: e.target.value })}
                     marks={marks}
-                    defaultValue={20}
+                    defaultValue={80}
                     valueLabelDisplay='Bank Percentage on mortgage'
                     getAriaValueText={valuetext}
                     aria-labelledby='custom-marks-slider'
