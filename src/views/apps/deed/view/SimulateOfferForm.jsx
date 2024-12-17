@@ -90,6 +90,20 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary, service }) => {
                   <FormControlLabel value='loan' control={<Radio />} label={dictionary.simulate.loan_offer} />
                 </RadioGroup>
               </Grid>
+              {requestedService == 'loan' && (
+                <Grid item xs={12}>
+                  <Typography>{dictionary.simulate.bank_equity_percent}</Typography>
+                  <Slider
+                    step={10}
+                    onChange={e => setBankSimulation({ ...bankSimulation, bank_equity_percent: e.target.value })}
+                    marks={marks}
+                    defaultValue={80}
+                    valueLabelDisplay='Bank Percentage on mortgage'
+                    getAriaValueText={valuetext}
+                    aria-labelledby='custom-marks-slider'
+                  />
+                </Grid>
+              )}
               <Grid item xs={4}>
                 <TextField
                   fullWidth
@@ -142,20 +156,7 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary, service }) => {
                   }
                 />
               </Grid>
-              {requestedService == 'loan' && (
-                <Grid item xs={4}>
-                  <Typography>{dictionary.simulate.bank_equity_percent}</Typography>
-                  <Slider
-                    step={10}
-                    onChange={e => setBankSimulation({ ...bankSimulation, bank_equity_percent: e.target.value })}
-                    marks={marks}
-                    defaultValue={80}
-                    valueLabelDisplay='Bank Percentage on mortgage'
-                    getAriaValueText={valuetext}
-                    aria-labelledby='custom-marks-slider'
-                  />
-                </Grid>
-              )}
+
               {requestedService == 'split' && (
                 <Grid item xs={8}>
                   <RadioGroup
