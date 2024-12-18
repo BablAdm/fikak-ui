@@ -5,9 +5,11 @@ import CardContent from '@mui/material/CardContent'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
 
+import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
+
 import DirectionalIcon from '@/components/DirectionalIcon'
 import HyperpayForm from '../hyperpay'
-import PaymentSuccess from './components/PaymentSuccess'
+import formatNumbers from '@/utils/formatNumbers'
 
 const PaymentStep = ({
   steps,
@@ -39,6 +41,7 @@ const PaymentStep = ({
             setRequestStatus={setRequestStatus}
             handleNext={handleNext}
             deed_id={paramDeedId}
+            source='Split Service Request'
             split_service_request={splitServiceRequest}
           />
         )}
@@ -55,14 +58,14 @@ const PaymentStep = ({
                 <div className='flex gap-2 items-center justify-between mbe-2'>
                   <Typography>{dictionary.split_service.payment.evaluation_price}</Typography>
                   <Typography color='text.primary' className='font-medium'>
-                    1000 SAR
+                    {formatNumbers(locale, 1000)}
                   </Typography>
                 </div>
                 <Divider className='mlb-4' />
                 <div className='flex gap-2 items-center justify-between'>
                   <Typography>{dictionary.split_service.payment.total_amount}</Typography>
                   <Typography color='text.primary' className='font-medium'>
-                    1000 SAR
+                    {formatNumbers(locale, 1000)}
                   </Typography>
                 </div>
               </div>

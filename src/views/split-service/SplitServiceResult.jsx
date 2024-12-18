@@ -418,7 +418,7 @@ const SplitServiceResult = ({
           secondDialog={secondDialog}
           setSecondDialog={setSecondDialog}
           userInput={userInput}
-          label='Are you sure you cant to proceed'
+          label='Are you sure you want to proceed'
           successLabel='A request has been sent to the bank , we will inform you as soon as we get response'
           cancelledLabel='Your request has been cancelled'
         />

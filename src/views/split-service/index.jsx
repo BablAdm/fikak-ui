@@ -20,9 +20,10 @@ import StepperCustomDot from '@components/stepper-dot'
 
 import StepperWrapper from '@core/styles/stepper'
 
+import ConditionsAndTerms from '@views/shared/components/requests/ConditionsAndTerms'
+
 import PaymentStep from './PaymentStep'
 import SplitServiceResult from './SplitServiceResult'
-import ConditionsAndTerms from './ConditionsAndTerms'
 import EvaluationStep from './EvaluationStep'
 import OfferStep from './OfferStep'
 
@@ -75,6 +76,7 @@ const getStepContent = (
       setSplitServiceRequest={setSplitServiceRequest}
       setRequestStatus={setRequestStatus}
       locale={locale}
+      terms_source='Split Service'
     />
   )
 }

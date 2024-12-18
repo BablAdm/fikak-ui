@@ -442,7 +442,12 @@ const ResultDeedList = ({ requestId, dictionary, paramDeedId }) => {
             {row.original.status === 'Eligible For Loan' && (
               <Tooltip title='Asset-Backed Loan Service' arrow>
                 <Fab style={styles.customFab} color={requestStatus[row.original.status]} aria-label='edit' size='small'>
-                  <i style={styles.icon} className='ri-exchange-dollar-line' />
+                  <Link
+                    href={getLocalizedUrl('/lba-service/details?deed_id=' + row.original.deed_id, locale)}
+                    className='flex'
+                  >
+                    <i style={styles.icon} className='ri-exchange-dollar-line' />
+                  </Link>
                 </Fab>
               </Tooltip>
             )}

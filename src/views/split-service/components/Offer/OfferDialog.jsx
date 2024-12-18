@@ -168,7 +168,7 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
         secondDialog={secondDialog}
         setSecondDialog={setSecondDialog}
         onConfirm={handleUpdateBankOfferStatus}
-        label='Are you sure you cant to proceed'
+        label='Are you sure you want to proceed'
         successLabel={successLabel}
         cancelledLabel={cancelLabel}
       />
