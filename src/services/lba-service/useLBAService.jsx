@@ -61,11 +61,12 @@ export const getLbaServiceResult = async lba_service_request_id => {
   }
 }
 
-export const createBankSplitRequest = async (loan_service_request_id, deed_id) => {
+export const createBankLbaRequest = async (loan_service_request_id, deed_id, offerData) => {
   try {
     const response = await frappeClient.post('/api/method/fikak_app.fikak_api.lba_api.create_bank_lba_request', {
       loan_service_request_id: loan_service_request_id,
-      deed_id: deed_id
+      deed_id: deed_id,
+      offer_data: offerData
     })
 
     return response.data.message
