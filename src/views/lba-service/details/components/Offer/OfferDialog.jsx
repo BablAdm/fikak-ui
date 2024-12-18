@@ -24,9 +24,11 @@ import Loader from '@core/components/loader'
 
 import { updateBankOfferStatus } from '@/services/lba-service/useLBAService'
 
+import CustomerNegociation from '../CustomerNegociation'
+
 import OfferInfo from './OfferInfo'
 
-const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferStatus }) => {
+const OfferDialog = ({ offerSettings, OfferData, dictionary, open, setOpen, locale, setOfferStatus }) => {
   // Vars
   const options = [
     {
@@ -57,6 +59,8 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
 
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false)
 
+  const [openNegociation, setOpenNegociation] = useState(false)
+
   const [submitedStatus, setSubmitedStatus] = useState('')
 
   const [userInput, setUserInput] = useState(false)
@@ -67,12 +71,27 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
   const [successLabel, setSuccessLabel] = useState(false)
   const [isLoading, setIsLoading] = useState(false) // Loading state
 
+  const [loanOfferData, setLoanOfferData] = useState({})
+
+  const [maxValue, setMaxValue] = useState({
+    maxLoan: offerSettings.loan_amount,
+    maxEquity: offerSettings.equity_percent * 100,
+    waseeraFees: offerSettings.waseera_fees,
+    maxLoanPercent: offerSettings.max_loan_percent,
+    currentMakrketPrice: offerSettings.bursa_price
+  })
+
   const handleUpdateBankOfferStatus = async status => {
     setIsLoading(true)
 
     if (status) {
       try {
-        const response = await updateBankOfferStatus(OfferData.bank_request_id, OfferData.offer_id, submitedStatus)
+        const response = await updateBankOfferStatus(
+          OfferData.bank_request_id,
+          OfferData.offer_id,
+          submitedStatus,
+          loanOfferData
+        )
 
         if (response.status == false) {
           setUserInput(false)
@@ -94,6 +113,16 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
 
   const handleDialogConfirm = status => {
     setSubmitedStatus(status)
+
+    if (status === 'Negociation') {
+      setOpenNegociation(true)
+    } else {
+      setOpenConfirmDialog(true)
+    }
+  }
+
+  const handleSubmitCustomerOffer = async value => {
+    setLoanOfferData(value)
     setOpenConfirmDialog(true)
   }
 
@@ -159,6 +188,15 @@ const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferSta
           {dictionary.global.cancel}
         </Button>
       </DialogActions>
+      <CustomerNegociation
+        handleSubmitCustomerOffer={handleSubmitCustomerOffer}
+        open={openNegociation}
+        setOpen={setOpenNegociation}
+        dictionary={dictionary}
+        maxValue={maxValue}
+        setMaxValue={setMaxValue}
+        locale={locale}
+      />
 
       <ConfirmationDialog
         open={openConfirmDialog}

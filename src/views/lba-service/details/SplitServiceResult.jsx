@@ -40,8 +40,6 @@ import classnames from 'classnames'
 
 import tableStyles from '@core/styles/table.module.css'
 
-import { set } from 'date-fns'
-
 import CustomerNegociation from './components/CustomerNegociation'
 
 import DirectionalIcon from '@/components/DirectionalIcon'
@@ -89,12 +87,6 @@ const styles = {
 
 const columnHelper = createColumnHelper()
 
-// Component Imports
-const initialOfferData = {
-  negociatedAmount: '',
-  equity: 0
-}
-
 const SplitServiceResult = ({
   steps,
   activeStep,
@@ -124,7 +116,7 @@ const SplitServiceResult = ({
   const [openConfirmation, setOpenConfirmation] = useState(false)
   const [secondDialog, setSecondDialog] = useState(false)
 
-  const [offerData, setOfferData] = useState(initialOfferData)
+  const [offerData, setOfferData] = useState({})
 
   const [maxValue, setMaxValue] = useState({
     maxLoan: 0,

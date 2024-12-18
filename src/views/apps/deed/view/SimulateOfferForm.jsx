@@ -10,14 +10,18 @@ import CardContent from '@mui/material/CardContent'
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
+
 // Next Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 import Slider from '@mui/material/Slider'
+
+import { FormControlLabel, Radio, RadioGroup } from '@mui/material'
+
 import LoanProposal from './LoanProposal'
 
 import { getDeedDetails } from '@/services/deeds/useDeedDetailsData' // getDeedDetailsData,
 import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
-import { FormControlLabel, Radio, RadioGroup } from '@mui/material'
+
 // React Imports
 
 // MUI Imports
@@ -36,6 +40,7 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
   const [loanPrice, setLoanPrice] = useState(100)
   const [deedData, setDeedData] = useState(null)
   const [maxUserEquity, setMaxUserEquity] = useState(0)
+
   const marks = [
     {
       value: 20,
@@ -58,6 +63,7 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
       label: '100%'
     }
   ]
+
   const buttonProps = {
     variant: 'contained',
     children: 'Upgrade Plan'
@@ -66,26 +72,31 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
   const valuetext = value => {
     return `${value} %`
   }
+
   const updateBankSimulation = async () => {
     await updateBankSimulationData(deedDetails.name, bankSimulation, requestedService)
   }
 
   const handleChange = (event, value) => {
     const restrictedValue = value > maxUserEquity ? maxUserEquity : value
+
     setSelectedPercent(restrictedValue)
   }
+
   const fetchCurrentDeedData = async () => {
     try {
       const result = await getDeedDetails(deedDetails.name)
 
       //const result = await getUserLastActiveDeed()
-      debugger
       setDeedData(result.data)
       setMaxUserEquity(result.data.split_service_customer_equity * 100)
       setSelectedPercent(result.data.split_service_customer_equity * 100)
+
       // evaluated price
       var loan_price = result.data.last_evaluator_price * (selectedPercent / 100) * 0.7 * (1 - 0.05)
+
       if (result.data) setLoanPrice(loan_price)
+
       //setDeedId(deedNumber)
     } catch (error) {
       console.log(error)

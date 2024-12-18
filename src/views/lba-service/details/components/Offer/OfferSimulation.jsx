@@ -4,9 +4,11 @@
 
 // MUI IMports
 
-import Grid from '@mui/material/Grid'
-// React Imports
 import { useState } from 'react'
+
+import Grid from '@mui/material/Grid'
+
+// React Imports
 
 import SimulateOfferForm from '@views/apps/deed/view/SimulateOfferForm'
 
@@ -18,13 +20,19 @@ const OfferSimulation = ({
 }) => {
   // States
   const [bankSimulation, setBankSimulation] = useState({})
+
   // States
   const [deedDetails, setDeedDetails] = useState({ name: paramDeedId })
 
   return (
     <Grid container>
       <Grid xs={12} md={12}>
-        <SimulateOfferForm deedDetails={deedDetails} offer={bankSimulation}></SimulateOfferForm>
+        <SimulateOfferForm
+          deedDetails={deedDetails}
+          offer={bankSimulation}
+          locale={locale}
+          dictionary={dictionary}
+        ></SimulateOfferForm>
       </Grid>
     </Grid>
   )
