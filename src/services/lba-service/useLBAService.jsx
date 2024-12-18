@@ -107,12 +107,13 @@ export const getLbaServiceOffers = async (lbaServiceRequestId, filtersByStatus, 
   }
 }
 
-export const updateBankOfferStatus = async (BankSplitRequestId, BankOfferId, Status) => {
+export const updateBankOfferStatus = async (BankSplitRequestId, BankOfferId, Status, offerData) => {
   try {
     const response = await frappeClient.post('/api/method/fikak_app.fikak_api.lba_api.update_bank_offer_status', {
       bank_lba_request_id: BankSplitRequestId,
       bank_offer_id: BankOfferId,
-      status: Status
+      status: Status,
+      offer_data: offerData
     })
 
     return response.data.message
