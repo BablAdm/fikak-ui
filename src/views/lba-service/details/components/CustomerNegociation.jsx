@@ -45,8 +45,6 @@ const CustomerNegociation = ({
 
   const valuetext = value => {
     if (!isNaN(value)) {
-      console.log('offerData sssss', offerData)
-
       if (value != offerData.equity && value != null) {
         setOfferData({
           equity: value,

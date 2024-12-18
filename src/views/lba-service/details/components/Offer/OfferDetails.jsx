@@ -66,6 +66,8 @@ const OfferDetails = ({
 
   const [offerStatus, setOfferStatus] = useState('')
 
+  const [offerSettings, setOfferSettings] = useState({})
+
   // Fetch data from the server
   const fetchData = async () => {
     try {
@@ -80,7 +82,9 @@ const OfferDetails = ({
         sorting
       )
 
-      const { data, meta } = response
+      const { data, meta, settings } = response
+
+      setOfferSettings(settings)
 
       setData(data)
       setTotal(meta.total_items) // Update total results
@@ -214,6 +218,7 @@ const OfferDetails = ({
                 dictionary: dictionary,
                 status: row.original.bank_offer_status,
                 OfferData: row.original,
+                offerSettings: offerSettings,
                 setOfferStatus: setOfferStatus,
                 locale: locale,
                 onConfirm: () => console.log('Offer Rejected')
