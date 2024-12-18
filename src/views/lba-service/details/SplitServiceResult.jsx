@@ -40,11 +40,15 @@ import classnames from 'classnames'
 
 import tableStyles from '@core/styles/table.module.css'
 
+import { set } from 'date-fns'
+
+import CustomerNegociation from './components/CustomerNegociation'
+
 import DirectionalIcon from '@/components/DirectionalIcon'
 
 import formatNumbers from '@/utils/formatNumbers'
 
-import { getLbaServiceResult, createBankSplitRequest } from '@/services/lba-service/useLBAService'
+import { getLbaServiceResult, createBankLbaRequest } from '@/services/lba-service/useLBAService'
 
 // Component Imports
 
@@ -85,6 +89,12 @@ const styles = {
 
 const columnHelper = createColumnHelper()
 
+// Component Imports
+const initialOfferData = {
+  negociatedAmount: '',
+  equity: 0
+}
+
 const SplitServiceResult = ({
   steps,
   activeStep,
@@ -111,8 +121,18 @@ const SplitServiceResult = ({
 
   const [open, setOpen] = useState(false)
   const [userInput, setUserInput] = useState(false)
-
+  const [openConfirmation, setOpenConfirmation] = useState(false)
   const [secondDialog, setSecondDialog] = useState(false)
+
+  const [offerData, setOfferData] = useState(initialOfferData)
+
+  const [maxValue, setMaxValue] = useState({
+    maxLoan: 0,
+    maxEquity: 100,
+    waseeraFees: 0,
+    maxLoanPercent: 0,
+    currentMakrketPrice: 0
+  })
 
   // Fetch data from the server
   const fetchData = async () => {
@@ -124,6 +144,13 @@ const SplitServiceResult = ({
         const { data, meta, status } = response
 
         setData(data)
+        setMaxValue({
+          maxLoan: data[0].loan_amount,
+          maxEquity: data[0].equity_percent * 100,
+          waseeraFees: data[0].waseera_fees,
+          maxLoanPercent: data[0].max_loan_percent,
+          currentMakrketPrice: data[0].bursa_price
+        })
       }
     } catch (error) {
       console.error('Error fetching data:', error)
@@ -145,9 +172,7 @@ const SplitServiceResult = ({
 
     if (value) {
       try {
-        const response = await createBankSplitRequest(splitServiceRequest, paramDeedId) // Call the deactivation API
-
-        console.log('response   ', response)
+        const response = await createBankLbaRequest(splitServiceRequest, paramDeedId, offerData) // Call the deactivation API
 
         if (response.status === true) {
           setRequestStatus('Offer')
@@ -159,10 +184,16 @@ const SplitServiceResult = ({
       }
 
       setOpen(false) // Close the dialog
+      setOpenConfirmation(false)
     }
 
     setSecondDialog(true)
     setIsLoading(false)
+  }
+
+  const handleSubmitCustomerOffer = async value => {
+    setOfferData(value)
+    setOpenConfirmation(true)
   }
 
   const columns = useMemo(
@@ -389,9 +420,19 @@ const SplitServiceResult = ({
           </Alert>
         </Grid>
 
-        <ConfirmationDialog
+        <CustomerNegociation
+          handleSubmitCustomerOffer={handleSubmitCustomerOffer}
           open={open}
           setOpen={setOpen}
+          dictionary={dictionary}
+          maxValue={maxValue}
+          setMaxValue={setMaxValue}
+          locale={locale}
+        />
+
+        <ConfirmationDialog
+          open={openConfirmation}
+          setOpen={setOpenConfirmation}
           type='delete-account'
           onConfirm={handleDialogConfirm}
           secondDialog={secondDialog}
