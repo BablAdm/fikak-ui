@@ -86,7 +86,7 @@ const StepConfirmation = () => {
         <Grid item xs={12}>
           <Stack direction='row' spacing={2}>
             <Button variant='contained' color='primary' onClick={handleGoToDashboard}>
-              Go to Split Service Page
+              Go to {source} service page
             </Button>
             <Button variant='outlined' color='secondary' onClick={handleGoHome}>
               Back to Home
