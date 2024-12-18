@@ -13,22 +13,29 @@ import Typography from '@mui/material/Typography'
 // Next Imports
 import DirectionalIcon from '@components/DirectionalIcon'
 import Slider from '@mui/material/Slider'
+import LoanProposal from './LoanProposal'
 
+import { getDeedDetails } from '@/services/deeds/useDeedDetailsData' // getDeedDetailsData,
 import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
 import { FormControlLabel, Radio, RadioGroup } from '@mui/material'
-
 // React Imports
 
 // MUI Imports
 
 // Component Imports
+
+// Component Imports
 import AppReactDatepicker from '@/libs/styles/AppReactDatepicker'
 
-const SimulateOfferForm = ({ deedDetails, offer, dictionary, service }) => {
+const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) => {
   // States
   const [bankSimulation, setBankSimulation] = useState(offer)
   const [testMode, setTestMode] = useState(true)
   const [requestedService, setRequestedService] = useState(service)
+  const [selectedPercent, setSelectedPercent] = useState(0)
+  const [loanPrice, setLoanPrice] = useState(100)
+  const [deedData, setDeedData] = useState(null)
+  const [maxUserEquity, setMaxUserEquity] = useState(0)
   const marks = [
     {
       value: 20,
@@ -51,16 +58,46 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary, service }) => {
       label: '100%'
     }
   ]
+  const buttonProps = {
+    variant: 'contained',
+    children: 'Upgrade Plan'
+  }
 
   const valuetext = value => {
-    return `${value}°C`
+    return `${value} %`
   }
   const updateBankSimulation = async () => {
-    debugger
     await updateBankSimulationData(deedDetails.name, bankSimulation, requestedService)
   }
 
-  useEffect(() => {}, [offer, service, requestedService])
+  const handleChange = (event, value) => {
+    const restrictedValue = value > maxUserEquity ? maxUserEquity : value
+    setSelectedPercent(restrictedValue)
+  }
+  const fetchCurrentDeedData = async () => {
+    try {
+      const result = await getDeedDetails(deedDetails.name)
+
+      //const result = await getUserLastActiveDeed()
+      debugger
+      setDeedData(result.data)
+      setMaxUserEquity(result.data.split_service_customer_equity * 100)
+      setSelectedPercent(result.data.split_service_customer_equity * 100)
+      // evaluated price
+      var loan_price = result.data.last_evaluator_price * (selectedPercent / 100) * 0.7 * (1 - 0.05)
+      if (result.data) setLoanPrice(loan_price)
+      //setDeedId(deedNumber)
+    } catch (error) {
+      console.log(error)
+    } finally {
+      // setLoading(false) // Stop loading after data is fetched or an error occurs
+    }
+  }
+
+  useEffect(() => {
+    if (deedData == null) fetchCurrentDeedData()
+    else setLoanPrice(deedData.last_evaluator_price * (selectedPercent / 100) * 0.7 * (1 - 0.05))
+  }, [offer, service, requestedService, selectedPercent])
 
   return (
     <Grid container className='mbe-5'>
@@ -92,16 +129,32 @@ const SimulateOfferForm = ({ deedDetails, offer, dictionary, service }) => {
               </Grid>
               {requestedService == 'loan' && (
                 <Grid item xs={12}>
-                  <Typography>{dictionary.simulate.bank_equity_percent}</Typography>
-                  <Slider
-                    step={10}
-                    onChange={e => setBankSimulation({ ...bankSimulation, bank_equity_percent: e.target.value })}
-                    marks={marks}
-                    defaultValue={80}
-                    valueLabelDisplay='Bank Percentage on mortgage'
-                    getAriaValueText={valuetext}
-                    aria-labelledby='custom-marks-slider'
-                  />
+                  <Grid item xs={12}>
+                    <Typography>{dictionary.simulate.bank_equity_percent}</Typography>
+                    <Slider
+                      onChange={handleChange}
+                      marks={marks}
+                      // max={maxUserEquity}  Set the maximum value
+                      value={selectedPercent}
+                      defaultValue={selectedPercent}
+                      valueLabelDisplay='Bank Percentage on mortgage'
+                      getAriaValueText={valuetext}
+                      aria-labelledby='custom-marks-slider'
+                    />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <div className='mbe-5'></div>
+                  </Grid>
+                  <Grid item xs={12}>
+                    <div className='mbe-5'>
+                      <LoanProposal
+                        deedData={deedData}
+                        locale={locale}
+                        selectedPercent={selectedPercent}
+                        loanPrice={loanPrice}
+                      ></LoanProposal>
+                    </div>
+                  </Grid>
                 </Grid>
               )}
               <Grid item xs={4}>

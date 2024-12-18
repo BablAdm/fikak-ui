@@ -337,6 +337,7 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
           </TabPanel>
           <TabPanel value='3'>
             <SimulateOfferForm
+              locale={locale}
               dictionary={dictionary}
               deedDetails={deedDetails}
               offer={bankSimulation}
