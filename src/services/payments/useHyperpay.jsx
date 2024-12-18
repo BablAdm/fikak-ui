@@ -32,13 +32,14 @@ export const getPaymentStatus = async (deedId, checkoutId) => {
   }
 }
 
-export const processPayment = async (deedId, split_service_request) => {
+export const processPayment = async (deedId, split_service_request, source = null) => {
   try {
     const response = await frappeClient.post(
       'api/method/fikak_app.fikak_api.integration_hyperpay_api.initiate_widget_integration_payment',
       {
         deed_id: deedId,
-        split_service_request: split_service_request
+        request_id: split_service_request,
+        source
       }
     )
 
@@ -78,22 +79,25 @@ export const checkTestMode = async () => {
     return response.data
   } catch (error) {
     console.error(error)
+
     return {}
   }
 }
+
 /**
  * Update deed price data used for test only
  */
-export const updatePaymentStatus = async split_service_request => {
+export const updatePaymentStatus = async (split_service_request, source) => {
   try {
-    const response = await frappeClient.post(
-      'api/method/fikak_app.fikak_api.mode_test_api.set_evaluation_as_paid?split_service_request=' +
-        split_service_request
-    )
+    const response = await frappeClient.post('api/method/fikak_app.fikak_api.mode_test_api.set_evaluation_as_paid', {
+      request_id: split_service_request,
+      source: source
+    })
 
-    return response.data
+    return response.data.message
   } catch (error) {
     console.error(error)
+
     return {}
   }
 }

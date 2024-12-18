@@ -10,6 +10,7 @@ import Divider from '@mui/material/Divider'
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
+
 // MUI Imports
 import Alert from '@mui/material/Alert'
 
@@ -19,7 +20,7 @@ import Alert from '@mui/material/Alert'
 import tableStyles from '@core/styles/table.module.css'
 
 import DirectionalIcon from '@/components/DirectionalIcon'
-import './print.css'
+import '@views/shared/styles/print.css'
 
 import { getEvaluatorReport, simulateEvaluatorWebhook } from '@/services/evaluators/useEvaluatorReport'
 
@@ -59,7 +60,7 @@ const EvaluationResultStep = ({
   const simulateWebhook = async () => {
     await simulateEvaluatorWebhook(splitServiceRequest, deedEvaluationPrice)
 
-    const response = await getEvaluatorReport(paramDeedId)
+    const response = await getEvaluatorReport(paramDeedId, 'Split Service Request')
 
     if (response.message.report) {
       setReportData(response.message.report)
@@ -76,7 +77,7 @@ const EvaluationResultStep = ({
   useEffect(() => {
     // Fetch questions data on component mount
     const fetchData = async () => {
-      const response = await getEvaluatorReport(paramDeedId)
+      const response = await getEvaluatorReport(paramDeedId, 'Split Service Request')
 
       if (response.message.report) {
         setReportData(response.message.report)

@@ -1,11 +1,12 @@
 import frappeClient from '../frappeClient'
 
-export const submitEvaluationRequest = async deedId => {
+export const submitEvaluationRequest = async (deedId, evaluationSource = null) => {
   try {
     const response = await frappeClient.post(
       '/api/method/fikak_app.fikak_api.split_service_api.create_evaluation_request',
       {
-        deed_id: deedId
+        deed_id: deedId,
+        evaluation_source: evaluationSource
       }
     )
 
@@ -110,8 +111,6 @@ export const updateBankOfferStatus = async (BankSplitRequestId, BankOfferId, Sta
         status: Status
       }
     )
-
-    console.log('hhhhhhhhhhhhhhhhhhhhhhh  ', response)
 
     return response.data.message
   } catch (error) {

@@ -1,9 +1,15 @@
 import frappeClient from '../frappeClient'
 
-export const getEvaluatorReport = async deed_id => {
+export const getEvaluatorReport = async (deed_id, source = null) => {
   try {
     const response = await frappeClient.get(
-      '/api/method/fikak_app.fikak_api.integrations_evaluator_api.generate_evaluator_report?deed_id=' + deed_id
+      '/api/method/fikak_app.fikak_api.integrations_evaluator_api.generate_evaluator_report',
+      {
+        params: {
+          deed_id: deed_id,
+          source: source
+        }
+      }
     )
 
     return response.data

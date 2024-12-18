@@ -273,7 +273,12 @@ const DeedListTable = ({ dictionary, locale }) => {
             {row.original.status === 'Eligible For Loan' && (
               <Tooltip title={dictionary.deedList.a_b_l} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
-                  <i className='ri-exchange-dollar-line' />
+                  <Link
+                    href={getLocalizedUrl('/lba-service/details?deed_id=' + row.original.deed_id, locale)}
+                    className='flex'
+                  >
+                    <i className='ri-exchange-dollar-line' />
+                  </Link>
                 </Fab>
               </Tooltip>
             )}
