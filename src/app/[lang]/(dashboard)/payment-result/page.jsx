@@ -20,18 +20,20 @@ const StepConfirmation = () => {
   const searchParams = useSearchParams()
   const [checkoutId, setCheckoutId] = useState(null)
   const [deedId, setDeedId] = useState(null)
+  const [source, setSource] = useState(null)
   const [loading, setLoading] = useState(true)
   const [paymentStatus, setPaymentStatus] = useState(null)
 
   if (!checkoutId && searchParams.get('id') && searchParams.get('resourcePath')) setCheckoutId(searchParams.get('id'))
   if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
+  if (!source && searchParams.get('source')) setSource(searchParams.get('source'))
 
   const { lang: locale } = useParams()
 
   const router = useRouter()
 
   const handleGoToDashboard = () => {
-    const redirectURL = '/split-service/details?deed_id=' + deedId
+    const redirectURL = '/' + source + '-service/details?deed_id=' + deedId
 
     router.replace(getLocalizedUrl(redirectURL, locale))
   }

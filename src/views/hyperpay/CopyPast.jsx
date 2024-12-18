@@ -41,7 +41,7 @@ const CopyPastPayment = ({ deed_id, split_service_request, source, handleNext, s
 
         if (resp.message.test_mode == 1) setTestMode(true)
         else {
-          const response = await processPayment(deed_id, split_service_request)
+          const response = await processPayment(deed_id, split_service_request, source)
           const { id, integrity, callbackUrl } = response.message.data
 
           if (id) {

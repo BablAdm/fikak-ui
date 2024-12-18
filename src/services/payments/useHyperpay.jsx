@@ -32,13 +32,14 @@ export const getPaymentStatus = async (deedId, checkoutId) => {
   }
 }
 
-export const processPayment = async (deedId, split_service_request) => {
+export const processPayment = async (deedId, split_service_request, source = null) => {
   try {
     const response = await frappeClient.post(
       'api/method/fikak_app.fikak_api.integration_hyperpay_api.initiate_widget_integration_payment',
       {
         deed_id: deedId,
-        split_service_request: split_service_request
+        request_id: split_service_request,
+        source
       }
     )
 
