@@ -22,7 +22,7 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
         <div className='flex justify-between'>
           <Typography color='text.primary'>
             {' '}
-            Last Evaluated Price{' '}
+            {dictionary.simulate.last_evaluated_price}{' '}
             <Chip
               label={formatNumbers(locale, deedData?.last_evaluator_price)}
               variant='tonal'
@@ -33,7 +33,7 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
 
           <div className='flex items-baseline'>
             <Typography component='span'>
-              <i class='MuiTab-iconWrapper ri-user-2-fill'></i> Customer equity{' '}
+              <i class='MuiTab-iconWrapper ri-user-2-fill'></i> {dictionary.simulate.customer_equity}{' '}
               <Chip
                 label={deedData?.split_service_customer_equity * 100 + ' %'}
                 variant='tonal'
@@ -44,7 +44,7 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
           </div>
           <div className='flex items-baseline'>
             <Typography component='span'>
-              Associated Loan{' '}
+              {dictionary.simulate.associated_loan} {'  '}
               <Chip
                 label={formatNumbers(locale, deedData?.split_service_max_loan)}
                 variant='tonal'
@@ -56,7 +56,7 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
         </div>
         <div className='flex flex-col gap-2'>
           <div className='flex items-center gap-2'>
-            <Typography component='span'>Loan according to the selected percent : </Typography>
+            <Typography component='span'>{dictionary.simulate.loan_according_to_percent} : </Typography>
             <Typography component='span' variant='h4' color='primary'>
               {formatNumbers(locale, loanPrice)}
             </Typography>
@@ -65,11 +65,13 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
         <div className='flex flex-col gap-1'>
           <div className='flex items-center justify-between'>
             <Typography color='text.primary' className='font-medium'>
-              <i class='MuiTab-iconWrapper ri-bank-line'></i> Bank Equity Percent
+              <i class='MuiTab-iconWrapper ri-bank-line'></i> {dictionary.simulate.bank_equity_percent}
             </Typography>
           </div>
           <LinearProgress variant='determinate' value={selectedPercent} />
-          <Typography variant='body2'>Selected Bank Equity Percent : {selectedPercent} %</Typography>
+          <Typography variant='body2'>
+            {dictionary.simulate.selected_bank_equity_percent} : {selectedPercent} %
+          </Typography>
         </div>
       </CardContent>
     </Card>

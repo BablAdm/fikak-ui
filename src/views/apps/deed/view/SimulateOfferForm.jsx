@@ -178,6 +178,7 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
                         locale={locale}
                         selectedPercent={selectedPercent}
                         loanPrice={loanPrice}
+                        dictionary={dictionary}
                       ></LoanProposal>
                     </div>
                   </Grid>

@@ -422,7 +422,15 @@
     "service": "Service",
     "servEligibility": "Eligibility Check",
     "servSplit": "Split Service",
-    "date": "Date"
+    "date": "Date",
+    "mortgage_status": "Mortgage Status",
+    "deed_price": "Deed price",
+    "down_price": "Down price",
+    "interest_amount": "Interest amount",
+    "todo_evals": " TODO : Display here Table off deed Evaluation : ( time,price, evaluator )",
+    "todo_loan": "TODO : Display here the bank offer for Loan Backed by Asset",
+    "mortgage_registration_sucess": "Congratulation Your new mortgage is registred succefully",
+    "mortgage_registration_todo": "TODO : Display here the status of mortgage register operation"
   },
   "bank": {
     "currency": "currency",
@@ -592,6 +600,11 @@
     "create_new_loan": "Create new loan",
     "send_bank_offer": "Send bank offer simulation with Current form data",
     "info_test": "This button appears only in test mode; you can modify the test value and perform the check.",
-    "bank_equity_percent": "Bank Equity Percent"
+    "bank_equity_percent": "Bank Equity Percent",
+    "last_evaluated_price": "Last Evaluated Price",
+    "customer_equity": "Customer equity",
+    "associated_loan": "Associated Loan",
+    "loan_according_to_percent": "Loan according to the selected percent",
+    "selected_bank_equity_percent": "Selected Bank Equity Percent"
   }
 }

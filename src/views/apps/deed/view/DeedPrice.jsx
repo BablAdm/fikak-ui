@@ -10,7 +10,8 @@ import { useParams } from 'next/navigation'
 import Grid from '@mui/material/Grid'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-
+// MUI Imports
+import Alert from '@mui/material/Alert'
 //import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData' // getDeedDetailsData,
 
 const DeedPrice = ({ deedDetails, dictionary }) => {
@@ -41,37 +42,42 @@ const DeedPrice = ({ deedDetails, dictionary }) => {
     <Grid container>
       <Grid item xs={12}>
         <div className='mbe-5'>
-          <Typography> Mortgage Status</Typography>
+          <Typography> {dictionary.deed.mortgage_status} </Typography>
         </div>
       </Grid>
       <Grid xs={12} md={12}>
         <Grid container spacing={6}>
-          <Grid item xs={12}>
+          <Grid item xs={4}>
             <TextField
               fullWidth
-              label='Deed price'
-              placeholder='Deed price'
+              label={dictionary.deed.deed_price}
+              placeholder={dictionary.deed.deed_price}
               aria-readonly='true'
               value={deedDetails?.deed_price}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid item xs={4}>
             <TextField
               fullWidth
-              label='Down price'
-              placeholder='Down price'
+              label={dictionary.deed.down_price}
+              placeholder={dictionary.deed.down_price}
               aria-readonly='true'
               value={deedDetails?.down_price}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid item xs={4}>
             <TextField
               fullWidth
-              label='Interest amount'
-              placeholder='Down price'
+              label={dictionary.deed.interest_amount}
+              placeholder={dictionary.deed.interest_amount}
               aria-readonly='true'
               value={deedDetails?.interest_amount}
             />
+          </Grid>
+          <Grid item xs={12}>
+            <Alert variant='filled' severity='info'>
+              {dictionary.deed.todo_evals}
+            </Alert>
           </Grid>
         </Grid>
       </Grid>
