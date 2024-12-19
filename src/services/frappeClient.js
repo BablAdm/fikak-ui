@@ -11,13 +11,13 @@ const frappeClient = axios.create({
   withCredentials: true // Send cookies to maintain Frappe session
 })
 
-// Apply the cache interceptor to the Axios instance
-setupCache(frappeClient, {
-  // Cache configuration options
-  ttl: 1000 * 60 * 5, // Time-to-live for cache entries (e.g., 5 minutes)
-  methods: ['get'] // Cache only GET requests by default
-  // Additional options can be configured as needed
-})
+// // Apply the cache interceptor to the Axios instance
+// setupCache(frappeClient, {
+//   // Cache configuration options
+//   ttl: 1000 * 60 * 5, // Time-to-live for cache entries (e.g., 5 minutes)
+//   methods: ['get'] // Cache only GET requests by default
+//   // Additional options can be configured as needed
+// })
 
 // Add a request interceptor
 frappeClient.interceptors.request.use(

@@ -16,6 +16,26 @@
     "USD": "USD",
     "EURO": "EURO"
   },
+  "dialogs": {
+    "message1": "Are you sure you want to proceed",
+    "message2": "A request has been sent to the bank , we will inform you as soon as we get response",
+    "message3": "Your request has been successfully sent to the bank. Please check the offers section to view the bank's response once it is available.",
+    "yes": "Yes",
+    "cancel": "Cancel",
+    "ok": "Ok",
+    "request_cancelled": "The request has been successfully canceled. If you need further assistance or wish to submit a new request, please do not hesitate to contact us. We are here to serve you and ensure your needs are met in the best possible way",
+    "done": "Done"
+  },
+  "loan_service": {
+    "loan_result_title": "Loan Result",
+    "loan_result_sub_title": "Review loan result",
+    "negociation_title": "Negociate Your New Equtiy",
+    "your_equity": "Your Equity",
+    "offer": "you can request an amount up to ",
+    "requested_loan_amount": "Requested Loan Amount",
+    "confirm": "Are you sure you want to proceed with this request?",
+    "negociation_sub_title": "We are pleased to inform you that you have the flexibility to negotiate with the amount of equity you wish to invest. Additionally, we can provide you with a loan up to the maximum limit, ensuring you have the resources needed to achieve your goals. This tailored approach allows us to create a solution that aligns perfectly with your financial needs and aspirations"
+  },
   "split_service": {
     "agree_to_terms": "I agree to the terms and conditions",
     "conditions_title": "Conditions & Terms",
@@ -36,6 +56,7 @@
       "offer_dialog": {
         "title": "Offer Details",
         "deed_info": "Deed Information",
+        "requested_loan": "Requested Loan",
         "negociate_subtitle": "You can negotiate to propose a new offer amount.",
         "accept_subtitle": "Accepting the offer ends negotiation with validated amount.",
         "reject_subtitle": "Rejecting the offer cancels the current negotiation process.",
@@ -82,7 +103,6 @@
     "next": "Next",
     "previous": "Previous",
     "finish": "Finish",
-    "search": "search",
     "submit": "Submit",
     "cancel": "Cancel",
     "search": "Search",
@@ -503,6 +523,9 @@
     "offer_id": "Offer ID",
     "negociated_due_amount": "Due Amount",
     "new_mortgage_end_date": "New End Date",
+    "offered_equity": "Offered Equity",
+    "requested_amount": "Requested Amount",
+    "requested_equity": "Requested Equity",
     "mortgage_start_payment_date": "Start Payment",
     "mortgage_installement": "Installment",
     "offer_date": "Offer Date",

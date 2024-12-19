@@ -6,8 +6,11 @@ import Button from '@mui/material/Button'
 import Grid from '@mui/material/Grid'
 import Tab from '@mui/material/Tab'
 import Typography from '@mui/material/Typography'
+import Link from '@mui/material/Link'
 
 import CustomTabList from '@core/components/mui/TabList'
+
+import { getLocalizedUrl } from '@/utils/i18n'
 
 import OfferDetails from './components/Offer/OfferDetails'
 import OfferSimulation from './components/Offer/OfferSimulation'
@@ -92,21 +95,22 @@ const OfferStep = ({
           >
             {dictionary.global.previous}
           </Button>
-          <Button
-            variant='contained'
-            color='primary'
-            onClick={handleNext}
-            disabled
-            endIcon={
-              activeStep === steps.length - 1 ? (
-                <i className='ri-check-line' />
-              ) : (
-                <DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />
-              )
-            }
-          >
-            {dictionary.global.next}
-          </Button>
+          <Link href={getLocalizedUrl(`/lba-service/details?deed_id=${paramDeedId}`, locale)}>
+            <Button
+              variant='contained'
+              color='primary'
+              disabled={requestStatus !== 'Accepted'}
+              endIcon={
+                activeStep === steps.length - 1 ? (
+                  <i className='ri-check-line' />
+                ) : (
+                  <DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />
+                )
+              }
+            >
+              {dictionary.global.next}
+            </Button>
+          </Link>
         </div>
       </Grid>
     </Grid>
