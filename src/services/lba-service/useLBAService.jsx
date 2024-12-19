@@ -13,7 +13,7 @@ export const getLBARequestsList = async (filtersByStatus, globalFilter, page, si
 
     let offset = page * size
 
-    response = await frappeClient.get('/api/method/fikak_app.fikak_api.split_service_api.get_split_requests_list', {
+    response = await frappeClient.get('/api/method/fikak_app.fikak_api.lba_api.get_lba_requests_list', {
       params: {
         offset: offset,
         page_size: size,
