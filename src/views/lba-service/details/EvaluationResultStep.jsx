@@ -119,7 +119,7 @@ const EvaluationResultStep = ({
           <Grid item xs={12} hidden={!testMode}>
             <Grid item xs={12}>
               <div className='mbe-5'>
-                <Typography> قيمة الصك </Typography>
+                <Typography> {dictionary.simulate.deed_test_price}</Typography>
               </div>
             </Grid>
 
@@ -127,14 +127,14 @@ const EvaluationResultStep = ({
               <TextField
                 fullWidth
                 className='mbe-5'
-                label='تقييم متوسط ​​سعر السوق للمتر المربع'
-                placeholder='تقييم متوسط ​​سعر السوق للمتر المربع'
+                label={dictionary.simulate.deed_evaluated_m2}
+                placeholder={dictionary.simulate.deed_evaluated_m2}
                 onChange={e => setDeedEvaluationPrice(e.target.value)}
                 value={deedEvaluationPrice}
               />
             </Grid>
             <Alert variant='filled' severity='info'>
-              يظهر هذا التبويب فقط في وضع الاختبار، يمكنك تشغيل رابط المُقيِّم للاختبار بالنقر على الزر التالي.
+              {dictionary.simulate.deed_evaluation_test_msg}
             </Alert>
             <Button
               hidden={!testMode}
@@ -144,7 +144,7 @@ const EvaluationResultStep = ({
               color='secondary'
               endIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-arrow-right-line' />}
             >
-              استرداد تقييم صك العقار
+              {dictionary.simulate.download_deed_evaluation}
             </Button>
           </Grid>
         </Grid>
