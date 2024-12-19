@@ -317,7 +317,7 @@ const SplitServiceResult = ({
             )}
 
             {row.original.status === 'Eligible For Loan' && (
-              <Tooltip title='Asset-Backed Loan Service' arrow>
+              <Tooltip title={dictionary.loan_service.proceed} arrow>
                 <Fab
                   disabled={['Offer', 'Accepted', 'Rejected'].includes(requestStatus)}
                   style={styles.customFab}
