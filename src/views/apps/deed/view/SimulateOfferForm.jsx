@@ -85,6 +85,7 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
 
   const fetchCurrentDeedData = async () => {
     try {
+      debugger
       const result = await getDeedDetails(deedDetails.name)
 
       //const result = await getUserLastActiveDeed()
@@ -139,6 +140,7 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
                 <RadioGroup
                   onChange={e => setRequestedService(e.target.value)}
                   row
+                  value={requestedService}
                   aria-label={dictionary.simulate.loan_offer}
                   name='service'
                   defaultValue='split'

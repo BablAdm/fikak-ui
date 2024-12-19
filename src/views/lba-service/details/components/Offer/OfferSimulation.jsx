@@ -32,6 +32,7 @@ const OfferSimulation = ({
           offer={bankSimulation}
           locale={locale}
           dictionary={dictionary}
+          service='loan'
         ></SimulateOfferForm>
       </Grid>
     </Grid>
