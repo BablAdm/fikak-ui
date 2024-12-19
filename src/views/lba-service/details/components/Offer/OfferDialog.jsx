@@ -209,7 +209,7 @@ const OfferDialog = ({ offerSettings, OfferData, dictionary, open, setOpen, loca
         onConfirm={handleUpdateBankOfferStatus}
         label={dictionary.dialogs.message1}
         successLabel={successLabel}
-        cancelledLabel={cancelLabel}
+        cancelledLabel={dictionary.dialogs.request_cancelled}
       />
     </Dialog>
   )
