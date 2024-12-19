@@ -27,9 +27,9 @@ export const updateBankSimulationData = async (deed_id = null, updated_fields, s
       } else {
         updated_data = {
           status: updated_fields.status,
-          loan_amount: updated_fields.negociated_due_amount,
-          bank_equity_percent: updated_fields.bank_equity_percent,
-          end_date_of_new_mortgage: updated_fields.end_date_of_new_mortgage,
+          negociated_due_amount: updated_fields.negociated_due_amount,
+          bank_equity_percent: updated_fields.bank_equity,
+          new_mortgage_end_date: updated_fields.end_date_of_new_mortgage,
           mortgage_start_payment_date: updated_fields.mortgage_start_payment_date,
           mortgage_number_months: updated_fields.mortgage_number_months,
           mortgage_duration: 10

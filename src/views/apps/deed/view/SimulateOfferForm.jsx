@@ -85,18 +85,23 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
 
   const fetchCurrentDeedData = async () => {
     try {
+      debugger
       const result = await getDeedDetails(deedDetails.name)
 
       //const result = await getUserLastActiveDeed()
       setDeedData(result.data)
-      setMaxUserEquity(result.data.split_service_customer_equity * 100)
-      setSelectedPercent(result.data.split_service_customer_equity * 100)
+      var selected_precent = result.data.split_service_customer_equity * 100
+      setMaxUserEquity(selected_precent)
+      setSelectedPercent(selected_precent)
 
       // evaluated price
-      var loan_price = result.data.last_evaluator_price * (selectedPercent / 100) * 0.7 * (1 - 0.05)
+      var loan_price = result.data.last_evaluator_price * (selected_precent / 100) * 0.7 * (1 - 0.05)
 
-      if (result.data) setLoanPrice(loan_price)
+      if (result.data) {
+        setLoanPrice(loan_price)
 
+        setBankSimulation({ ...bankSimulation, negociated_due_amount: loan_price })
+      }
       //setDeedId(deedNumber)
     } catch (error) {
       console.log(error)
@@ -107,7 +112,16 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
 
   useEffect(() => {
     if (deedData == null) fetchCurrentDeedData()
-    else setLoanPrice(deedData.last_evaluator_price * (selectedPercent / 100) * 0.7 * (1 - 0.05))
+    else {
+      var loan_price = deedData.last_evaluator_price * (selectedPercent / 100) * 0.7 * (1 - 0.05)
+      setLoanPrice(loan_price)
+
+      setBankSimulation({
+        ...bankSimulation,
+        bank_equity: selectedPercent,
+        negociated_due_amount: loan_price
+      })
+    }
   }, [offer, service, requestedService, selectedPercent])
 
   return (
@@ -126,6 +140,7 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
                 <RadioGroup
                   onChange={e => setRequestedService(e.target.value)}
                   row
+                  value={requestedService}
                   aria-label={dictionary.simulate.loan_offer}
                   name='service'
                   defaultValue='split'
@@ -172,12 +187,22 @@ const SimulateOfferForm = ({ locale, deedDetails, offer, dictionary, service }) 
                 <TextField
                   fullWidth
                   label={dictionary.simulate.negociated_due_amount}
-                  placeholder={dictionary.simulate.negociated_due_amount}
                   aria-readonly='true'
                   onChange={e => setBankSimulation({ ...bankSimulation, negociated_due_amount: e.target.value })}
                   value={bankSimulation?.negociated_due_amount}
                 />
               </Grid>
+              {requestedService == 'loan' && (
+                <Grid item xs={4}>
+                  <TextField
+                    fullWidth
+                    label={dictionary.simulate.bank_equity_percent}
+                    aria-readonly='true'
+                    onChange={e => setBankSimulation({ ...bankSimulation, bank_equity: e.target.value })}
+                    value={bankSimulation?.bank_equity}
+                  />
+                </Grid>
+              )}
               <Grid item xs={4}>
                 <TextField
                   fullWidth

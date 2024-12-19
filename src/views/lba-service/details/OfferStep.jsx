@@ -55,7 +55,7 @@ const OfferStep = ({
             <Tab
               value='2'
               label={dictionary.split_service.offer.simulation_title}
-              icon={<i className='ri-information-fill' />}
+              icon={<i className='ri-text-snippet' />}
               iconPosition='start'
             />
           </CustomTabList>

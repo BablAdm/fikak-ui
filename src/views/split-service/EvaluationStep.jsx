@@ -38,7 +38,7 @@ const EvaluationStep = ({
 
   const handleProceed = async event => {
     try {
-      const response = await submitEvaluationRequest(paramDeedId)
+      const response = await submitEvaluationRequest(paramDeedId, 'Split Service Request')
 
       // console.log('response', response.message.data, response.data)
       setSplitServiceRequest(response.message.data.name)

@@ -24,7 +24,7 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
             {' '}
             Last Evaluated Price{' '}
             <Chip
-              label={formatNumbers(locale, deedData.last_evaluator_price)}
+              label={formatNumbers(locale, deedData?.last_evaluator_price)}
               variant='tonal'
               color='primary'
               className='capitalize'
@@ -35,7 +35,7 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
             <Typography component='span'>
               <i class='MuiTab-iconWrapper ri-user-2-fill'></i> Customer equity{' '}
               <Chip
-                label={deedData.split_service_customer_equity * 100 + ' %'}
+                label={deedData?.split_service_customer_equity * 100 + ' %'}
                 variant='tonal'
                 color='primary'
                 className='capitalize'
@@ -46,7 +46,7 @@ const LoanProposal = ({ locale, deedData, loanPrice, selectedPercent, dictionary
             <Typography component='span'>
               Associated Loan{' '}
               <Chip
-                label={formatNumbers(locale, deedData.split_service_max_loan)}
+                label={formatNumbers(locale, deedData?.split_service_max_loan)}
                 variant='tonal'
                 color='primary'
                 className='capitalize'
