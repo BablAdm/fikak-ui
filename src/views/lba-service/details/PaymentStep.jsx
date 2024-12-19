@@ -45,6 +45,7 @@ const PaymentStep = ({
             deed_id={paramDeedId}
             source='Loan Service Request'
             split_service_request={splitServiceRequest}
+            dictionary={dictionary}
           />
         )}
       </Grid>

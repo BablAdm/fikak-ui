@@ -8,8 +8,8 @@ import Typography from '@mui/material/Typography'
 import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
 
 import DirectionalIcon from '@/components/DirectionalIcon'
-import HyperpayForm from '../hyperpay'
 import formatNumbers from '@/utils/formatNumbers'
+import HyperpayForm from '../hyperpay'
 
 const PaymentStep = ({
   steps,
@@ -43,6 +43,7 @@ const PaymentStep = ({
             deed_id={paramDeedId}
             source='Split Service Request'
             split_service_request={splitServiceRequest}
+            dictionary={dictionary}
           />
         )}
       </Grid>
