@@ -274,6 +274,7 @@ const DeedListTable = ({ dictionary, locale }) => {
             )}
 
             {(row.original.status === 'Eligible For Loan' ||
+              row.original.service === 'Asset-Backed Loan' ||
               (row.original.service === 'Split Service' && row.original.service_status == 'Accepted')) && (
               <Tooltip title={dictionary.deedList.a_b_l} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
