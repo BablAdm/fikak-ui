@@ -409,7 +409,15 @@
     "service": "الخدمة",
     "servEligibility": "التحقق من الأهلية",
     "servSplit": "خدمة التقسيم",
-    "date": "التاريخ"
+    "date": "التاريخ",
+    "mortgage_status": "حالة الرهن العقاري",
+    "deed_price": "سعر السند",
+    "down_price": "السعر الأولي",
+    "interest_amount": "قيمة الفائدة",
+    "todo_evals": "TODO: عرض جدول تقييم السند هنا: (الوقت، السعر، المقيم)",
+    "todo_loan": "TODO: عرض هنا عرض البنك للقرض المضمون بالأصول",
+    "mortgage_registration_sucess": "تهانينا! تم تسجيل الرهن العقاري الجديد بنجاح",
+    "mortgage_registration_todo": "TODO: عرض حالة عملية تسجيل الرهن العقاري هنا"
   },
   "bank": {
     "currency": "العملة",

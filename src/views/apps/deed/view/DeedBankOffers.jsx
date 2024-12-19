@@ -306,7 +306,7 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
                 <CardContent className='flex flex-col gap-4'>
                   <Grid xs={12} md={12}>
                     <Alert variant='filled' severity='info'>
-                      TODO : Display here the bank offer for LBA
+                      {dictionary.deed.todo_loan}
                     </Alert>
                     <>
                       {/* <SharedTable

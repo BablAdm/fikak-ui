@@ -59,13 +59,13 @@ const MortgageRegistration = ({ deedDetails, dictionary }) => {
       <Grid container>
         <Grid item xs={12}>
           <div className='mbe-5'>
-            <Typography>Congratulation Your new mortgage is registred succefully</Typography>
+            <Typography>{dictionary.deed.mortgage_registration_sucess}</Typography>
           </div>
         </Grid>
         <Grid xs={12} md={12}>
           <Grid item xs={12}>
             <Alert variant='filled' severity='info'>
-              TODO : Display here the status of mortgage register operation
+              {dictionary.deed.mortgage_registration_todo}
             </Alert>
           </Grid>
           <Grid container spacing={6}>
