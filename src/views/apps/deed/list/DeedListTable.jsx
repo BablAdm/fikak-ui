@@ -257,7 +257,10 @@ const DeedListTable = ({ dictionary, locale }) => {
         header: dictionary.deedList.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
-            {row.original.status === 'Eligible For Split' && (
+            {((row.original.service === 'Eligibility Check' && row.original.status === 'Eligible For Split') ||
+              (row.original.service === 'Split Service' &&
+                row.original.service_status != 'Not Eligible' &&
+                row.original.service_status != 'Accepted')) && (
               <Tooltip title={dictionary.deedList.split_service} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
@@ -270,7 +273,8 @@ const DeedListTable = ({ dictionary, locale }) => {
               </Tooltip>
             )}
 
-            {row.original.status === 'Eligible For Loan' && (
+            {(row.original.status === 'Eligible For Loan' ||
+              (row.original.service === 'Split Service' && row.original.service_status == 'Accepted')) && (
               <Tooltip title={dictionary.deedList.a_b_l} arrow>
                 <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
                   <Link
