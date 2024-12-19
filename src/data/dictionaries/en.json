@@ -569,6 +569,11 @@
     "create_new_loan": "Create new loan",
     "send_bank_offer": "Send bank offer simulation with Current form data",
     "info_test": "This button appears only in test mode; you can modify the test value and perform the check.",
-    "bank_equity_percent": "Bank Equity Percent"
+    "bank_equity_percent": "Bank Equity Percent",
+    "last_evaluated_price": "Last Evaluated Price",
+    "customer_equity": "Customer equity",
+    "associated_loan": "Associated Loan",
+    "loan_according_to_percent": "Loan according to the selected percent",
+    "selected_bank_equity_percent": "Selected Bank Equity Percent"
   }
 }

@@ -8,32 +8,12 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 
 import Grid from '@mui/material/Grid'
-import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
-// Next Imports
 // MUI Imports
-// Util Imports
-// Util Imports
+import Alert from '@mui/material/Alert'
 
 import { updateBankSimulationData } from '@/services/simulate/useSimulatedData'
-
-import Checkbox from '@mui/material/Checkbox'
-import FormControlLabel from '@mui/material/FormControlLabel'
-// React Imports
-
-// MUI Imports
-
-// Component Imports
-import AppReactDatepicker from '@/libs/styles/AppReactDatepicker'
-
-// Component Imports
-
-// MUI Imports
-
-// Component Imports
-
-// Component Imports
 
 //import { getUserLastActiveDeed } from '@/services/eligibility-check/useDeedDetailsData' // getDeedDetailsData,
 
@@ -83,8 +63,13 @@ const MortgageRegistration = ({ deedDetails, dictionary }) => {
           </div>
         </Grid>
         <Grid xs={12} md={12}>
+          <Grid item xs={12}>
+            <Alert variant='filled' severity='info'>
+              TODO : Display here the status of mortgage register operation
+            </Alert>
+          </Grid>
           <Grid container spacing={6}>
-            <Grid item xs={6}>
+            {/* <Grid item xs={6}>
               <TextField
                 fullWidth
                 label='Negociation Due Amount'
@@ -137,7 +122,7 @@ const MortgageRegistration = ({ deedDetails, dictionary }) => {
                   />
                 }
               />
-            </Grid>
+            </Grid> */}
             <Grid item xs={6}></Grid>
           </Grid>
         </Grid>

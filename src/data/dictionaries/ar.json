@@ -566,6 +566,11 @@
     "create_new_loan": "إنشاء قرض جديد",
     "send_bank_offer": "إرسال محاكاة عرض البنك بالبيانات الحالية للنموذج",
     "info_test": "يظهر هذا الزر فقط في وضع الاختبار، يمكنك تعديل القيمة الاختبارية وإجراء الفحص",
-    "bank_equity_percent": "نسبة ملكية البنك"
+    "bank_equity_percent": "نسبة ملكية البنك",
+    "last_evaluated_price": "آخر سعر تقييم",
+    "customer_equity": "حقوق ملكية العميل",
+    "associated_loan": "القرض المرتبط",
+    "loan_according_to_percent": "القرض وفقًا للنسبة المحددة",
+    "selected_bank_equity_percent": "نسبة ملكية البنك المحددة"
   }
 }
