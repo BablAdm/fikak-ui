@@ -41,6 +41,7 @@ import { useMemo } from 'react'
 
 // MUI Imports
 import { Tooltip } from '@mui/material'
+import Alert from '@mui/material/Alert'
 import Chip from '@mui/material/Chip'
 import Fab from '@mui/material/Fab'
 import TablePagination from '@mui/material/TablePagination'
@@ -304,8 +305,11 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
               <div className='border rounded'>
                 <CardContent className='flex flex-col gap-4'>
                   <Grid xs={12} md={12}>
+                    <Alert variant='filled' severity='info'>
+                      {dictionary.deed.todo_loan}
+                    </Alert>
                     <>
-                      <SharedTable
+                      {/* <SharedTable
                         dictionary={dictionary}
                         columns={columns}
                         data={data}
@@ -328,7 +332,7 @@ const DeedBankOffers = ({ deedDetails, dictionary }) => {
                         labelDisplayedRows={({ from, to, count, page }) =>
                           `${dictionary.lists.page} ${page + 1} ${dictionary.lists.of} ${Math.ceil(count / pageSize)}`
                         }
-                      />
+                      /> */}
                     </>
                   </Grid>
                 </CardContent>
