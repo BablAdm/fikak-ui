@@ -23,7 +23,8 @@ const ConfirmationDialog = ({
   cancelledLabel = null,
   userInput,
   setSecondDialog,
-  secondDialog
+  secondDialog,
+  dictionary
 }) => {
   // Vars
   const Wrapper = type === 'suspend-account' ? 'div' : Fragment
@@ -103,13 +104,7 @@ const ConfirmationDialog = ({
         </DialogContent>
         <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
           <Button variant='contained' onClick={() => handleConfirmation(true)}>
-            {type === 'suspend-account'
-              ? 'Yes, Suspend User!'
-              : type === 'delete-order'
-                ? 'Yes, Delete Order!'
-                : type === 'delete-customer'
-                  ? 'Yes, Delete Customer!'
-                  : 'Yes'}
+            {dictionary.dialogs.yes}
           </Button>
           <Button
             variant='outlined'
@@ -118,7 +113,7 @@ const ConfirmationDialog = ({
               handleConfirmation(false)
             }}
           >
-            Cancel
+            {dictionary.dialogs.cancel}
           </Button>
         </DialogActions>
       </Dialog>
@@ -135,7 +130,7 @@ const ConfirmationDialog = ({
             })}
           />
           <Typography variant='h4' className='mbe-2'>
-            {userInput && 'Done!'}
+            {userInput && dictionary.dialogs.done}
           </Typography>
           <Typography color='text.primary'>
             <p>{message || 'Invalid action'}</p>
@@ -143,7 +138,7 @@ const ConfirmationDialog = ({
         </DialogContent>
         <DialogActions className='justify-center pbs-0 sm:pbe-16 sm:pli-16'>
           <Button variant='contained' color='success' onClick={handleSecondDialogClose}>
-            Ok
+            {dictionary.dialogs.ok}
           </Button>
         </DialogActions>
       </Dialog>

@@ -317,7 +317,7 @@ const SplitServiceResult = ({
             )}
 
             {row.original.status === 'Eligible For Loan' && (
-              <Tooltip title='Asset-Backed Loan Service' arrow>
+              <Tooltip title={dictionary.loan_service.proceed} arrow>
                 <Fab
                   disabled={['Offer', 'Accepted', 'Rejected'].includes(requestStatus)}
                   style={styles.customFab}
@@ -425,14 +425,15 @@ const SplitServiceResult = ({
         <ConfirmationDialog
           open={openConfirmation}
           setOpen={setOpenConfirmation}
+          dictionary={dictionary}
           type='delete-account'
           onConfirm={handleDialogConfirm}
           secondDialog={secondDialog}
           setSecondDialog={setSecondDialog}
           userInput={userInput}
-          label='Are you sure you want to proceed'
-          successLabel='A request has been sent to the bank , we will inform you as soon as we get response'
-          cancelledLabel='Your request has been cancelled'
+          label={dictionary.dialogs.message1}
+          successLabel={dictionary.dialogs.message3}
+          cancelledLabel={dictionary.dialogs.request_cancelled}
         />
 
         <div className='overflow-x-auto'>

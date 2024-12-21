@@ -72,8 +72,11 @@ const CustomerNegociation = ({
         setOpen(false)
       }}
     >
-      <DialogTitle variant='h4' className='flex gap-2 flex-col text-center sm:pbs-16 sm:pbe-6 sm:pli-16'>
-        {'Select Bank Equtiy'}
+      <DialogTitle variant='h3' className='flex gap-2 flex-col text-center sm:pbs-16 sm:pbe-6 sm:pli-16'>
+        {dictionary.loan_service.negociation_title}
+        <Typography variant='body1' className='text-textSecondary'>
+          {dictionary.loan_service.negociation_sub_title}
+        </Typography>
       </DialogTitle>
       <form onSubmit={e => e.preventDefault()}>
         <DialogContent className='pbs-0 sm:pbe-6 sm:pli-16'>
@@ -83,7 +86,7 @@ const CustomerNegociation = ({
           <Grid container spacing={5}>
             <Grid item xs={12} sm={12}>
               <Typography className='font-medium' color='text.primary'>
-                Your Equity
+                {dictionary.loan_service.your_equity}
               </Typography>
               <Slider
                 step={1}
@@ -98,14 +101,14 @@ const CustomerNegociation = ({
 
             <Grid item xs={12} sm={12}>
               <Alert variant='outlined' severity='success'>
-                {`يمكنك طلب مبلغ قرض يصل إلى  `} <strong>{formatNumbers(locale, maxValue.maxLoan)}</strong>
+                {dictionary.loan_service.offer} <strong>{formatNumbers(locale, maxValue.maxLoan)}</strong>
               </Alert>
             </Grid>
 
             <Grid item xs={12} sm={12}>
               <TextField
                 fullWidth
-                label='Requeted Loan Amount'
+                label={dictionary.loan_service.requested_loan_amount}
                 name='loan_amount'
                 variant='outlined'
                 value={offerData?.negociatedAmount}
@@ -129,7 +132,7 @@ const CustomerNegociation = ({
                     }}
                   />
                 }
-                label='هل أنت متأكد؟'
+                label={dictionary.loan_service.confirm}
               />
             </Grid>
           </Grid>
@@ -141,7 +144,7 @@ const CustomerNegociation = ({
             onClick={() => handleSubmitCustomerOffer(offerData)}
             type='submit'
           >
-            Submit
+            {dictionary.global.submit}
           </Button>
           <Button
             variant='outlined'
@@ -151,7 +154,7 @@ const CustomerNegociation = ({
             }}
             type='reset'
           >
-            Cancel
+            {dictionary.global.cancel}
           </Button>
         </DialogActions>
       </form>

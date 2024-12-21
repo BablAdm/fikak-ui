@@ -200,15 +200,16 @@ const OfferDialog = ({ offerSettings, OfferData, dictionary, open, setOpen, loca
 
       <ConfirmationDialog
         open={openConfirmDialog}
+        dictionary={dictionary}
         setOpen={setOpenConfirmDialog}
         type='delete-account'
         userInput={userInput}
         secondDialog={secondDialog}
         setSecondDialog={setSecondDialog}
         onConfirm={handleUpdateBankOfferStatus}
-        label='Are you sure you want to proceed'
+        label={dictionary.dialogs.message1}
         successLabel={successLabel}
-        cancelledLabel={cancelLabel}
+        cancelledLabel={dictionary.dialogs.request_cancelled}
       />
     </Dialog>
   )
