@@ -606,6 +606,13 @@
     "customer_equity": "Customer equity",
     "associated_loan": "Associated Loan",
     "loan_according_to_percent": "Loan according to the selected percent",
-    "selected_bank_equity_percent": "Selected Bank Equity Percent"
+    "selected_bank_equity_percent": "Selected Bank Equity Percent",
+    "deed_test_price": "Deed value for test only",
+    "deed_evaluated_m2": "Average market price per square meter evaluation",
+    "deed_evaluation_test_msg": "This tab appears only in test mode. You can run the evaluator link for testing by clicking the following button.",
+    "download_deed_evaluation": "Download property deed evaluation",
+    "payment_test_msg": "This button appears only in test mode. You can skip the payment directly by clicking the button.",
+    "pass_payment": "Skip Payment",
+    "payment_loading": "Loading payment widget..."
   }
 }

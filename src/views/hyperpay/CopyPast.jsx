@@ -16,7 +16,7 @@ import DirectionalIcon from '@components/DirectionalIcon'
 // Component Imports
 import { checkTestMode, getPaymentMethods, processPayment, updatePaymentStatus } from '@/services/payments/useHyperpay'
 
-const CopyPastPayment = ({ deed_id, split_service_request, source, handleNext, setRequestStatus }) => {
+const CopyPastPayment = ({ deed_id, split_service_request, source, handleNext, setRequestStatus, dictionary }) => {
   const [isLoaded, setIsLoaded] = useState(false)
   const [paymentMethods, setPaymentMethods] = useState('')
   const [callback, setCallback] = useState('')
@@ -95,12 +95,12 @@ const CopyPastPayment = ({ deed_id, split_service_request, source, handleNext, s
             data-brands={paymentMethods}
           ></form>
         ) : (
-          <p>Loading payment widget...</p>
+          <p>{dictionary.simulate.payment_loading} </p>
         ))}
       <Grid container spacing={6}>
         <Grid item xs={12} hidden={!testMode}>
           <Alert variant='filled' severity='info'>
-            يظهر هذا الزر فقط في وضع الاختبار، يمكنك تجاهل الدفع مباشرةً بالنقر على الزر.
+            {dictionary.simulate.payment_test_msg}
           </Alert>
           <br></br>
           <Grid item xs={12} md={6}></Grid>
@@ -113,7 +113,7 @@ const CopyPastPayment = ({ deed_id, split_service_request, source, handleNext, s
                 startIcon={<DirectionalIcon ltrIconClass='ri-settings-3-line' rtlIconClass='ri-settings-3-line' />}
               >
                 {' '}
-                تجاوز الدفع
+                {dictionary.simulate.pass_payment}
               </Button>
             </div>
           </Grid>
