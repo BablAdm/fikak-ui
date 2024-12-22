@@ -108,8 +108,8 @@ const LBAService = ({ dictionary, locale }) => {
       subtitle: dictionary.split_service.evaluation_result_sub_title
     },
     {
-      title: dictionary.split_service.split_service_result_title,
-      subtitle: dictionary.split_service.split_service_result_sub_title
+      title: dictionary.loan_service.loan_result_title,
+      subtitle: dictionary.loan_service.loan_result_sub_title
     },
     {
       title: dictionary.split_service.offer_title,
@@ -167,7 +167,7 @@ const LBAService = ({ dictionary, locale }) => {
     }
 
     fetchCurrentDeedData()
-  }, [])
+  }, [isConditionSubmitted])
 
   const handleNext = () => {
     if (activeStep !== steps.length - 1) {

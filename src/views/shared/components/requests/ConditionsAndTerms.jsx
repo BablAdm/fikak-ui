@@ -65,8 +65,9 @@ const ConditionsAndTerms = ({
     // Perform any submission action here (e.g., sending data to the backend)
     // For now, we just log a success message
     try {
+      const response = await submitTermsAndConditions(termsAndConditions.name, paramDeedId)
+
       setIsConditionSubmitted(true)
-      await submitTermsAndConditions(termsAndConditions.name, paramDeedId)
       setIsSubmitted(true) // Set submission state to true
       handleNext()
     } catch (error) {

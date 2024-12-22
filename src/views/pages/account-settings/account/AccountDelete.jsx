@@ -93,6 +93,7 @@ const AccountDelete = ({ dictionary }) => {
           <ConfirmationDialog
             open={open}
             setOpen={setOpen}
+            dictionary={dictionary}
             userInput={userInput}
             type='delete-account'
             secondDialog={secondDialog}
