@@ -445,7 +445,13 @@
     "todo_evals": "TODO: عرض جدول تقييم السند هنا: (الوقت، السعر، المقيم)",
     "todo_loan": "TODO: عرض هنا عرض البنك للقرض المضمون بالأصول",
     "mortgage_registration_sucess": "تهانينا! تم تسجيل الرهن العقاري الجديد بنجاح",
-    "mortgage_registration_todo": "TODO: عرض حالة عملية تسجيل الرهن العقاري هنا"
+    "mortgage_registration_todo": "TODO: عرض حالة عملية تسجيل الرهن العقاري هنا",
+    "payment_status": "الحالة الحالية للمدفوعات",
+    "total_interset_payment": "إجمالي مدفوعات الفائدة",
+    "total_payment": "إجمالي مدفوعات الأصل",
+    "first_deed_price": "قيمة الصك الأولية",
+    "first_price": "المبلغ المدفوع مقدمًا",
+    "test_message_pricing": "يظهر هذا الزر فقط في وضع الاختبار. يمكنك تعديل القيمة الاختبارية وإجراء فحص الأهلية."
   },
   "bank": {
     "currency": "العملة",
