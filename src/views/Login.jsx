@@ -69,7 +69,7 @@ const Login = ({ mode, dictionary }) => {
     sessionId = Cookies.get('csrf_token')
   }
 
-  if (sessionId) {
+  if (sessionId && sessionId !== undefined) {
     const redirectURL = searchParams.get('redirectTo') ?? '/dashboards/main'
 
     router.replace(getLocalizedUrl(redirectURL, locale))
