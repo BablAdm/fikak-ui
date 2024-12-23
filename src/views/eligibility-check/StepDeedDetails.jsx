@@ -222,7 +222,7 @@ const StepDeedDetails = ({
 
                 <Tab
                   value='4'
-                  label='حالة الرهن العقاري'
+                  label={dictionary.deed.mortgage_status}
                   icon={<i className='ri-settings-3-line' />}
                   iconPosition='start'
                 />
@@ -447,15 +447,15 @@ const StepDeedDetails = ({
               <TabPanel value='4'>
                 <Grid item xs={12}>
                   <div className='mbe-5'>
-                    <Typography> القيمة الحالية للمدفوعات</Typography>
+                    <Typography> {dictionary.deed.payment_status}</Typography>
                   </div>
                 </Grid>
                 <Grid container spacing={6}>
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
-                      label='إجمالي مدفوعات الفائدة'
-                      placeholder='إجمالي مدفوعات الفائدة'
+                      label={dictionary.deed.total_interset_payment}
+                      placeholder={dictionary.deed.total_interset_payment}
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_interest_payment: e.target.value })}
                       value={deedConfigInfo?.total_interest_payment}
                     />
@@ -463,8 +463,8 @@ const StepDeedDetails = ({
                   <Grid item xs={12} md={6}>
                     <TextField
                       fullWidth
-                      label='إجمالي مدفوعات الأصل'
-                      placeholder='إجمالي مدفوعات الأصل'
+                      label={dictionary.deed.total_payment}
+                      placeholder={dictionary.deed.total_payment}
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, total_principal_payment: e.target.value })}
                       value={deedConfigInfo?.total_principal_payment}
                     />
@@ -472,32 +472,40 @@ const StepDeedDetails = ({
 
                   <Grid item xs={12}>
                     <div className='mbe-5'>
-                      <Typography> قيمة الصك الأولية</Typography>
+                      <Typography> {dictionary.deed.first_deed_price} </Typography>
                     </div>
                   </Grid>
 
-                  <Grid item xs={12} md={6}>
+                  <Grid item xs={12} md={4}>
                     <TextField
                       fullWidth
-                      label='سعر الصك'
-                      placeholder='سعر الصك'
+                      label={dictionary.deed.deed_price}
+                      placeholder={dictionary.deed.deed_price}
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, deed_price: e.target.value })}
                       value={deedConfigInfo?.deed_price}
                     />
                   </Grid>
-
-                  <Grid item xs={12} md={6}>
+                  <Grid item xs={12} md={4}>
                     <TextField
                       fullWidth
-                      label='المبلغ المدفوع مقدمًا'
-                      placeholder='المبلغ المدفوع مقدمًا'
+                      label={dictionary.deed.interest_amount}
+                      placeholder={dictionary.deed.interest_amount}
+                      onChange={e => setDeedConfigInfo({ ...deedConfigInfo, interest_amount: e.target.value })}
+                      value={deedConfigInfo?.interest_amount}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={4}>
+                    <TextField
+                      fullWidth
+                      label={dictionary.deed.down_price}
+                      placeholder={dictionary.deed.down_price}
                       onChange={e => setDeedConfigInfo({ ...deedConfigInfo, down_price: e.target.value })}
                       value={deedConfigInfo?.down_price}
                     />
                   </Grid>
                   <Grid item xs={12} hidden={!testMode}>
                     <Alert variant='filled' severity='info'>
-                      يظهر هذا الزر فقط في وضع الاختبار، يمكنك تعديل القيمة الاختبارية وإجراء فحص الأهلية.
+                      {dictionary.deed.test_message_pricing}
                     </Alert>
                   </Grid>
                   <Grid item xs={12} md={6}></Grid>

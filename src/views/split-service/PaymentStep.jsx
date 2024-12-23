@@ -1,13 +1,14 @@
 import { Grid } from '@mui/material'
-
 import Button from '@mui/material/Button'
 import CardContent from '@mui/material/CardContent'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
+import { useEffect, useState } from 'react'
 
 import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
 
 import DirectionalIcon from '@/components/DirectionalIcon'
+import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
 import formatNumbers from '@/utils/formatNumbers'
 import HyperpayForm from '../hyperpay'
 
@@ -26,6 +27,22 @@ const PaymentStep = ({
   setRequestStatus,
   locale
 }) => {
+  const [evaluationPrice, setEvaluationPrice] = useState(1000) // Current page (0-indexed)
+
+  const fetchPrice = async () => {
+    try {
+      const response = await getEvaluationPrice()
+
+      const { price } = response.message.data
+      setEvaluationPrice(price)
+    } catch (error) {
+      console.log(error)
+    } finally {
+    }
+  }
+  useEffect(() => {
+    fetchPrice()
+  }, [evaluationPrice])
   return (
     <Grid container>
       <Grid item xs={12} className='flex flex-col gap-6'>
@@ -59,14 +76,14 @@ const PaymentStep = ({
                 <div className='flex gap-2 items-center justify-between mbe-2'>
                   <Typography>{dictionary.split_service.payment.evaluation_price}</Typography>
                   <Typography color='text.primary' className='font-medium'>
-                    {formatNumbers(locale, 1000)}
+                    {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>
                 <Divider className='mlb-4' />
                 <div className='flex gap-2 items-center justify-between'>
                   <Typography>{dictionary.split_service.payment.total_amount}</Typography>
                   <Typography color='text.primary' className='font-medium'>
-                    {formatNumbers(locale, 1000)}
+                    {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>
               </div>

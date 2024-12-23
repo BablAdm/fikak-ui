@@ -10,7 +10,15 @@ import Grid from '@mui/material/Grid'
 
 import CopyPastPayment from './CopyPast'
 
-const HyperpayForm = ({ deed_id, split_service_request, source, handleNext, setRequestStatus, dictionary }) => {
+const HyperpayForm = ({
+  deed_id,
+  split_service_request,
+  source,
+  handleNext,
+  setRequestStatus,
+  dictionary,
+  evaluationPrice
+}) => {
   return (
     <Grid container spacing={6}>
       <Grid item xs={12} ssr='false'>
@@ -21,6 +29,7 @@ const HyperpayForm = ({ deed_id, split_service_request, source, handleNext, setR
           source={source}
           split_service_request={split_service_request}
           dictionary={dictionary}
+          evaluationPrice={evaluationPrice}
         ></CopyPastPayment>
       </Grid>
     </Grid>

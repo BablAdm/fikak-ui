@@ -431,7 +431,13 @@
     "todo_evals": " TODO : Display here Table off deed Evaluation : ( time,price, evaluator )",
     "todo_loan": "TODO : Display here the bank offer for Loan Backed by Asset",
     "mortgage_registration_sucess": "Congratulation Your new mortgage is registred succefully",
-    "mortgage_registration_todo": "TODO : Display here the status of mortgage register operation"
+    "mortgage_registration_todo": "TODO : Display here the status of mortgage register operation",
+    "payment_status": "The current status of payments",
+    "total_interset_payment": "Total interest payments",
+    "total_payment": "Total principal payments",
+    "first_deed_price": "Initial deed value",
+    "first_price": "The amount paid upfront",
+    "test_message_pricing": "This button appears only in test mode. You can modify the test value and perform the eligibility check."
   },
   "bank": {
     "currency": "currency",
