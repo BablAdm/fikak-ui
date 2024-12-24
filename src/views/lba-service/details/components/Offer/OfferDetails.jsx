@@ -149,6 +149,18 @@ const OfferDetails = ({
           </div>
         )
       }),
+      columnHelper.accessor('bank', {
+        header: 'bank',
+        cell: ({ row }) => (
+          <div className='flex items-center gap-3'>
+            <div className='flex flex-col'>
+              <Typography color='text.primary' className='font-medium'>
+                {row.original.bank}
+              </Typography>
+            </div>
+          </div>
+        )
+      }),
       columnHelper.accessor('offer_date', {
         header: dictionary.offers_list.offer_date,
         cell: ({ row }) => (
