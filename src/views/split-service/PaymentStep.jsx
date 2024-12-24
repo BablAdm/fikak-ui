@@ -6,6 +6,7 @@ import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
 
 import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
+import PayLater from '@views/shared/components/requests/PayLater'
 
 import DirectionalIcon from '@/components/DirectionalIcon'
 import formatNumbers from '@/utils/formatNumbers'
@@ -18,11 +19,8 @@ const PaymentStep = ({
   handlePrev,
   dictionary,
   paramDeedId,
-  setIsConditionSubmitted,
   requestStatus,
-  isConditionSubmitted,
   splitServiceRequest,
-  setSplitServiceRequest,
   setRequestStatus,
   locale
 }) => {
@@ -34,18 +32,20 @@ const PaymentStep = ({
         </Typography>
       </Grid>
       <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
-        {!['Waiting For Payment', 'Pending', false].includes(requestStatus) ? (
-          <PaymentSuccess dictionary={dictionary} />
-        ) : (
-          <HyperpayForm
-            setRequestStatus={setRequestStatus}
-            handleNext={handleNext}
-            deed_id={paramDeedId}
-            source='Split Service Request'
-            split_service_request={splitServiceRequest}
-            dictionary={dictionary}
-          />
-        )}
+      {!['Waiting For Payment', 'Pending', 'Pay Later', false].includes(requestStatus) ? (
+        <PaymentSuccess dictionary={dictionary} />
+      ) : requestStatus === 'Pay Later' ? (
+        <PayLater dictionary={dictionary} />
+      ) : (
+        <HyperpayForm
+          setRequestStatus={setRequestStatus}
+          handleNext={handleNext}
+          deed_id={paramDeedId}
+          source='Split Service Request'
+          split_service_request={splitServiceRequest}
+          dictionary={dictionary}
+        />
+      )}
       </Grid>
       <Grid item xs={6}>
         <Grid item md={12} lg={12}>

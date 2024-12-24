@@ -46,7 +46,8 @@ const getStepContent = (
   splitServiceRequest,
   setSplitServiceRequest,
   setRequestStatus,
-  locale
+  locale,
+  lba_service_request
 ) => {
   const Tag =
     step === 0
@@ -77,6 +78,7 @@ const getStepContent = (
       setRequestStatus={setRequestStatus}
       locale={locale}
       terms_source='Asset-Backed Loan'
+      lba_service_request={lba_service_request}
     />
   )
 }
@@ -140,6 +142,7 @@ const LBAService = ({ dictionary, locale }) => {
   const [deedId, setDeedId] = useState(null)
   const [requestStatus, setRequestStatus] = useState(false)
   const [splitServiceRequest, setSplitServiceRequest] = useState(null)
+  const [lbaServiceRequest, setLbaServiceRequest] = useState(null)
   const searchParams = useSearchParams()
 
   if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
@@ -155,7 +158,7 @@ const LBAService = ({ dictionary, locale }) => {
         if (currentStep > 0) {
           setIsConditionSubmitted(true)
         }
-
+        setLbaServiceRequest(status.lba_service_request)
         setActiveStep(currentStep)
         setRequestStatus(status.lba_service_status)
         setSplitServiceRequest(status.lba_service_request)
@@ -247,7 +250,8 @@ const LBAService = ({ dictionary, locale }) => {
           splitServiceRequest,
           setSplitServiceRequest,
           setRequestStatus,
-          locale
+          locale,
+          lba_service_request
         )}
       </CardContent>
     </Card>

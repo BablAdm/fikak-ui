@@ -11,6 +11,19 @@ import DirectionalIcon from '@/components/DirectionalIcon'
 
 import { submitEvaluationRequest } from '@/services/split-service/useSplitService'
 
+import CustomInputHorizontal from '@core/components/custom-inputs/Horizontal'
+import { styled } from '@mui/material/styles'
+
+
+// Styled Components
+const Title = styled(Typography, {
+  name: 'MuiCustomInputVertical',
+  slot: 'title'
+})(({ theme }) => ({
+  fontWeight: theme.typography.fontWeightMedium,
+  color: 'var(--mui-palette-text-primary) !important'
+}))
+
 const EvaluationStep = ({
   steps,
   activeStep,
@@ -26,7 +39,52 @@ const EvaluationStep = ({
   setRequestStatus,
   locale
 }) => {
+
+  
+const customInputData = [
+  {
+    title: (
+      <Title component='div' className='flex items-center gap-1'>
+        <i className='ri-money-dollar-circle-line text-xl' />
+        <Typography color='text.primary' className='font-medium'>
+        {dictionary.split_service.evaluation.pay_now}
+          
+        </Typography>
+      </Title>
+    ),
+    content: dictionary.split_service.evaluation.pay_later_subtitle,
+    value: 'Before Loan',
+    isSelected: true
+  },
+  {
+    title: (
+      <Title component='div' className='flex items-center gap-1'>
+        <i className='ri-time-line text-xl' />
+        <Typography color='text.primary' className='font-medium'>
+          {dictionary.split_service.evaluation.pay_later}
+        </Typography>
+      </Title>
+    ),
+    content: dictionary.split_service.evaluation.pay_later_subtitle,
+    value: 'After Loan'
+  }
+]
+
+
+  const initialSelected = customInputData?.find(item => item.isSelected)?.value || ''
+
+
   const [isChecked, setIsChecked] = useState(false) // Checkbox state
+
+  const [selected, setSelected] = useState(initialSelected)
+
+  const handleChange = prop => {
+    if (typeof prop === 'string') {
+      setSelected(prop)
+    } else {
+      setSelected(prop.target.value)
+    }
+  }
 
   if (requestStatus !== false && !isChecked) {
     setIsChecked(true)
@@ -38,7 +96,7 @@ const EvaluationStep = ({
 
   const handleProceed = async event => {
     try {
-      const response = await submitEvaluationRequest(paramDeedId, 'Split Service Request')
+      const response = await submitEvaluationRequest(paramDeedId, 'Split Service Request' , selected)
 
       // console.log('response', response.message.data, response.data)
       setSplitServiceRequest(response.message.data.name)
@@ -60,12 +118,29 @@ const EvaluationStep = ({
         </div>
       </Grid>
 
+      {customInputData.map((item, index) => (
+              <Grid item xs={12} sm={4} key={index}>
+                <CustomInputHorizontal
+                  key={index}
+                  type='radio'
+                  name='paymentType'
+                  selected={selected}
+                  data={item}
+                  handleChange={handleChange}
+                />
+              </Grid>
+            ))}
+
       <Grid item xs={12} md={12}>
         <Grid item xs={12}>
           <Typography variant='body3' className='mbe-1'>
             {dictionary.split_service.evaluation.message}
           </Typography>
         </Grid>
+
+        
+
+
         <Grid item xs={12} mt={4}>
           <FormControlLabel
             control={<Checkbox checked={isChecked} onChange={handleCheckboxChange} color='primary' />}
