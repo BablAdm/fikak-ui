@@ -1,4 +1,5 @@
 import { Grid } from '@mui/material'
+import { useEffect, useState } from 'react'
 
 import Button from '@mui/material/Button'
 import CardContent from '@mui/material/CardContent'
@@ -10,6 +11,7 @@ import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
 import DirectionalIcon from '@/components/DirectionalIcon'
 import HyperpayForm from '../../hyperpay'
 
+import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
 import formatNumbers from '@/utils/formatNumbers'
 
 const PaymentStep = ({
@@ -28,6 +30,22 @@ const PaymentStep = ({
   locale,
   source
 }) => {
+  const [evaluationPrice, setEvaluationPrice] = useState(1000) // Current page (0-indexed)
+
+  const fetchPrice = async () => {
+    try {
+      const response = await getEvaluationPrice()
+
+      const { price } = response.message.data
+      setEvaluationPrice(price)
+    } catch (error) {
+      console.log(error)
+    } finally {
+    }
+  }
+  useEffect(() => {
+    fetchPrice()
+  }, [evaluationPrice])
   return (
     <Grid container>
       <Grid item xs={12} className='flex flex-col gap-6'>
@@ -46,6 +64,7 @@ const PaymentStep = ({
             source='Loan Service Request'
             split_service_request={splitServiceRequest}
             dictionary={dictionary}
+            evaluationPrice={evaluationPrice}
           />
         )}
       </Grid>
@@ -61,14 +80,14 @@ const PaymentStep = ({
                 <div className='flex gap-2 items-center justify-between mbe-2'>
                   <Typography>{dictionary.split_service.payment.evaluation_price}</Typography>
                   <Typography color='text.primary' className='font-medium'>
-                    {formatNumbers(locale, 1000)}
+                    {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>
                 <Divider className='mlb-4' />
                 <div className='flex gap-2 items-center justify-between'>
                   <Typography>{dictionary.split_service.payment.total_amount}</Typography>
                   <Typography color='text.primary' className='font-medium'>
-                    {formatNumbers(locale, 1000)}
+                    {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>
               </div>

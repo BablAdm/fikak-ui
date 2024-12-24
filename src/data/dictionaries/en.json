@@ -431,7 +431,13 @@
     "todo_evals": " TODO : Display here Table off deed Evaluation : ( time,price, evaluator )",
     "todo_loan": "TODO : Display here the bank offer for Loan Backed by Asset",
     "mortgage_registration_sucess": "Congratulation Your new mortgage is registred succefully",
-    "mortgage_registration_todo": "TODO : Display here the status of mortgage register operation"
+    "mortgage_registration_todo": "TODO : Display here the status of mortgage register operation",
+    "payment_status": "The current status of payments",
+    "total_interset_payment": "Total interest payments",
+    "total_payment": "Total principal payments",
+    "first_deed_price": "Initial deed value",
+    "first_price": "The amount paid upfront",
+    "test_message_pricing": "This button appears only in test mode. You can modify the test value and perform the eligibility check."
   },
   "bank": {
     "currency": "currency",
@@ -607,8 +613,8 @@
     "associated_loan": "Associated Loan",
     "loan_according_to_percent": "Loan according to the selected percent",
     "selected_bank_equity_percent": "Selected Bank Equity Percent",
-    "deed_test_price": "Deed value for test only",
-    "deed_evaluated_m2": "Average market price per square meter evaluation",
+    "deed_test_price": "Enter the Deed price value ( for test only )",
+    "deed_evaluated_m2": "The total price of the property evaluation",
     "deed_evaluation_test_msg": "This tab appears only in test mode. You can run the evaluator link for testing by clicking the following button.",
     "download_deed_evaluation": "Download property deed evaluation",
     "payment_test_msg": "This button appears only in test mode. You can skip the payment directly by clicking the button.",

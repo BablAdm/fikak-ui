@@ -156,6 +156,7 @@ export const updateEligibilityDeedPriceData = async (deed_id = null, request_id 
         total_principal_payment: updated_fields.total_principal_payment,
         deed_price: updated_fields.deed_price,
         down_price: updated_fields.down_price,
+        interest_amount: updated_fields.interest_amount,
         status: 'NEW'
       }
     }

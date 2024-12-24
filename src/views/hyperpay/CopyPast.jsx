@@ -16,7 +16,15 @@ import DirectionalIcon from '@components/DirectionalIcon'
 // Component Imports
 import { checkTestMode, getPaymentMethods, processPayment, updatePaymentStatus } from '@/services/payments/useHyperpay'
 
-const CopyPastPayment = ({ deed_id, split_service_request, source, handleNext, setRequestStatus, dictionary }) => {
+const CopyPastPayment = ({
+  deed_id,
+  split_service_request,
+  source,
+  handleNext,
+  setRequestStatus,
+  dictionary,
+  evaluationPrice
+}) => {
   const [isLoaded, setIsLoaded] = useState(false)
   const [paymentMethods, setPaymentMethods] = useState('')
   const [callback, setCallback] = useState('')
