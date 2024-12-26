@@ -179,9 +179,9 @@ const OfferDialog = ({ offerSettings, OfferData, dictionary, open, setOpen, loca
               {dictionary.split_service.offer.offer_dialog.reject}
             </Button>
 
-            <Button variant='contained' color='info' type='submit' onClick={() => handleDialogConfirm('Negociation')}>
+            {/* <Button variant='contained' color='info' type='submit' onClick={() => handleDialogConfirm('Negociation')}>
               {dictionary.split_service.offer.offer_dialog.negociate}
-            </Button>
+            </Button> */}
           </>
         )}
         <Button variant='outlined' color='secondary' onClick={handleClose}>
