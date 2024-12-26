@@ -24,7 +24,13 @@ import { getLbaServiceOffers } from '@/services/lba-service/useLBAService'
 import OfferDialog from './OfferDialog'
 
 import formatNumbers from '@/utils/formatNumbers'
-
+// Util Imports
+import { getInitials } from '@/utils/getInitials'
+// Component Imports
+import CustomAvatar from '@core/components/mui/Avatar'
+import { useColorScheme } from '@mui/material/styles'
+// Third-party Imports
+import classnames from 'classnames'
 // Column Definitions
 const columnHelper = createColumnHelper()
 
@@ -100,8 +106,30 @@ const OfferDetails = ({
     setPageSize(parseInt(event.target.value, 10))
     setPage(0) // Reset to the first page
   }
-
   // Hooks
+  const { mode } = useColorScheme()
+  const getBankLogo = params => {
+    const { bankLogo, bankName } = params
+
+    if (bankLogo) {
+      return (
+        <CustomAvatar
+          src={process.env.NEXT_PUBLIC_FRAPPE_BASE_URL + bankLogo}
+          variant='rounded'
+          className={classnames('is-[150px] bs-[70px]', {
+            'bg-white': mode === 'dark',
+            'bg-actionHover': mode === 'light'
+          })}
+        />
+      )
+    } else {
+      return (
+        <CustomAvatar skin='light' size={34}>
+          {getInitials(bankName)}
+        </CustomAvatar>
+      )
+    }
+  }
 
   const columns = useMemo(
     () => [
@@ -127,14 +155,16 @@ const OfferDetails = ({
           />
         )
       },
-      columnHelper.accessor('offer_id', {
-        header: dictionary.offers_list.offer_id,
+      columnHelper.accessor('Bank', {
+        header: 'Bank',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
+            {getBankLogo({ bankLogo: row.original.logo, bankName: row.original.name })}
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.offer_id}
+                {row.original.fullName}
               </Typography>
+              <Typography variant='body2'>{row.original.username}</Typography>
             </div>
           </div>
         )
@@ -145,12 +175,24 @@ const OfferDetails = ({
           <div className='flex items-center gap-3'>
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.bank}
+                {row.original.name}
               </Typography>
             </div>
           </div>
         )
       }),
+      // columnHelper.accessor('offer_id', {
+      //   header: dictionary.offers_list.offer_id,
+      //   cell: ({ row }) => (
+      //     <div className='flex items-center gap-3'>
+      //       <div className='flex flex-col'>
+      //         <Typography color='text.primary' className='font-medium'>
+      //           {row.original.offer_id}
+      //         </Typography>
+      //       </div>
+      //     </div>
+      //   )
+      // }),
       columnHelper.accessor('offer_date', {
         header: dictionary.offers_list.offer_date,
         cell: ({ row }) => (

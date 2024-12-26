@@ -84,14 +84,17 @@ const DebouncedInput = ({ value: initialValue, onChange, debounce = 500, ...prop
 
 // Vars
 const requestStatus = {
-  PENDING: 'secondary',
-  Pending: 'secondary',
   'Not Eligible': 'error',
-  'Eligible For Loan': 'success',
+  PENDING: 'warning',
+  Pending: 'warning',
   'Eligible For Split': 'info',
   'Not Requested Yet': 'warning',
+  'Waiting For Evaluation': 'warning',
+  'Waiting For Payment': 'warning',
+  'Eligible For Loan': 'success',
   Paid: 'success',
-  Evaluated: 'success'
+  Evaluated: 'success',
+  Accepted: 'success'
 }
 
 // Column Definitions
@@ -257,7 +260,7 @@ const DeedListTable = ({ dictionary, locale }) => {
         header: dictionary.deedList.action,
         cell: ({ row }) => (
           <div className='flex gap-4 items-center flex-wrap'>
-            {((row.original.service === 'Eligibility Check' && row.original.status === 'Eligible For Split') ||
+            {((row.original.service === 'Eligibility Check' && row.original.service_status === 'Eligible For Split') ||
               (row.original.service === 'Split Service' &&
                 row.original.service_status != 'Not Eligible' &&
                 row.original.service_status != 'Accepted')) && (
@@ -273,11 +276,11 @@ const DeedListTable = ({ dictionary, locale }) => {
               </Tooltip>
             )}
 
-            {(row.original.status === 'Eligible For Loan' ||
+            {((row.original.service === 'Eligibility Check' && row.original.service_status === 'Eligible For Loan') ||
               row.original.service === 'Asset-Backed Loan' ||
               (row.original.service === 'Split Service' && row.original.service_status == 'Accepted')) && (
               <Tooltip title={dictionary.deedList.a_b_l} arrow>
-                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                <Fab color={requestStatus[row.original.service_status]} aria-label='edit' size='small'>
                   <Link
                     href={getLocalizedUrl('/lba-service/details?deed_id=' + row.original.deed_id, locale)}
                     className='flex'
@@ -299,28 +302,29 @@ const DeedListTable = ({ dictionary, locale }) => {
                 </Fab>
               </Tooltip>
             )}
-            {row.original.status === 'Not Eligible' && (
+            {row.original.service_status === 'Not Eligible' && (
               <Tooltip title={dictionary.deedList.not_eligible} arrow>
-                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                <Fab color={requestStatus[row.original.service_status]} aria-label='edit' size='small'>
                   <i className='ri-forbid-line' />
                 </Fab>
               </Tooltip>
             )}
 
-            {row.original.status === 'Not Requested Yet' && (
+            {row.original.service == null && (
               <Tooltip title={dictionary.deedList.add_request} arrow>
-                <Fab color={requestStatus[row.original.status]} aria-label='edit' size='small'>
+                <Fab color={requestStatus[row.original.service_status]} aria-label='edit' size='small'>
                   <Link
                     href={getLocalizedUrl('/eligibility-check/details?deed_id=' + row.original.deed_id, locale)}
                     className='flex'
                   >
+                    {' '}
                     <i className='ri-file-add-line' />
                   </Link>
                 </Fab>
               </Tooltip>
             )}
 
-            <Tooltip title={dictionary.deedList.delete_deed} arrow>
+            {/* <Tooltip title={dictionary.deedList.delete_deed} arrow>
               <Fab
                 color='error'
                 aria-label='delete'
@@ -329,11 +333,12 @@ const DeedListTable = ({ dictionary, locale }) => {
               >
                 <i className='ri-delete-bin-7-line' />
               </Fab>
-            </Tooltip>
+            </Tooltip> */}
             <Tooltip title={dictionary.deedList.view_deed} arrow>
               <Fab color='info' aria-label='view' size='small'>
                 <Link href={getLocalizedUrl('/deeds/view/' + row.original.deed_id, locale)} className='flex'>
                   <i className='ri-eye-line' />
+                  {row.original.service == null}
                 </Link>
               </Fab>
             </Tooltip>

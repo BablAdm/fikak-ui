@@ -4,6 +4,7 @@ import CardContent from '@mui/material/CardContent'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
 import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
 import PayLater from '@views/shared/components/requests/PayLater'
@@ -97,12 +98,14 @@ const PaymentStep = ({
                   <Typography>{dictionary.split_service.payment.evaluation_price}</Typography>
                   <Typography color='text.primary' className='font-medium'>
                     {formatNumbers(locale, evaluationPrice)}
+                    {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>
                 <Divider className='mlb-4' />
                 <div className='flex gap-2 items-center justify-between'>
                   <Typography>{dictionary.split_service.payment.total_amount}</Typography>
                   <Typography color='text.primary' className='font-medium'>
+                    {formatNumbers(locale, evaluationPrice)}
                     {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>

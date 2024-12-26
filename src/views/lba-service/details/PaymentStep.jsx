@@ -1,5 +1,6 @@
 import { Grid } from '@mui/material'
 import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Button from '@mui/material/Button'
 import CardContent from '@mui/material/CardContent'
@@ -11,6 +12,7 @@ import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
 import DirectionalIcon from '@/components/DirectionalIcon'
 import HyperpayForm from '../../hyperpay'
 
+import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
 import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
 import formatNumbers from '@/utils/formatNumbers'
 import PayLater from '@views/shared/components/requests/PayLater'
@@ -73,6 +75,7 @@ const PaymentStep = ({
             source='Loan Service Request'
             split_service_request={splitServiceRequest}
             dictionary={dictionary}
+            evaluationPrice={evaluationPrice}
           />
         );
       }
