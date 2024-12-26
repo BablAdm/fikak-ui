@@ -37,6 +37,7 @@ const EvaluationStep = ({
   splitServiceRequest,
   setSplitServiceRequest,
   setRequestStatus,
+  requestInfo,
   locale
 }) => {
 
@@ -71,7 +72,7 @@ const customInputData = [
 ]
 
 
-  const initialSelected = customInputData?.find(item => item.isSelected)?.value || ''
+  const initialSelected = requestInfo.payment_type ? requestInfo.payment_type :  customInputData?.find(item => item.isSelected)?.value || ''
 
 
   const [isChecked, setIsChecked] = useState(false) // Checkbox state
@@ -79,6 +80,10 @@ const customInputData = [
   const [selected, setSelected] = useState(initialSelected)
 
   const handleChange = prop => {
+    if (['Before Loan', 'After Loan'].includes(requestInfo.payment_type)) {
+      return
+    }
+
     if (typeof prop === 'string') {
       setSelected(prop)
     } else {
@@ -125,6 +130,7 @@ const customInputData = [
                   type='radio'
                   name='paymentType'
                   selected={selected}
+                  disabled={['Before Loan', 'After Loan'].includes(requestInfo.payment_type)}
                   data={item}
                   handleChange={handleChange}
                 />

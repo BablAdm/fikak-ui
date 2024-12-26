@@ -13,6 +13,8 @@ import HyperpayForm from '../../hyperpay'
 
 import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
 import formatNumbers from '@/utils/formatNumbers'
+import PayLater from '@views/shared/components/requests/PayLater'
+
 
 const PaymentStep = ({
   steps,
@@ -28,9 +30,11 @@ const PaymentStep = ({
   setSplitServiceRequest,
   setRequestStatus,
   locale,
-  source
+  source,
+  requestInfo
 }) => {
   const [evaluationPrice, setEvaluationPrice] = useState(1000) // Current page (0-indexed)
+  
 
   const fetchPrice = async () => {
     try {
@@ -46,6 +50,38 @@ const PaymentStep = ({
   useEffect(() => {
     fetchPrice()
   }, [evaluationPrice])
+  const { is_paid, payment_type, evaluation_status } = requestInfo;
+
+  const renderComponent = () => {
+    if (is_paid) {
+      return <PaymentSuccess dictionary={dictionary} />;
+    }
+  
+    if (!is_paid) {
+      if (payment_type === 'After Loan') {
+        return <PayLater dictionary={dictionary} />;
+      }
+  
+      if (payment_type === 'Before Loan' && evaluation_status === "Pending") {
+
+        console.log('payment_type', payment_type , evaluation_status)
+                return (
+          <HyperpayForm
+            setRequestStatus={setRequestStatus}
+            handleNext={handleNext}
+            deed_id={paramDeedId}
+            source='Loan Service Request'
+            split_service_request={splitServiceRequest}
+            dictionary={dictionary}
+          />
+        );
+      }
+    }
+    console.log('payment_type sssssssssss', payment_type , evaluation_status)
+    return null; // Default case if no conditions match
+  };
+
+
   return (
     <Grid container>
       <Grid item xs={12} className='flex flex-col gap-6'>
@@ -54,19 +90,9 @@ const PaymentStep = ({
         </Typography>
       </Grid>
       <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
-        {!['Waiting For Payment', 'Pending', false].includes(requestStatus) ? (
-          <PaymentSuccess dictionary={dictionary} />
-        ) : (
-          <HyperpayForm
-            setRequestStatus={setRequestStatus}
-            handleNext={handleNext}
-            deed_id={paramDeedId}
-            source='Loan Service Request'
-            split_service_request={splitServiceRequest}
-            dictionary={dictionary}
-            evaluationPrice={evaluationPrice}
-          />
-        )}
+      
+      
+      {renderComponent()}
       </Grid>
       <Grid item xs={6}>
         <Grid item md={12} lg={12}>
@@ -110,7 +136,7 @@ const PaymentStep = ({
             variant='contained'
             color={activeStep === steps.length - 1 ? 'success' : 'primary'}
             onClick={handleNext}
-            disabled={['Pending', 'Waiting For Payment'].includes(requestStatus)}
+            disabled={(['Pending', 'Waiting For Payment'].includes(requestStatus) && payment_type === 'Before Loan')}
             endIcon={
               activeStep === steps.length - 1 ? (
                 <i className='ri-check-line' />

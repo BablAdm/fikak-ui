@@ -47,7 +47,7 @@ const getStepContent = (
   setSplitServiceRequest,
   setRequestStatus,
   locale,
-  lba_service_request
+  requestInfo
 ) => {
   const Tag =
     step === 0
@@ -58,8 +58,6 @@ const getStepContent = (
           ? PaymentStep
           : step === 3
             ? EvaluationResultStep
-            : step === 4
-              ? SplitServiceResult
               : OfferStep
 
   return (
@@ -78,7 +76,8 @@ const getStepContent = (
       setRequestStatus={setRequestStatus}
       locale={locale}
       terms_source='Asset-Backed Loan'
-      lba_service_request={lba_service_request}
+      lbaServiceRequest={splitServiceRequest}
+      requestInfo={requestInfo}
     />
   )
 }
@@ -109,10 +108,10 @@ const LBAService = ({ dictionary, locale }) => {
       title: dictionary.split_service.evaluation_result,
       subtitle: dictionary.split_service.evaluation_result_sub_title
     },
-    {
-      title: dictionary.loan_service.loan_result_title,
-      subtitle: dictionary.loan_service.loan_result_sub_title
-    },
+    // {
+    //   title: dictionary.loan_service.loan_result_title,
+    //   subtitle: dictionary.loan_service.loan_result_sub_title
+    // },
     {
       title: dictionary.split_service.offer_title,
       subtitle: dictionary.split_service.offer_sub_title
@@ -122,16 +121,17 @@ const LBAService = ({ dictionary, locale }) => {
   const stepByStatus = {
     false: 0,
     Pending: 0,
-    'Waiting For Payment': 0,
-    Paid: 2,
+    'Waiting For Payment': 2,
+    Paid: 3,
+    "Pay Later" : 2,
     'Waiting For Evaluation': 3,
     Evaluated: 3,
     'Eligible For Split': 4,
     'Eligible For Loan': 4,
     'Not Eligible': 4,
-    Offer: 5,
-    Accepted: 5,
-    Rejected: 5
+    Offer: 4,
+    Accepted: 4,
+    Rejected: 4
   }
 
   // States
@@ -145,6 +145,9 @@ const LBAService = ({ dictionary, locale }) => {
   const [lbaServiceRequest, setLbaServiceRequest] = useState(null)
   const searchParams = useSearchParams()
 
+  const [requestInfo , setRequestInfo] = useState({})
+
+
   if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
 
   // Get the last context of user request ( last deed and wizard step)
@@ -154,6 +157,12 @@ const LBAService = ({ dictionary, locale }) => {
         const response = await getLbaServiceStatus(deedId)
         const status = response.message.data
         const currentStep = stepByStatus[status.lba_service_status]
+        setRequestInfo({
+          payment_type: response.message.data.payment_type,
+          split_service_status : response.message.data.split_service_status,
+          evaluation_status : response.message.data.evaluation_request_status,
+          is_paid : response.message.data.is_paid
+        })
 
         if (currentStep > 0) {
           setIsConditionSubmitted(true)
@@ -170,7 +179,7 @@ const LBAService = ({ dictionary, locale }) => {
     }
 
     fetchCurrentDeedData()
-  }, [isConditionSubmitted])
+  }, [ requestStatus])
 
   const handleNext = () => {
     if (activeStep !== steps.length - 1) {
@@ -251,7 +260,7 @@ const LBAService = ({ dictionary, locale }) => {
           setSplitServiceRequest,
           setRequestStatus,
           locale,
-          lba_service_request
+          requestInfo
         )}
       </CardContent>
     </Card>

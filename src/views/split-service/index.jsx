@@ -25,9 +25,7 @@ import StepperWrapper from '@core/styles/stepper'
 import ConditionsAndTerms from '@views/shared/components/requests/ConditionsAndTerms'
 
 import PaymentStep from './PaymentStep'
-import SplitServiceResult from './SplitServiceResult'
 import EvaluationStep from './EvaluationStep'
-import OfferStep from './OfferStep'
 
 // Styled Component Imports
 
@@ -128,7 +126,7 @@ const SplitService = ({ dictionary, locale }) => {
   const stepByStatus = {
     false: 0,
     Pending: 0,
-    'Waiting For Payment': 0,
+    'Waiting For Payment': 2,
     Paid: 2,
     "Pay Later" : 2,
     'Waiting For Evaluation': 3,
@@ -170,7 +168,9 @@ const SplitService = ({ dictionary, locale }) => {
 
         setRequestInfo({
           payment_type: response.message.data.payment_type,
-          split_service_status : response.message.data.split_service_status
+          split_service_status : response.message.data.split_service_status,
+          evaluation_status : response.message.data.evaluation_request_status,
+          is_paid : response.message.data.is_paid
         })
         setLbaServiceRequest(response.message.data.lba_service_request)
 
@@ -185,7 +185,7 @@ const SplitService = ({ dictionary, locale }) => {
     }
 
     fetchCurrentDeedData()
-  }, [])
+  }, [requestStatus])
 
   const handleNext = () => {
     if (activeStep !== steps.length - 1) {
