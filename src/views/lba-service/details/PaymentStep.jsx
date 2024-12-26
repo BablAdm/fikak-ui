@@ -80,7 +80,6 @@ const PaymentStep = ({
         );
       }
     }
-    console.log('payment_type sssssssssss', payment_type , evaluation_status)
     return null; // Default case if no conditions match
   };
 
