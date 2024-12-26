@@ -13,7 +13,6 @@ import DirectionalIcon from '@/components/DirectionalIcon'
 import HyperpayForm from '../../hyperpay'
 
 import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
-import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
 import formatNumbers from '@/utils/formatNumbers'
 import PayLater from '@views/shared/components/requests/PayLater'
 
