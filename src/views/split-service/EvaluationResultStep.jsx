@@ -29,6 +29,8 @@ import { checkTestMode } from '@/services/payments/useHyperpay'
 
 import formatNumbers from '@/utils/formatNumbers'
 
+import Loader from '@core/components/loader'
+
 // Vars
 const EvaluationResultStep = ({
   steps,
@@ -52,12 +54,15 @@ const EvaluationResultStep = ({
   const [displayReport, setDisplayReport] = useState(false) //
   const [testMode, setTestMode] = useState(false)
   const [deedEvaluationPrice, setDeedEvaluationPrice] = useState(0)
+  const [loading, setLoading] = useState(true)
 
   if (requestStatus !== false && !isChecked) {
     setIsChecked(true)
   }
 
   const simulateWebhook = async () => {
+    setLoading(true)
+
     await simulateEvaluatorWebhook(splitServiceRequest, deedEvaluationPrice)
 
     const response = await getEvaluatorReport(paramDeedId, 'Split Service Request')
@@ -68,6 +73,9 @@ const EvaluationResultStep = ({
       setDeedDetails(response.message.report.deed_details)
       setDisplayReport(true)
     }
+    setRequestStatus("Offer")
+
+    setLoading(false)
   }
 
   const generatePDF = () => {
@@ -77,6 +85,7 @@ const EvaluationResultStep = ({
   useEffect(() => {
     // Fetch questions data on component mount
     const fetchData = async () => {
+      setLoading(true)
       const response = await getEvaluatorReport(paramDeedId, 'Split Service Request')
 
       if (response.message.report) {
@@ -85,15 +94,17 @@ const EvaluationResultStep = ({
         setDeedDetails(response.message.report.deed_details)
         setDisplayReport(true)
       }
-
       // check the test mode
       const resp = await checkTestMode()
 
       if (resp.message.test_mode == 1) setTestMode(true)
+      setLoading(false)
     }
 
     fetchData()
   }, []) // Empty dependency array ensures this runs only once
+
+  if (loading) return <Loader visible={loading} />
 
   return (
     <Grid container spacing={6}>

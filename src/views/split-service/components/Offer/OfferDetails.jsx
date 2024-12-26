@@ -214,6 +214,7 @@ const OfferDetails = ({
                 dictionary: dictionary,
                 status: row.original.bank_offer_status,
                 OfferData: row.original,
+                setRequestStatus : setRequestStatus,
                 setOfferStatus: setOfferStatus,
                 locale: locale,
                 onConfirm: () => console.log('Offer Rejected')

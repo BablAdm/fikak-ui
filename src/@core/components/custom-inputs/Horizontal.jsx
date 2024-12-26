@@ -77,7 +77,7 @@ const CheckboxInput = styled(Checkbox, {
 
 const CustomInputHorizontal = props => {
   // Props
-  const { type, data, name, selected, gridProps, handleChange, color = 'primary' } = props
+  const { type, data, name,disabled, selected, gridProps, handleChange, color = 'primary' } = props
 
   // Vars
   const { meta, title, value, content } = data
@@ -125,10 +125,11 @@ const CustomInputHorizontal = props => {
         })}
       >
         {type === 'radio' ? (
-          <RadioInput name={name} color={color} value={value} onChange={handleChange} checked={selected === value} />
+          <RadioInput disabled={disabled} name={name} color={color} value={value} onChange={handleChange} checked={selected === value} />
         ) : (
           <CheckboxInput
             color={color}
+            disabled={disabled}
             name={`${name}-${value}`}
             checked={selected.includes(value)}
             onChange={() => handleChange(value)}

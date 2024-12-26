@@ -26,7 +26,7 @@ import { updateBankOfferStatus } from '@/services/split-service/useSplitService'
 
 import OfferInfo from './OfferInfo'
 
-const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferStatus }) => {
+const OfferDialog = ({ OfferData, dictionary, open, setOpen, locale, setOfferStatus , setRequestStatus}) => {
   // Vars
   const options = [
     {

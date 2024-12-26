@@ -15,7 +15,7 @@ export function middleware(request) {
   // Log the frappe_session_id to the console
   // return NextResponse.redirect(new URL('/login', request.url));
 
-  if (!sessionId) {
+  if (!sessionId || sessionId == undefined) {
     // Redirect to login if session does not exist
     return NextResponse.redirect(new URL('/login', request.url))
   }
