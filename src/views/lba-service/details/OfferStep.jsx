@@ -19,12 +19,7 @@ const OfferStep = ({
   handlePrev,
   dictionary,
   paramDeedId,
-  setIsConditionSubmitted,
-  requestStatus,
-  isConditionSubmitted,
-  splitServiceRequest,
-  setSplitServiceRequest,
-  setRequestStatus,
+  lbaServiceRequest,
   locale
 }) => {
   const [value, setValue] = useState('1')
@@ -61,18 +56,8 @@ const OfferStep = ({
           </CustomTabList>
           <TabPanel value='1'>
             <OfferDetails
-              activeStep={activeStep}
-              handleNext={handleNext}
-              handlePrev={handlePrev}
-              steps={steps}
               dictionary={dictionary}
-              paramDeedId={paramDeedId}
-              setIsConditionSubmitted={setIsConditionSubmitted}
-              requestStatus={requestStatus}
-              isConditionSubmitted={isConditionSubmitted}
-              splitServiceRequest={splitServiceRequest}
-              setSplitServiceRequest={setSplitServiceRequest}
-              setRequestStatus={setRequestStatus}
+              splitServiceRequest={lbaServiceRequest}
               locale={locale}
             />
           </TabPanel>

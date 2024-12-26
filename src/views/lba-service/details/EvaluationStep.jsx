@@ -11,6 +11,20 @@ import DirectionalIcon from '@/components/DirectionalIcon'
 
 import { submitEvaluationRequest } from '@/services/split-service/useSplitService'
 
+import { styled } from '@mui/material/styles'
+
+import CustomInputHorizontal from '@core/components/custom-inputs/Horizontal'
+
+
+// Styled Components
+const Title = styled(Typography, {
+  name: 'MuiCustomInputVertical',
+  slot: 'title'
+})(({ theme }) => ({
+  fontWeight: theme.typography.fontWeightMedium,
+  color: 'var(--mui-palette-text-primary) !important'
+}))
+
 const EvaluationStep = ({
   steps,
   activeStep,
@@ -24,8 +38,48 @@ const EvaluationStep = ({
   splitServiceRequest,
   setSplitServiceRequest,
   setRequestStatus,
-  locale
+  locale,
+  requestInfo
 }) => {
+
+  
+const customInputData = [
+  {
+    title: (
+      <Title component='div' className='flex items-center gap-1'>
+        <i className='ri-money-dollar-circle-line text-xl' />
+        <Typography color='text.primary' className='font-medium'>
+        {dictionary.split_service.evaluation.pay_now}
+          
+        </Typography>
+      </Title>
+    ),
+    content: dictionary.split_service.evaluation.pay_later_subtitle,
+    value: 'Before Loan',
+    isSelected: true
+  },
+  {
+    title: (
+      <Title component='div' className='flex items-center gap-1'>
+        <i className='ri-time-line text-xl' />
+        <Typography color='text.primary' className='font-medium'>
+          {dictionary.split_service.evaluation.pay_later}
+        </Typography>
+      </Title>
+    ),
+    content: dictionary.split_service.evaluation.pay_later_subtitle,
+    value: 'After Loan'
+  }
+]
+
+
+const initialSelected = requestInfo.payment_type ? requestInfo.payment_type :  customInputData?.find(item => item.isSelected)?.value || ''
+
+const [selected, setSelected] = useState(initialSelected)
+
+
+
+
   const [isChecked, setIsChecked] = useState(false) // Checkbox state
 
   if (requestStatus !== false && !isChecked) {
@@ -38,7 +92,7 @@ const EvaluationStep = ({
 
   const handleProceed = async event => {
     try {
-      const response = await submitEvaluationRequest(paramDeedId, 'Loan Service Request')
+      const response = await submitEvaluationRequest(paramDeedId, 'Loan Service Request' , selected)
 
       // console.log('response', response.message.data, response.data)
       setSplitServiceRequest(response.message.data.name)
@@ -50,6 +104,19 @@ const EvaluationStep = ({
     }
   }
 
+  const handleChange = prop => {
+    if (['Before Loan', 'After Loan'].includes(requestInfo.payment_type)) {
+      return
+    }
+
+    if (typeof prop === 'string') {
+      setSelected(prop)
+    } else {
+      setSelected(prop.target.value)
+    }
+  }
+
+
   return (
     <Grid container spacing={6}>
       <Grid item xs={12}>
@@ -59,6 +126,20 @@ const EvaluationStep = ({
           </Typography>
         </div>
       </Grid>
+
+      {customInputData.map((item, index) => (
+              <Grid item xs={12} sm={4} key={index}>
+                <CustomInputHorizontal
+                  key={index}
+                  type='radio'
+                  name='paymentType'
+                  selected={selected}
+                  disabled={['Before Loan', 'After Loan'].includes(requestInfo.payment_type)}
+                  data={item}
+                  handleChange={handleChange}
+                />
+              </Grid>
+            ))}
 
       <Grid item xs={12} md={12}>
         <Grid item xs={12}>

@@ -71,14 +71,20 @@
     "evaluation": {
       "agree": "Please confirm before proceeding",
       "payment_button": "proceed to payment",
-      "message": "Thank you for your interest in our services. To proceed further, it is necessary to initiate an evaluation of your deed to ensure it meets the required criteria. This evaluation is an essential step in the process and involves a cost of 1,000 SAR. If you agree to proceed, please confirm to start the evaluation"
+      "pay_now": "Pay Now",
+      "pay_later": "Pay Later",
+      "pay_now_subtitle": "You will be redirected to the payment gateway to complete the payment",
+      "pay_later_subtitle": "You can defer the payment until after securing the loan",
+      "message": "Thank you for your interest in our services. To proceed further, it is necessary to initiate an evaluation of your deed to ensure it meets the required criteria. This evaluation is an essential step in the process and involves a cost of 1,000 SAR. If you agree to proceed, please confirm to start the evaluation",
+      "payment_later": "Please note that by selecting the 'Pay Later' option, you are choosing to defer your payment until after securing the loan. This option allows you to proceed with your purchase without immediate payment, providing flexibility to complete the transaction once your loan has been approved and disbursed."
     },
     "payment": {
       "order_summary": "Order Summary",
       "order_summary_subtitle": "It can help you manage and service orders before, during, and after fulfillment.",
       "total_amount": "Total",
       "evaluation_price": "Evaluation Price",
-      "payment_success": "Thank you for your payment. Your transaction has been completed successfully."
+      "payment_success": "Thank you for your payment. Your transaction has been completed successfully.",
+      "payment_later": "You have chosen to pay later. Your payment will be processed after your loan is approved and disbursed. This option provides flexibility, allowing you to complete the loan without an immediate payment."
     },
     "evaluation_result_step": {
       "deed_info": "Deed Information",

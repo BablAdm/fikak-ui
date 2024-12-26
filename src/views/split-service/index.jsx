@@ -15,6 +15,8 @@ import Stepper from '@mui/material/Stepper'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 
+import LoanOfferStep from '../lba-service/details/OfferStep'
+
 // Component Imports
 import StepperCustomDot from '@components/stepper-dot'
 
@@ -23,9 +25,7 @@ import StepperWrapper from '@core/styles/stepper'
 import ConditionsAndTerms from '@views/shared/components/requests/ConditionsAndTerms'
 
 import PaymentStep from './PaymentStep'
-import SplitServiceResult from './SplitServiceResult'
 import EvaluationStep from './EvaluationStep'
-import OfferStep from './OfferStep'
 
 // Styled Component Imports
 
@@ -46,7 +46,10 @@ const getStepContent = (
   splitServiceRequest,
   setSplitServiceRequest,
   setRequestStatus,
-  locale
+  locale,
+  requestInfo,
+  setRequestInfo,
+  lbaServiceRequest
 ) => {
   const Tag =
     step === 0
@@ -57,9 +60,9 @@ const getStepContent = (
           ? PaymentStep
           : step === 3
             ? EvaluationResultStep
-            : step === 4
-              ? SplitServiceResult
-              : OfferStep
+            // : step === 4
+            //   ? SplitServiceResult
+              : LoanOfferStep
 
   return (
     <Tag
@@ -77,6 +80,9 @@ const getStepContent = (
       setRequestStatus={setRequestStatus}
       locale={locale}
       terms_source='Split Service'
+      requestInfo={requestInfo}
+      setRequestInfo={setRequestInfo}
+      lbaServiceRequest={lbaServiceRequest}
     />
   )
 }
@@ -107,10 +113,10 @@ const SplitService = ({ dictionary, locale }) => {
       title: dictionary.split_service.evaluation_result,
       subtitle: dictionary.split_service.evaluation_result_sub_title
     },
-    {
-      title: dictionary.split_service.split_service_result_title,
-      subtitle: dictionary.split_service.split_service_result_sub_title
-    },
+    // {
+    //   title: dictionary.split_service.split_service_result_title,
+    //   subtitle: dictionary.split_service.split_service_result_sub_title
+    // },
     {
       title: dictionary.split_service.offer_title,
       subtitle: dictionary.split_service.offer_sub_title
@@ -120,8 +126,9 @@ const SplitService = ({ dictionary, locale }) => {
   const stepByStatus = {
     false: 0,
     Pending: 0,
-    'Waiting For Payment': 0,
+    'Waiting For Payment': 2,
     Paid: 2,
+    "Pay Later" : 2,
     'Waiting For Evaluation': 3,
     Evaluated: 3,
     'Eligible For Split': 4,
@@ -141,6 +148,9 @@ const SplitService = ({ dictionary, locale }) => {
   const [requestStatus, setRequestStatus] = useState(false)
   const [splitServiceRequest, setSplitServiceRequest] = useState(null)
   const searchParams = useSearchParams()
+  const [lbaServiceRequest, setLbaServiceRequest] = useState(null)
+
+  const [requestInfo , setRequestInfo] = useState({})
 
   if (!deedId && searchParams.get('deed_id')) setDeedId(searchParams.get('deed_id'))
 
@@ -156,6 +166,14 @@ const SplitService = ({ dictionary, locale }) => {
           setIsConditionSubmitted(true)
         }
 
+        setRequestInfo({
+          payment_type: response.message.data.payment_type,
+          split_service_status : response.message.data.split_service_status,
+          evaluation_status : response.message.data.evaluation_request_status,
+          is_paid : response.message.data.is_paid
+        })
+        setLbaServiceRequest(response.message.data.lba_service_request)
+
         setActiveStep(currentStep)
         setRequestStatus(status.split_service_status)
         setSplitServiceRequest(status.split_service_request)
@@ -167,7 +185,7 @@ const SplitService = ({ dictionary, locale }) => {
     }
 
     fetchCurrentDeedData()
-  }, [])
+  }, [requestStatus])
 
   const handleNext = () => {
     if (activeStep !== steps.length - 1) {
@@ -247,7 +265,10 @@ const SplitService = ({ dictionary, locale }) => {
           splitServiceRequest,
           setSplitServiceRequest,
           setRequestStatus,
-          locale
+          locale,
+          requestInfo,
+          setRequestInfo,
+          lbaServiceRequest
         )}
       </CardContent>
     </Card>

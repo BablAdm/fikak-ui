@@ -43,18 +43,8 @@ const offerStatusColor = {
 }
 
 const OfferDetails = ({
-  steps,
-  activeStep,
-  handleNext,
-  handlePrev,
   dictionary,
-  paramDeedId,
-  setIsConditionSubmitted,
-  requestStatus,
-  isConditionSubmitted,
   splitServiceRequest,
-  setSplitServiceRequest,
-  setRequestStatus,
   locale
 }) => {
   // States

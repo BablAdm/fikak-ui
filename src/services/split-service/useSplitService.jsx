@@ -1,12 +1,13 @@
 import frappeClient from '../frappeClient'
 
-export const submitEvaluationRequest = async (deedId, evaluationSource = null) => {
+export const submitEvaluationRequest = async (deedId, evaluationSource = null , paymentType = 'Before Loan') => {
   try {
     const response = await frappeClient.post(
       '/api/method/fikak_app.fikak_api.split_service_api.create_evaluation_request',
       {
         deed_id: deedId,
-        evaluation_source: evaluationSource
+        evaluation_source: evaluationSource,
+        payment_type : paymentType
       }
     )
 

@@ -6,6 +6,7 @@ import Typography from '@mui/material/Typography'
 import { useEffect, useState } from 'react'
 
 import PaymentSuccess from '@views/shared/components/requests/PaymentSuccess'
+import PayLater from '@views/shared/components/requests/PayLater'
 
 import DirectionalIcon from '@/components/DirectionalIcon'
 import { getEvaluationPrice } from '@/services/payments/useEvaluationPrice'
@@ -19,13 +20,11 @@ const PaymentStep = ({
   handlePrev,
   dictionary,
   paramDeedId,
-  setIsConditionSubmitted,
   requestStatus,
-  isConditionSubmitted,
   splitServiceRequest,
-  setSplitServiceRequest,
   setRequestStatus,
-  locale
+  locale,
+  requestInfo
 }) => {
   const [evaluationPrice, setEvaluationPrice] = useState(1000) // Current page (0-indexed)
 
@@ -43,17 +42,21 @@ const PaymentStep = ({
   useEffect(() => {
     fetchPrice()
   }, [evaluationPrice])
-  return (
-    <Grid container>
-      <Grid item xs={12} className='flex flex-col gap-6'>
-        <Typography variant='h4' className='mbe-1'>
-          <i className='ri-secure-payment-fill text-[28px]'></i> {dictionary.split_service.payment_title}
-        </Typography>
-      </Grid>
-      <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
-        {!['Waiting For Payment', 'Pending', false].includes(requestStatus) ? (
-          <PaymentSuccess dictionary={dictionary} />
-        ) : (
+
+  const { is_paid, payment_type, evaluation_status } = requestInfo;
+
+  const renderComponent = () => {
+    if (is_paid) {
+      return <PaymentSuccess dictionary={dictionary} />;
+    }
+  
+    if (!is_paid) {
+      if (payment_type === 'After Loan') {
+        return <PayLater dictionary={dictionary} />;
+      }
+  
+      if (payment_type === 'Before Loan' && evaluation_status === "Pending") {
+        return (
           <HyperpayForm
             setRequestStatus={setRequestStatus}
             handleNext={handleNext}
@@ -62,7 +65,24 @@ const PaymentStep = ({
             split_service_request={splitServiceRequest}
             dictionary={dictionary}
           />
-        )}
+        );
+      }
+    }
+  
+    return null; // Default case if no conditions match
+  };
+
+
+
+  return (
+    <Grid container>
+      <Grid item xs={12} className='flex flex-col gap-6'>
+        <Typography variant='h4' className='mbe-1'>
+          <i className='ri-secure-payment-fill text-[28px]'></i> {dictionary.split_service.payment_title}
+        </Typography>
+      </Grid>
+      <Grid item container direction='column' justifyContent='center' alignItems='center' xs={6}>
+      {renderComponent()}
       </Grid>
       <Grid item xs={6}>
         <Grid item md={12} lg={12}>
@@ -77,12 +97,14 @@ const PaymentStep = ({
                   <Typography>{dictionary.split_service.payment.evaluation_price}</Typography>
                   <Typography color='text.primary' className='font-medium'>
                     {formatNumbers(locale, evaluationPrice)}
+                    {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>
                 <Divider className='mlb-4' />
                 <div className='flex gap-2 items-center justify-between'>
                   <Typography>{dictionary.split_service.payment.total_amount}</Typography>
                   <Typography color='text.primary' className='font-medium'>
+                    {formatNumbers(locale, evaluationPrice)}
                     {formatNumbers(locale, evaluationPrice)}
                   </Typography>
                 </div>
@@ -106,7 +128,7 @@ const PaymentStep = ({
             variant='contained'
             color={activeStep === steps.length - 1 ? 'success' : 'primary'}
             onClick={handleNext}
-            disabled={['Pending', 'Waiting For Payment'].includes(requestStatus)}
+            disabled={(['Pending', 'Waiting For Payment'].includes(requestStatus) && payment_type === 'Before Loan')}
             endIcon={
               activeStep === steps.length - 1 ? (
                 <i className='ri-check-line' />
